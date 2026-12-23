@@ -1,0 +1,18 @@
+{
+  "views": [
+    {
+      "key": "main",
+      "className": "figures w1",
+      "markup": "<div id=\"app\"></div><div role=\"status\" id=\"notice\" aria-live=\"polite\"></div><div id=\"paper\"></div>",
+      "entry": "week-one/entry.js",
+      "styles": [
+        "first-five/src/base.css",
+        "first-five/src/figures.css",
+        "week-one/src/kit.css",
+        "week-one/src/board.css",
+        "week-one/src/figures.css"
+      ],
+      "constants": "main.json"
+    }
+  ]
+}

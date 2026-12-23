@@ -1,0 +1,951 @@
+.w1.figures.exploring {
+  --max: 1430px;
+  background: #f4f6f3;
+}
+.w1.figures #mathLab {
+  padding-top: 14px;
+  padding-bottom: 24px;
+}
+.mathBar,
+.mathGrid,
+.mathAside,
+.mathAdjust,
+.mathMode,
+.mathRangeRow,
+.mathRuler,
+.mathPrompt,
+.mathActions,
+.mathRelated > div,
+.mathQuick,
+.mathViews,
+.mathBookOpts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mathBar,
+.mathRangeRow,
+.mathMode,
+.mathPrompt,
+.mathRelated > div,
+.mathBookOpts {
+  justify-content: space-between;
+}
+.mathBar {
+  margin: 0 0 13px;
+}
+.w1.figures [data-w='mathMenu'] {
+  background: transparent;
+  gap: 10px;
+  border: none;
+  font-size: clamp(20px, 1.9vw, 27px);
+  font-weight: 710;
+  letter-spacing: -0.02em;
+  padding: 0;
+}
+[data-w='mathMenu'] .wicon {
+  color: var(--teal);
+}
+.mathGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(328px, 30vw, 401px);
+  gap: 21px;
+  align-items: stretch;
+}
+.mathWindow,
+.mathAsk,
+.mathRelated {
+  border-radius: 24px;
+  background: #fff;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 26px #193d4206;
+}
+.mathWindow {
+  display: flex;
+  flex-direction: column;
+}
+.mathModel {
+  height: clamp(397px, calc(100svh - 347px), 730px);
+  isolation: isolate;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  flex: auto;
+  color: #f4fcff;
+  background: radial-gradient(ellipse at 55% 45%, #143f57 0%, #0a2032 62%, #071826 97%);
+}
+.mathModel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(#d2eef937 1px, transparent 1px) center/23px 23px;
+  mask-image: linear-gradient(#0002, #000 28% 60%, #0001);
+}
+.mathModel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 25%;
+  bottom: 3%;
+  width: 50%;
+  height: 9%;
+  background: radial-gradient(ellipse closest-side, #02091087, transparent);
+}
+[data-kind='graph'] .mathModel::before {
+  display: none;
+}
+.mathModel canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mathGlass {
+  pointer-events: none;
+}
+.mathPaint {
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -4px !important;
+}
+.mathPaint:active {
+  cursor: grabbing;
+}
+.mathMode {
+  position: absolute;
+  inset: 15px 18px auto;
+  pointer-events: none;
+}
+.mathViews {
+  pointer-events: auto;
+  gap: 6px;
+}
+.w1.figures .mathViews .wbutton {
+  font-size: 15px;
+  min-height: 40px;
+  background: #051b2eb8;
+  backdrop-filter: blur(10px);
+  border: 1px solid #abc6d832;
+}
+.w1.figures .mathViews .wbutton:hover {
+  background: #244158;
+}
+.mathChip {
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 650;
+  padding: 6px 10px;
+  line-height: 1.3;
+  color: #e6f9ff;
+  text-shadow: 0 1px 3px #002;
+  letter-spacing: 0.01em;
+  background: #09203266;
+  border-radius: 12px;
+}
+.mathHint {
+  position: absolute;
+  bottom: 13px;
+  inset-inline: 10px;
+  text-align: center;
+  pointer-events: none;
+  color: #c4d7e3;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 5px #092032;
+}
+.mathAdjust {
+  padding: 18px 26px 20px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.mathRangeRow {
+  font-weight: 650;
+  font-size: 16px;
+  margin-inline: 4px;
+}
+.mathRangeRow output {
+  font-weight: 730;
+  font-size: 18px;
+  color: #005f57;
+}
+.mathRuler {
+  gap: 16px;
+}
+.mathRuler #mathRange {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(90deg, #009884 0 var(--pct), #dfebe8 var(--pct) 100%) center/100% 6px no-repeat;
+  cursor: pointer;
+  border-radius: 0;
+  min-width: 0;
+}
+.mathRuler #mathRange::-webkit-slider-thumb {
+  appearance: none;
+  border: 3px solid #fff;
+  background: #069084;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px #00796aba,
+    0 2px 7px #12343542;
+}
+.mathRuler #mathRange::-moz-range-thumb {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #069084;
+  box-shadow:
+    0 0 0 1px #00796aba,
+    0 2px 7px #12343542;
+}
+.w1.figures .mathRuler .wbutton {
+  background: #f2f6f5;
+  border: 1px solid #d6e2df;
+}
+.mathQuick {
+  gap: 6px;
+  justify-content: center;
+  margin-top: 3px;
+  background: #f1f5f4;
+  border-radius: 15px;
+  padding: 4px;
+}
+.w1.figures .mathQuick .wbutton {
+  flex: 1;
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 15px;
+  color: #42616a;
+}
+.w1.figures :is(.mathQuick, .mathSetSwitch) .wbutton[aria-pressed='true'] {
+  background: white;
+  border-color: #dae2df;
+  box-shadow: 0 2px 6px #0d43431b;
+  color: var(--teal);
+}
+.mathAside {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+}
+.mathAsk {
+  padding: clamp(18px, 1.65vw, 28px);
+  flex: auto;
+  display: flex;
+  flex-direction: column;
+}
+.mathPrompt {
+  color: #07695f;
+  min-height: 35px;
+}
+.mathPrompt > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+}
+.mathCount {
+  display: inline-flex;
+  width: 31px;
+  height: 31px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #d6f5e9;
+  color: #04685f;
+  font-weight: 700;
+  font-size: 16px;
+}
+.w1.figures .mathPrompt .wbutton {
+  padding: 4px 8px;
+  font-size: 14px;
+  min-height: 36px;
+}
+.mathAsk h2 {
+  font-size: clamp(22px, 1.9vw, 29px);
+  margin: 17px 0 9px;
+}
+.mathProblem,
+.mathExplain p {
+  color: #415f6b;
+  line-height: 1.6;
+  font-size: clamp(15px, 1.3vw, 17px);
+  font-weight: 510;
+  margin: 0;
+}
+.mathOptions {
+  display: grid;
+  gap: 10px;
+  margin: 21px 0 12px;
+}
+.mathOptions button {
+  min-height: 60px;
+  background: #fff;
+  gap: 12px;
+  justify-content: flex-start;
+  padding: 10px 14px;
+  border-radius: 16px;
+}
+.mathOptions button span {
+  font: 690 14px/1 system-ui;
+  color: #577280;
+  background: #eef4f4;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+}
+.mathOptions button b {
+  font-size: 17px;
+  text-align: left;
+}
+.mathOptions button svg {
+  margin-left: auto;
+  color: #7e989f;
+}
+.mathOptions button:hover {
+  border-color: #128978;
+  background: #effaf5;
+}
+.mathClue {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 9px;
+  color: #336668;
+}
+.w1.figures .mathClue .wbutton {
+  width: 100%;
+  min-height: 45px;
+}
+.mathExplain {
+  margin: 16px 0;
+}
+.mathReply {
+  padding: 11px 14px;
+  background: #fff4de;
+  color: #904811;
+  line-height: 1.5;
+  border-radius: 15px;
+  font-weight: 570;
+  font-size: 15px;
+}
+.mathReply.right {
+  background: #ecf9f3;
+  color: #0a6a5a;
+}
+.answerLive {
+  margin-top: 14px;
+  border-top: 1px solid #e0ebe9;
+  padding-top: 16px;
+}
+.answerLive b {
+  font-weight: 730;
+  color: #00695d;
+  font-size: clamp(20px, 1.6vw, 25px);
+  display: block;
+  margin-bottom: 10px;
+}
+.mathRelated {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: space-between;
+  align-items: stretch;
+  text-align: left;
+  padding: 18px 21px;
+}
+.mathRelated:hover {
+  background: white;
+  border-color: #6b9e92;
+}
+.mathRelated b {
+  font-size: 18px;
+}
+.mathRelated > span {
+  color: #42616a;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 7px;
+  font-weight: 530;
+}
+.variationStrip > span {
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #dbe6e2;
+  width: 33%;
+  overflow: hidden;
+}
+.variationStrip svg,
+.mathFamilies span svg,
+.mathThrees span svg,
+.mathWalk > div svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.w1.figures .mathChooser,
+.w1.figures .mathTriplet {
+  width: min(916px, calc(100vw - 35px));
+}
+.mathFamilies {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mathFamilies button {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  border-radius: 18px;
+  padding: 14px;
+}
+.mathFamilies button[aria-pressed='true'] {
+  border-color: #087565;
+  background: #effcf7;
+}
+.mathFamilies span {
+  border-radius: 9px;
+  overflow: hidden;
+  width: 100%;
+}
+.mathFamilies strong {
+  font-size: 19px;
+  margin: 8px 0 4px;
+}
+.mathFamilies small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.w1.figures .mathSettings {
+  width: min(572px, 95vw);
+}
+.mathFields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 17px 12px;
+}
+.mathFields label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mathFields input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+  font-size: 17px;
+}
+.mathFields label > span,
+.mathHelp,
+.mathSetDetail {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  font-weight: 510;
+}
+.mathHelp,
+.mathSetDetail {
+  margin-top: 14px;
+}
+.invalidMath {
+  color: #9b1429;
+}
+.mathSetSwitch {
+  display: inline-flex;
+  background: #ebf1ee;
+  border-radius: 15px;
+  padding: 4px;
+}
+.w1.figures .mathSetSwitch .wbutton {
+  min-height: 38px;
+  padding-block: 5px;
+}
+.mathSetNote {
+  font-weight: 650;
+  margin-top: 9px;
+}
+.mathThrees {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0;
+  gap: 10px;
+}
+.mathThrees button,
+.mathThrees button > div {
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  text-align: left;
+  justify-content: flex-start;
+}
+.mathThrees button {
+  padding: 13px;
+  border-radius: 18px;
+  display: flex;
+}
+.mathThrees button > div {
+  display: flex;
+  flex: 1;
+}
+.mathThrees button strong {
+  font-size: 15px;
+  color: #00665d;
+}
+.mathThrees b {
+  font-size: 15px;
+  font-weight: 540;
+  line-height: 1.57;
+}
+.mathThrees small {
+  color: var(--teal);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  gap: 6px;
+}
+.mathSetReport {
+  color: var(--teal);
+  font-weight: 600;
+  margin-top: 7px;
+}
+.w1.figures .mathSteps {
+  width: min(674px, 95vw);
+}
+.mathWalk > div {
+  width: min(96%, 490px, 67vh);
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.mathWalk p {
+  margin: 15px 0 10px;
+  font-weight: 630;
+}
+.mathWalk ol {
+  padding-left: 25px;
+  line-height: 1.8;
+}
+.mathWalk li:last-child {
+  color: var(--teal);
+  font-weight: 680;
+}
+.mathWalk li.lastStep {
+  list-style: none;
+  margin-left: -17px;
+}
+@media (max-height: 836px) and (min-width: 901px) {
+  .w1.figures #mathLab {
+    padding-top: 8px;
+    padding-bottom: 10px;
+  }
+  .mathBar {
+    margin-bottom: 9px;
+  }
+  .mathAsk {
+    padding-block: 14px;
+  }
+  .mathAsk h2 {
+    margin-block: 9px 5px;
+  }
+  .mathOptions {
+    gap: 6px;
+    margin-block: 12px 0;
+  }
+  .mathOptions button {
+    min-height: 48px;
+    padding-block: 6px;
+  }
+  .mathRelated {
+    padding: 12px 18px;
+    gap: 8px;
+  }
+  .mathAside {
+    gap: 9px;
+  }
+  .mathAdjust {
+    padding: 12px 22px 14px;
+    gap: 3px;
+  }
+  .mathWindow,
+  .mathAsk,
+  .mathRelated {
+    border-radius: 20px;
+  }
+  .mathModel {
+    height: clamp(340px, calc(100svh - 300px), 560px);
+  }
+}
+@media (max-width: 1040px) {
+  .mathGrid {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 305px;
+  }
+  .mathRelated {
+    padding-inline: 15px;
+  }
+  .mathQuick {
+    gap: 2px;
+  }
+  .w1.figures .mathQuick .wbutton {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 900px) {
+  .mathGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .mathModel {
+    height: clamp(344px, 48svh, 76vw);
+  }
+  .mathAside {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+  .mathOptions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 13px;
+  }
+  .mathOptions button {
+    gap: 3px;
+    flex-direction: column;
+    min-height: 64px;
+    padding: 8px 4px;
+    justify-content: center;
+  }
+  .mathOptions button span {
+    width: auto;
+    height: auto;
+    background: transparent;
+    font-size: 12px;
+  }
+  .mathOptions button b {
+    text-align: center;
+    font-size: 15px;
+  }
+  .mathOptions button .wicon {
+    display: none;
+  }
+  .mathAsk h2 {
+    margin-top: 9px;
+  }
+  .mathFamilies,
+  .mathThrees {
+    gap: 8px;
+  }
+}
+@media (max-width: 680px) {
+  .w1.figures #mathLab {
+    padding: 6px 0 24px;
+    width: calc(100vw - 20px);
+  }
+  .mathBar {
+    margin-bottom: 6px;
+    padding-inline: 5px;
+  }
+  .mathBar,
+  .mathActions {
+    gap: 3px;
+  }
+  .w1.figures [data-w='mathMenu'] {
+    font-size: 19px;
+    min-height: 39px;
+    gap: 5px;
+  }
+  .w1.figures [data-w='mathMenu'] .wicon {
+    width: 18px;
+  }
+  .w1.figures .mathActions .wbutton {
+    padding: 5px 9px;
+    min-height: 38px;
+    gap: 4px;
+    font-size: 13px;
+    min-width: 36px;
+  }
+  .w1.figures .mathActions .wicon {
+    width: 17px;
+  }
+  .w1.figures .mast #tools .wbutton {
+    height: 39px;
+    min-height: 39px;
+    font-size: 13px;
+    padding: 0 9px;
+    gap: 3px;
+    min-width: 34px;
+  }
+  .w1.figures .mast [data-w='mathBook'] span,
+  .w1.figures .mast [data-w='mathSeries'] .wicon {
+    display: none;
+  }
+  .w1.figures .mast #tools [data-w='mathBook'] {
+    padding: 0 6px;
+  }
+  .mathGrid {
+    gap: 9px;
+  }
+  .mathAside {
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+  }
+  .mathWindow,
+  .mathAsk,
+  .mathRelated {
+    border-radius: 18px;
+  }
+  .mathModel {
+    height: clamp(267px, 37svh, 82vw);
+  }
+  .mathMode {
+    inset: 8px 9px auto;
+  }
+  .mathViews {
+    gap: 5px;
+  }
+  .w1.figures .mathViews .wbutton {
+    min-height: 34px;
+    height: 34px;
+    font-size: 13px;
+    padding: 4px 9px;
+    min-width: 34px;
+    gap: 5px;
+  }
+  .w1.figures .mathViews .wbutton.only {
+    width: 34px;
+    padding: 0;
+  }
+  .mathViews .wicon {
+    width: 16px;
+  }
+  .mathChip {
+    font-size: 13px;
+    padding: 5px;
+  }
+  .mathHint {
+    font-size: 12px;
+    bottom: 8px;
+  }
+  .mathAdjust {
+    padding: 11px 13px 12px;
+    gap: 2px;
+  }
+  .mathRangeRow {
+    font-size: 14px;
+  }
+  .mathRangeRow output {
+    font-size: 15px;
+  }
+  .w1.figures .mathRuler .wbutton {
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    width: 36px;
+  }
+  .mathRuler {
+    gap: 11px;
+  }
+  .mathQuick {
+    padding: 3px;
+    border-radius: 12px;
+    margin-top: 1px;
+  }
+  .w1.figures .mathQuick .wbutton {
+    font-size: 13px;
+    min-height: 33px;
+    padding: 4px 2px;
+    border-radius: 10px;
+  }
+  .mathAsk {
+    padding: 12px 15px;
+  }
+  .mathPrompt {
+    font-size: 13px;
+    min-height: 26px;
+  }
+  .mathPrompt > span {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .mathCount {
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .mathAsk h2 {
+    font-size: 21px;
+    margin: 8px 0 4px;
+  }
+  .mathProblem,
+  .mathExplain p {
+    font-size: 14px;
+  }
+  .mathOptions {
+    margin: 11px 0 0;
+  }
+  .mathClue {
+    padding-top: 6px;
+  }
+  .w1.figures .mathClue .wbutton {
+    min-height: 38px;
+    font-size: 14px;
+    padding-block: 5px;
+  }
+  .mathRelated {
+    gap: 12px;
+    padding: 16px;
+  }
+  .mathFamilies {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mathFamilies button {
+    padding: 8px 9px;
+  }
+  .mathFamilies small {
+    font-size: 12px;
+  }
+  .mathFamilies strong {
+    font-size: 16px;
+  }
+  .w1.figures :is(.mathChooser, .mathTriplet) {
+    width: 100%;
+  }
+  .w1.figures :is(.mathChooser, .mathTriplet) .wbody {
+    padding: 12px;
+  }
+  .mathThrees {
+    grid-template-columns: 1fr;
+  }
+  .mathThrees button {
+    display: grid;
+    grid-template-columns: 18px 32% 1fr;
+    gap: 6px;
+    padding: 10px;
+  }
+  .mathThrees b {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .mathThrees small,
+  .mathSetNote,
+  .mathSetDetail {
+    font-size: 13px;
+  }
+  .w1.figures :is(.mathBookOpts, .mathTriplet .wfoot) .wbutton {
+    min-height: 41px;
+    padding: 6px 8px;
+    gap: 4px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 391px) {
+  .w1.figures .mast #tools .wbutton,
+  .w1.figures .mast .wbutton.only {
+    min-width: 31px;
+  }
+  .w1.figures .mast .wbutton.only {
+    width: 33px;
+  }
+  .w1.figures .mast #tools .wbutton {
+    padding: 0 7px;
+  }
+  .w1.figures .mastname .logo {
+    width: 28px;
+  }
+  .w1.figures .mast #tools [data-w='mathExplore'] span {
+    display: none;
+  }
+  .w1.figures [data-w='mathSettings'] span {
+    display: none;
+  }
+}
+@media (max-width: 361px) {
+  .w1.figures .mast #tools [data-w='mathSeries'] span {
+    display: none;
+  }
+  .w1.figures .mast #tools [data-w='mathSeries'] .wicon {
+    display: block;
+  }
+  .w1.figures .mast .mastrow {
+    gap: 0;
+  }
+  .w1.figures .mast .logo {
+    width: 24px;
+  }
+  .w1.figures .mastrow .logo svg {
+    width: 23px;
+  }
+  .mathChip {
+    font-size: 12px;
+  }
+}
+@media (max-width: 630px) {
+  [data-kind='graph'] .mathHint {
+    text-align: right;
+    font-size: 11px;
+    bottom: 13px;
+    max-width: 50%;
+    left: auto;
+  }
+}
+@media (max-width: 370px) {
+  [data-kind='graph'] .mathHint {
+    display: none;
+  }
+  .w1.figures .mathViews .wbutton {
+    font-size: 12px;
+  }
+}
+
+.wordPractice {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  background: #edf6f3;
+  border: 1px solid #d7e8e2;
+  color: #143e44;
+  border-radius: 13px;
+  margin-top: 12px;
+  cursor: pointer;
+  line-height: 1.52;
+}
+.wordPractice input {
+  height: 20px;
+  width: 20px;
+  flex: none;
+  accent-color: #006758;
+}
+.wordPractice b {
+  font-size: 15px;
+  font-weight: 650;
+  display: block;
+}
+.wordPractice small {
+  font-size: 14px;
+  display: block;
+  color: #3b5b60;
+}
