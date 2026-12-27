@@ -1,12 +1,22 @@
-import { dd365Files } from '../../lib/i18n.ts'
+import { diagramTask } from '../week-one/src/dse-practice.js'
+import { dd365Files, dseTexts } from '../../lib/i18n.ts'
 
 export const design = {
   main: {
+    activity: diagramTask,
+    practice: {
+      when: 'body.examOpen',
+      nav: ['w:exPractice'],
+      save: 'w:exPractice>w:exStore',
+      open: 'w:exPractice>w:exRecover',
+    },
     head: '#app > header.mast',
-    guide: 'w:learn',
+    guide: 'body:not(.examOpen) [data-w=learn],#examLab [data-w=exTeach]',
+    lang: 'w:exLang',
     demo: 'w:stage',
     nav: ['w:mathBook', 'w:mathSeries'],
     files: [
+      { action: 'w:exPrint', caption: { 'zh-HK': dseTexts.ui.print[0], en: dseTexts.ui.print[1] } },
       {
         action: 'w:mathBook',
         caption: dd365Files.main_primary_1,
@@ -17,6 +27,8 @@ export const design = {
       },
     ],
     alternate: {
+      save: 'd:files>d:save',
+      open: 'd:files>d:read',
       when: 'body:not(.exploring)',
       nav: ['w:mathExplore', 'd:book'],
       undo: 'd:undo',

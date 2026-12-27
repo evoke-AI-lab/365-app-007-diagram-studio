@@ -949,3 +949,4064 @@
   display: block;
   color: #3b5b60;
 }
+
+/* 007 · DSE reading view. Only the DSE stage owns these controls. */
+.w1.figures .mathActions [data-w='mathDse'] {
+  gap: 5px;
+  color: #144f80;
+  border-color: #ccdfef;
+  background: #e7f2fc;
+}
+@media (max-width: 570px) {
+  .w1.figures .mathActions [data-w='mathDse'] .exLong,
+  .w1.figures [data-w='mathSettings'] span {
+    display: none;
+  }
+}
+@media (max-width: 426px) {
+  .w1.figures .mathActions [data-w='mathCommit'] span {
+    display: none;
+  }
+}
+@media (max-width: 369px) {
+  .w1.figures .mathActions [data-w='mathDse'] .wicon {
+    display: none;
+  }
+  .w1.figures [data-w='mathMenu'] .wicon:first-child {
+    display: none;
+  }
+}
+.w1.figures.examOpen {
+  --max: 1530px;
+  --ink: #112c42;
+  --w-ink: var(--ink);
+  --w-teal: #155881;
+  --w-soft: #e6f1f9;
+  --w-stroke: #d5e2e9;
+  --cue0: #096380;
+  --cue1: #934300;
+  --cue2: #713791;
+  background: #f1f5f6;
+}
+.examOpen .mast:not([data-dd365-v2]) {
+  display: none;
+}
+.w1.figures.examOpen #mathLab {
+  width: min(95vw, var(--max));
+  padding-block: 0 12px;
+  margin-inline: auto;
+}
+#examLab {
+  font-variant-numeric: tabular-nums;
+  --side: clamp(20px, 2.1vw, 38px);
+}
+.exTop,
+.exBrand,
+.exTools,
+.exNav,
+.exViews,
+.exHud,
+.exMeta,
+.exVersion,
+.exSlider,
+.exCompareHead,
+.exStepButtons,
+.exProgress,
+.exCaption > div,
+.exPickFoot,
+.exSource,
+.exSafe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exBrand {
+  gap: 11px;
+}
+.exBrand > span svg {
+  width: 36px;
+  height: 36px;
+}
+.exBrand > div {
+  display: grid;
+  gap: 1px;
+  line-height: 1.26;
+}
+.exBrand small {
+  font-size: 11px;
+  font-weight: 780;
+  letter-spacing: 0.105em;
+  color: #486878;
+}
+.exBrand b {
+  font-size: clamp(18px, 1.46vw, 23px);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+}
+.exTop {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  min-height: 83px;
+  padding: 10px 0;
+}
+.exTools {
+  justify-content: flex-end;
+  gap: 3px;
+}
+.exNav {
+  gap: 2px;
+  background: white;
+  border: 1px solid #d5e1e6;
+  padding: 3px;
+  border-radius: 17px;
+}
+.exPicker {
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 16px;
+  background: #edf4f8;
+  gap: 9px;
+}
+.exPicker b {
+  color: #123951;
+  letter-spacing: 0.045em;
+}
+.exPicker span {
+  color: #637982;
+  font-size: 14px;
+  font-weight: 530;
+}
+.exTools .exLang {
+  font-size: 15px;
+  font-weight: 720;
+  min-width: 44px;
+  padding: 6px;
+  border-radius: 13px;
+}
+.w1 #examLab .wbutton {
+  min-height: 44px;
+  min-width: 44px;
+}
+.w1 #examLab .wbutton.only {
+  height: 44px;
+  width: 44px;
+  flex: none;
+}
+.w1 .exTop .wbutton {
+  color: #274c62;
+  padding-inline: 10px;
+}
+.w1 .exTop .wbutton.only {
+  padding: 0;
+}
+.exGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(395px, 34vw, 506px);
+  gap: clamp(13px, 1.35vw, 23px);
+  align-items: stretch;
+}
+.exPanel,
+.exStage {
+  background: white;
+  border: 1px solid #d6e1e6;
+  box-shadow: 0 6px 18px #143b5005;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 23px;
+}
+.exPanel {
+  padding: var(--side);
+}
+.exStage {
+  isolation: isolate;
+}
+.exBoard {
+  background: radial-gradient(ellipse at 52% 42%, #193f58 0%, #0c263b 54%, #071a2d 96%);
+  color: white;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.exBoard::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#c6eaff2e 1px, transparent 1px) center/23px 23px;
+  mask-image: linear-gradient(#0001, #000 25% 74%, #0001);
+}
+[data-kind='graph'] .exBoard::before {
+  display: none;
+}
+.exHud {
+  position: relative;
+  padding: 15px 17px 0;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.exStatus {
+  font-size: 15px;
+  letter-spacing: 0.035em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e0edf6;
+  font-weight: 640;
+  line-height: 1.2;
+}
+.exStatus::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #78efc7;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #42ffc344;
+  flex: none;
+}
+[data-moved='true'] .exStatus {
+  color: #fed391;
+}
+[data-moved='true'] .exStatus::before {
+  background: #ffbe5b;
+}
+.exViews {
+  border-radius: 14px;
+  background: #071a2aa6;
+  border: 1px solid #a0cbea3b;
+  padding: 3px;
+  gap: 3px;
+}
+.w1 #examLab .exViews .wbutton {
+  padding: 6px 14px;
+  font-size: 15px;
+  border-radius: 10px;
+  color: #cddfeb;
+}
+.w1 #examLab .exViews .wbutton[aria-pressed='true'] {
+  background: #d8edf6;
+  color: #0a3149;
+}
+.exGuide {
+  background: #17364d;
+  border-color: #9bc3d54d;
+  border-radius: 13px;
+  color: #f2fafa;
+  font-size: 15px;
+  padding-inline: 13px;
+  min-width: 44px;
+  gap: 6px;
+}
+.exGuide svg {
+  color: #ffca70;
+}
+.exGuide:is(:hover, [aria-pressed='true']) {
+  background: #314e60;
+  border-color: #d3b67d;
+}
+.exDeck {
+  height: clamp(320px, calc(100svh - 405px), 664px);
+}
+.exPicture {
+  position: relative;
+  width: 100%;
+
+  flex: 1 0 auto;
+  outline-offset: -4px;
+  isolation: isolate;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.exPicture:focus-visible {
+  outline: 2px solid #65cbf5;
+}
+.exPicture :is(.exSvg, .exGlass, .exSvg > svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.exPicture .exGlass {
+  pointer-events: none;
+}
+.exSvg [data-hit] {
+  cursor: pointer;
+}
+.exSvg [data-knob],
+[data-mode='solid'][data-code^='E01'] .exPicture {
+  cursor: grab;
+}
+.exSvg [data-knob]:active,
+[data-mode='solid'][data-code^='E01'] .exPicture:active {
+  cursor: grabbing;
+}
+.exCaption {
+  position: relative;
+  padding: 10px 22px 19px;
+  min-height: 72px;
+  display: grid;
+  place-items: center;
+}
+.exCaption > div {
+  font-size: clamp(15px, 1.18vw, 19px);
+  gap: 10px;
+  font-weight: 560;
+  line-height: 1.48;
+  color: #d2e3f0;
+}
+.exCaption .wicon {
+  flex: none;
+  color: #9ed4f0;
+}
+.exCaption [data-cue='0'] :is(span, .wicon) {
+  color: #8fe9fa;
+}
+.exCaption [data-cue='1'] :is(span, .wicon) {
+  color: #ffcc86;
+}
+.exCaption [data-cue='2'] :is(span, .wicon) {
+  color: #ebc8ff;
+}
+[data-moved='true'] .exCaption span {
+  color: #ffe1b1;
+}
+.exControls {
+  padding: 12px 23px 18px;
+}
+.exCompareHead {
+  justify-content: space-between;
+  gap: 10px;
+}
+.exCompareHead label {
+  font-size: clamp(16px, 1.32vw, 22px);
+  font-weight: 710;
+  white-space: nowrap;
+  color: #174969;
+}
+.exCompareHead > span {
+  color: #536b7b;
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.4;
+  text-align: center;
+}
+[data-moved='true'] .exCompareHead > span {
+  color: #0c625a;
+  font-size: 16px;
+  font-weight: 650;
+}
+.w1 #examLab .exCompareHead button {
+  color: #345c72;
+  font-size: 14px;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+.exSlider {
+  gap: 16px;
+}
+.w1 #examLab .exSlider button {
+  color: #154769;
+  border: 1px solid #dbe6ed;
+  background: #f2f7fa;
+  border-radius: 50%;
+}
+#exDial {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+  height: 44px;
+  flex: 1;
+  cursor: pointer;
+  touch-action: pan-y;
+  background: linear-gradient(90deg, #1d789d 0 var(--at), #d9e7ed var(--at)) center/100% 6px no-repeat;
+}
+#exDial::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #13688c;
+  border: 3px solid white;
+  box-shadow:
+    0 0 0 1px #13688c,
+    0 3px 6px #1233452b;
+}
+#exDial::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #13688c;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px #13688c;
+}
+.exDerive {
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-height: 118px;
+  padding: 15px;
+  text-align: center;
+  background: #f7fcff;
+}
+.exDerive small {
+  font-weight: 680;
+  letter-spacing: 0.1em;
+  color: #356385;
+}
+.exDerive strong {
+  color: #154364;
+  font-size: clamp(18px, 1.85vw, 30px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.48;
+}
+.exMeta {
+  justify-content: space-between;
+  gap: 6px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 680;
+  color: #215780;
+}
+.exVersion {
+  border-radius: 14px;
+  padding: 3px;
+  gap: 1px;
+  background: #eff4f6;
+}
+.w1 #examLab .exVersion .wbutton {
+  border-radius: 11px;
+  font-size: 14px;
+  padding: 5px 11px;
+  min-height: 40px;
+  color: #486778;
+}
+.w1 #examLab .exVersion .wbutton[aria-pressed='true'] {
+  background: #fff;
+  color: #13446c;
+  box-shadow: 0 1px 6px #09334c17;
+}
+.exRead h2 {
+  margin: 19px 0 12px;
+  font-size: clamp(24px, 2vw, 34px);
+  letter-spacing: -0.025em;
+  font-weight: 760;
+}
+.exRead .exStem,
+.exRead .exTasks {
+  font-size: clamp(17px, 1.32vw, 21px);
+  line-height: 1.79;
+  color: #223d51;
+  font-weight: 500;
+}
+.exRead .exTerm {
+  display: inline;
+  padding: 1px 2px 2px;
+  min-width: 0;
+  min-height: 0;
+  line-height: inherit;
+  font: inherit;
+  font-weight: 670;
+  box-shadow: none;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--tint);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.6px;
+  text-decoration-color: color-mix(in srgb, var(--tint) 68%, white);
+  text-align: left;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.exRead .exTerm[data-v='0'] {
+  --tint: var(--cue0);
+  --ground: #d8f5ff;
+}
+.exRead .exTerm[data-v='1'] {
+  --tint: var(--cue1);
+  --ground: #ffedcc;
+}
+.exRead .exTerm[data-v='2'] {
+  --tint: var(--cue2);
+  --ground: #f1deff;
+}
+.exRead .exTerm:is(:hover, [aria-pressed='true']) {
+  background: var(--ground);
+  text-decoration-color: currentColor;
+}
+.exRead .exTasks {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  line-height: 1.6;
+}
+.exTask {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.exTask b {
+  font-size: 0.91em;
+  color: #536c7d;
+  flex: none;
+}
+.exTask > span {
+  flex: auto;
+  font-weight: 580;
+}
+.exRead .exTask > span {
+  min-width: 0;
+}
+.exRead .exTask {
+  align-items: flex-start;
+}
+.exRead .exTask > small {
+  line-height: 1.9;
+}
+.exRead .exTask > b {
+  line-height: 1.75;
+}
+.w1 #examLab .exFind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  max-width: 100%;
+  min-height: 30px;
+  min-width: 0;
+  padding: 0 2px;
+  line-height: inherit;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: none;
+  white-space: normal;
+  vertical-align: baseline;
+}
+.exFind svg {
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.13em;
+  color: #0a7568;
+  margin-left: 0.22em;
+}
+.w1 #examLab .exFind:not(:disabled):is(:hover, [aria-pressed='true']) {
+  background: #d9f7ee;
+  color: #065e51;
+}
+.w1 #examLab .exFind:disabled {
+  opacity: 1;
+  cursor: text;
+}
+.exFind:disabled svg {
+  display: none;
+}
+.exCaption [data-cue='goal'] :is(span, .wicon) {
+  color: #90f5ce;
+}
+.exTask small {
+  white-space: nowrap;
+  font-size: 0.82em;
+  font-weight: 560;
+  color: #627785;
+}
+.exRead {
+  margin-bottom: 22px;
+}
+.exResponse {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-top: 1px solid #e3ebef;
+  padding-top: 21px;
+}
+.exAsk {
+  font-size: 14px;
+  font-weight: 550;
+  color: #4a687d;
+  margin-bottom: 13px;
+}
+.exFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.exFields > label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 670;
+}
+.exFields input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  padding: 7px 8px;
+  min-height: 46px;
+  border: 1.4px solid #bbceda;
+  background: #f9fcfd;
+  border-radius: 10px;
+  font-weight: 650;
+  text-align: center;
+  font-size: 18px;
+}
+.exFields label:has(+ label:nth-child(3)),
+.exFields label:last-child:nth-child(3) {
+  grid-column: auto;
+}
+.exFields label:last-child:nth-child(3) {
+  grid-column: 1/-1;
+}
+.exFields label span,
+.exFields label small {
+  white-space: nowrap;
+}
+.exFields label small {
+  font-size: 16px;
+  font-weight: 590;
+  color: #324e60;
+}
+.exFields label small:empty {
+  display: none;
+}
+.exChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.exChoices button {
+  gap: 10px;
+  font-size: 17px;
+  justify-content: flex-start;
+  min-height: 57px;
+  border-color: #d2e0e7;
+  padding: 9px 12px;
+  background: #fcfdff;
+}
+.exChoices button b {
+  font-size: 14px;
+  font-weight: 710;
+  color: #476478;
+  background: #eaf2f6;
+  border-radius: 8px;
+  min-width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.exChoices button:hover {
+  border-color: #719ebc;
+}
+.exChoices button[aria-pressed='true'] {
+  border-color: #18658f;
+  background: #eaf6ff;
+  box-shadow: inset 0 0 0 1px #18658f;
+}
+.exChoices button[aria-pressed='true'] b {
+  background: #185a81;
+  color: white;
+}
+.exResponse [data-feedback='true'] {
+  border-color: #12825e;
+  background: #ecfaf2;
+  box-shadow: inset 0 0 0 1px #148673;
+}
+.exResponse [data-feedback='false'] {
+  border-color: #ba6012;
+  background: #fffaed;
+  box-shadow: inset 0 0 0 1px #ba6012;
+}
+.exReply,
+.exSafe {
+  margin-top: 14px;
+  color: #934300;
+  background: #fff4df;
+  font-size: 15px;
+  line-height: 1.58;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 550;
+}
+.exReply.ok,
+.exSafe {
+  color: #075841;
+  background: #e5f7ef;
+}
+.exSafe {
+  margin-top: 0;
+}
+.exAction {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.exStepButtons {
+  gap: 12px;
+}
+.w1 #examLab .exStepButtons .wbutton {
+  flex: 1;
+  min-height: 51px;
+  font-size: 16px;
+  padding: 10px 9px;
+}
+.exProgress {
+  color: #155982;
+  gap: 6px;
+  font-size: 16px;
+}
+.exProgress b {
+  margin-right: auto;
+}
+.exProgress i {
+  width: 28px;
+  height: 5px;
+  border-radius: 3px;
+  background: #e0ebf1;
+}
+.exProgress i.filled {
+  background: #277ba2;
+}
+.exWhy {
+  margin-top: 12px;
+  font-size: clamp(17px, 1.3vw, 21px);
+  color: #213f52;
+  line-height: 1.65;
+  font-weight: 530;
+}
+.exFinal {
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 710;
+  line-height: 1.53;
+  padding: 13px 14px;
+  background: #e5f6ef;
+  color: #105c46;
+  border-radius: 14px;
+  margin-top: 14px;
+}
+.w1 .exAction [data-w='exTry'] {
+  width: 100%;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.exSource {
+  justify-content: space-between;
+  margin-top: 13px;
+  color: #526e7e;
+  font-size: 13px;
+}
+.w1 .exChooser.wpanel {
+  width: min(1030px, 96vw);
+}
+.exPickList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.exPickList button {
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  padding: 9px;
+  gap: 12px;
+  min-height: 95px;
+}
+.exPickList button[aria-current='true'],
+.exPickList button:hover {
+  border-color: #28729f;
+  background: #eff9ff;
+}
+.exPickList .exThumb {
+  width: 38%;
+  flex: none;
+  background: radial-gradient(ellipse at center, #19435f, #081e32);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exPickList .exThumb svg {
+  width: 100%;
+  display: block;
+}
+.exPickList button > div:last-child {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.exPickList small {
+  font-size: 12px;
+  color: #456076;
+  font-weight: 620;
+  line-height: 1.35;
+}
+.exPickList strong {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.exPickList button span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #116247;
+  font-size: 13px;
+}
+.exPickFoot {
+  width: 100%;
+  justify-content: space-between;
+  color: #2a4f65;
+  font-weight: 660;
+}
+.w1 .exPrintDialog.wpanel,
+.w1 .exNotes.wpanel {
+  width: min(550px, 96vw);
+}
+.exPrintDialog p,
+.exNotes p {
+  font-weight: 500;
+  line-height: 1.6;
+  color: #3a5a6c;
+  margin: 8px 0;
+}
+.exOptions legend {
+  color: #1d4764;
+  font-weight: 680;
+}
+.exOptions > label {
+  font-size: 17px;
+  font-weight: 620;
+  min-height: 48px;
+}
+.exOptions input {
+  accent-color: #175982;
+  width: 19px;
+  height: 19px;
+}
+.exAskClass {
+  border-radius: 16px;
+  background: #edf7ff;
+  padding: 17px 20px;
+}
+.exAskClass h3 {
+  margin: 8px 0;
+  font-size: 20px;
+}
+.exTeacher a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 15px;
+  color: #185686;
+  min-height: 43px;
+  gap: 6px;
+}
+.exPass {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 16px 5px;
+  border-bottom: 1px solid #dce7ed;
+}
+.exPass strong {
+  font-size: 27px;
+  color: #144c74;
+}
+.exPass canvas {
+  width: 130px;
+  flex: none;
+}
+.exTeacher h4 {
+  margin-bottom: 5px;
+}
+@media (min-width: 1650px) {
+  .exTop {
+    min-height: 94px;
+  }
+  .exControls {
+    padding: 20px 30px 23px;
+  }
+  .exCaption {
+    min-height: 85px;
+  }
+}
+@media (max-height: 810px) and (min-width: 835px) {
+  .exTop {
+    min-height: 68px;
+    padding: 7px 0;
+  }
+  .exPanel {
+    padding: 19px 23px;
+  }
+  .exControls {
+    padding: 7px 20px 11px;
+  }
+  .exCaption {
+    min-height: 55px;
+    padding: 6px 18px 12px;
+  }
+  .exDeck {
+    height: clamp(290px, calc(100svh - 362px), 520px);
+  }
+  .exRead {
+    margin-bottom: 15px;
+  }
+  .exRead h2 {
+    font-size: 24px;
+    margin: 12px 0 9px;
+  }
+  .exRead .exStem,
+  .exRead .exTasks {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .exRead .exTasks {
+    margin-top: 12px;
+    gap: 5px;
+  }
+  .exResponse {
+    padding-top: 14px;
+  }
+  .exAction {
+    padding-top: 13px;
+  }
+  .exDerive {
+    min-height: 105px;
+  }
+  .exHud {
+    padding: 10px 14px 0;
+  }
+}
+@media (max-width: 1180px) {
+  .exTop {
+    grid-template-columns: 1fr auto auto;
+    gap: 14px;
+  }
+  .exTools {
+    gap: 2px;
+  }
+  #examLab .exTools [data-w='exPrint'] span {
+    display: none;
+  }
+  .exGrid {
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 37.5vw, 405px);
+  }
+  .exGuide span {
+    display: none;
+  }
+  .exGuide {
+    padding: 8px;
+  }
+  .exHud {
+    gap: 4px;
+  }
+  .exFields {
+    gap: 8px;
+  }
+  .exFields label {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .exFields label small {
+    font-size: 15px;
+  }
+  .exChoices button {
+    font-size: 16px;
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .exRead .exStem,
+  .exRead .exTasks {
+    font-size: 17px;
+  }
+  .exStage .exCompareHead button span {
+    display: none;
+  }
+}
+@media (min-width: 835px) and (max-width: 1030px) {
+  .exGrid {
+    grid-template-columns: minmax(0, 1fr) 357px;
+    gap: 11px;
+  }
+  .exPanel {
+    padding: 17px;
+  }
+  .exHud {
+    padding-inline: 10px;
+  }
+  .w1 #examLab .exViews .wbutton {
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+  .exStatus {
+    font-size: 14px;
+    gap: 5px;
+  }
+  #examLab:lang(en) [data-code] .exStatus {
+    font-size: 13px;
+  }
+  #examLab:lang(en) .exMeta {
+    font-size: 13px;
+  }
+  .exPickList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 960px) {
+  .exTools [data-w='exLeave'] span {
+    display: none;
+  }
+  .exTools [data-w='exLeave']::after {
+    content: attr(aria-label);
+    font-size: 13px;
+  }
+  .exTools [data-w='exLeave'] .wicon {
+    display: none;
+  }
+  .exBrand > span svg {
+    width: 29px;
+    height: 29px;
+  }
+  .exBrand {
+    gap: 6px;
+  }
+  .exTools {
+    gap: 0;
+  }
+  .exSource span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 834px) {
+  .w1.figures.examOpen #mathLab {
+    width: min(96vw, 740px);
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .exGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid #d4e1e7;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .exPanel {
+    display: contents;
+  }
+  .exRead {
+    order: 1;
+    padding: 14px 21px 18px;
+    margin: 0;
+  }
+  .exStage {
+    order: 2;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .exResponse {
+    order: 3;
+    padding: 17px 20px 19px;
+    border-top: 1px solid #e1eaef;
+  }
+  .exTop {
+    min-height: 64px;
+    padding-block: 7px;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px;
+  }
+  .exTools .wbutton {
+    padding: 0;
+  }
+  .exBrand b {
+    font-size: 17px;
+  }
+  .exRead h2 {
+    font-size: 23px;
+    margin: 8px 0;
+  }
+  .exRead .exTasks {
+    margin-top: 11px;
+    gap: 5px;
+  }
+  .exRead .exStem,
+  .exRead .exTasks {
+    line-height: 1.58;
+    font-size: 17px;
+  }
+  .exHud {
+    padding: 11px 16px 0;
+  }
+  .exCaption {
+    padding: 8px 19px 13px;
+    min-height: 55px;
+  }
+  .exCaption > div {
+    font-size: 15px;
+  }
+  .exControls {
+    padding: 4px 18px 11px;
+  }
+  .exDeck {
+    height: clamp(249px, 35svh, 56vw);
+    flex: auto;
+  }
+  .exAction {
+    padding-top: 14px;
+  }
+  .exAsk {
+    margin-bottom: 10px;
+  }
+  .exReply {
+    margin-top: 12px;
+  }
+  .exGuide span {
+    display: inline;
+  }
+  .exDerive {
+    min-height: 80px;
+  }
+  .exPickList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exChoices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .exChoices button {
+    justify-content: center;
+  }
+  .exTop .exTools [data-w='exLeave'] {
+    padding-inline: 8px;
+  }
+  .exTools [data-w='exLeave']::after {
+    display: none;
+  }
+  .exTools [data-w='exLeave'] .wicon {
+    display: block;
+  }
+  .exStage {
+    scroll-margin-top: 4px;
+  }
+}
+@media (max-width: 695px) {
+  .exTools [data-w='stage'],
+  .exTools [data-w='exPrint'] {
+    display: none;
+  }
+  .exTop {
+    grid-template-columns: auto 1fr auto;
+    gap: 5px;
+  }
+  .exNav {
+    justify-self: center;
+    gap: 0;
+    border: none;
+    padding: 0;
+    background: none;
+  }
+  .exPicker {
+    gap: 4px;
+    border: 1px solid #cddde5;
+    background: white;
+    padding: 7px 9px;
+    font-size: 15px;
+  }
+  .exPicker span {
+    display: none;
+  }
+  .exGuide span {
+    display: none;
+  }
+  .exChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exChoices button {
+    justify-content: flex-start;
+    padding: 6px 11px;
+    min-height: 46px;
+  }
+  .exRead .exStem,
+  .exRead .exTasks {
+    font-size: 16px;
+    line-height: 1.61;
+  }
+  .exRead .exTasks {
+    margin-top: 7px;
+    gap: 3px;
+  }
+  .exStatus {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .exBrand small {
+    font-size: 10px;
+  }
+  .exBrand b {
+    font-size: 16px;
+  }
+  .exPickList .exThumb {
+    width: 32%;
+  }
+  .exPickList button {
+    gap: 7px;
+    min-height: 73px;
+  }
+  .w1 .exChooser.wpanel,
+  .w1 .exNotes.wpanel,
+  .w1 .exPrintDialog.wpanel {
+    width: 100vw;
+  }
+  .exCompareHead > span {
+    font-size: 13px;
+  }
+  [data-moved='true'] .exCompareHead > span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 540px) {
+  .exTop {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .exTop .exTools [data-w='exLeave'] .wicon {
+    display: none;
+  }
+  .exTools [data-w='exLeave']::after {
+    display: block;
+    content: '模型';
+    font-size: 14px;
+  }
+  :lang(en) .exTools [data-w='exLeave']::after {
+    content: 'Lab';
+  }
+  .exBrand > span,
+  .exPicker > svg:first-child,
+  .exBrand small {
+    display: none;
+  }
+  .exBrand b {
+    font-size: 0;
+  }
+  .exBrand b::before {
+    content: 'DSE 007';
+    font-size: 16px;
+    letter-spacing: -0.03em;
+    color: #104771;
+  }
+  .exNav {
+    gap: 0;
+  }
+  .exPicker {
+    font-size: 14px;
+    gap: 4px;
+    padding: 5px 6px;
+  }
+  .w1 #examLab .exTools .wbutton {
+    padding-inline: 3px;
+  }
+  .w1 #examLab .exVersion .wbutton {
+    font-size: 13px;
+    min-height: 39px;
+    padding: 4px 8px;
+  }
+  .exRead {
+    padding: 10px 15px 14px;
+  }
+  .exRead h2 {
+    font-size: 21px;
+    margin: 6px 0 7px;
+  }
+  .exMeta {
+    font-size: 13px;
+  }
+  #examLab:lang(en) .exMeta {
+    font-size: 12px;
+  }
+  .exRead .exStem,
+  .exRead .exTasks {
+    font-size: 16px;
+    line-height: 1.59;
+  }
+  .exRead .exTask {
+    gap: 6px;
+  }
+  .exResponse {
+    padding: 13px 15px 15px;
+  }
+  .exDeck {
+    height: clamp(205px, 30svh, 68vw);
+  }
+  .exHud {
+    padding: 8px 11px 0;
+  }
+  .w1 #examLab .exViews .wbutton {
+    min-width: 44px;
+    min-height: 38px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+  .exViews {
+    padding: 2px;
+    gap: 0;
+  }
+  [data-code^='E01'] .exStatus {
+    font-size: 12px;
+  }
+  .exCaption {
+    min-height: 50px;
+    padding: 8px 14px 10px;
+  }
+  .exCaption > div {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .exControls {
+    padding: 4px 13px 7px;
+  }
+  .exCompareHead {
+    gap: 6px;
+  }
+  .exCompareHead label {
+    font-size: 15px;
+  }
+  .exCompareHead > span {
+    font-size: 12px;
+  }
+  .exCompareHead .wbutton {
+    padding-inline: 3px;
+  }
+  [data-moved='true'] .exCompareHead > span {
+    font-size: 13px;
+  }
+  .exSlider {
+    gap: 13px;
+  }
+  .exAction {
+    padding-top: 11px;
+  }
+  .exDerive {
+    min-height: 73px;
+    padding: 10px;
+  }
+  .exWhy {
+    font-size: 16px;
+    margin-top: 9px;
+  }
+  .exAsk {
+    font-size: 13px;
+  }
+  .exSource {
+    margin: 11px 10px;
+    font-size: 12px;
+  }
+  .exPickList {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .exPickList .exThumb {
+    width: 92px;
+  }
+  .exPickFoot {
+    font-size: 14px;
+  }
+  .exPickList strong {
+    font-size: 16px;
+  }
+  .exPickFoot .wbutton {
+    font-size: 14px;
+  }
+  .exFields input {
+    padding-inline: 4px;
+  }
+  .exTools .exLang {
+    font-size: 14px;
+    padding: 4px;
+  }
+  .exStepButtons {
+    gap: 6px;
+  }
+  .w1 #examLab .exStepButtons .wbutton {
+    font-size: 15px;
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 374px) {
+  .exBrand {
+    display: none;
+  }
+  .exNav .exPicker {
+    padding-inline: 4px;
+    gap: 1px;
+  }
+  .exTop .exTools .exLang {
+    min-width: 40px;
+  }
+  .exTask small {
+    font-size: 12px;
+  }
+  .exRead,
+  .exResponse {
+    padding-inline: 10px;
+  }
+  .exRead .exStem,
+  .exRead .exTasks {
+    font-size: 15px;
+  }
+  .exMeta {
+    flex-wrap: wrap;
+  }
+  .exFields label {
+    gap: 4px;
+    font-size: 15px;
+  }
+  .exFields label small {
+    font-size: 14px;
+  }
+  .w1 #examLab .exViews .wbutton {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .exChoices button {
+    padding: 6px 7px;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .exPass {
+    display: block;
+  }
+}
+.w1.wstage.examOpen #mathLab {
+  width: min(97vw, 1690px);
+  margin: auto;
+}
+.wstage .exTop {
+  display: flex;
+  justify-content: space-between;
+  min-height: 66px;
+}
+.wstage .exTop .exBrand {
+  display: flex;
+}
+.wstage .exTop .exTools,
+.wstage .exSource {
+  display: none;
+}
+.wstage .exAction .wbutton {
+  flex: auto;
+}
+.wstage .exBoard {
+  min-height: 0;
+}
+.wstage .exDeck {
+  height: clamp(220px, calc(var(--extent) - 352px), 780px);
+}
+.wstage.wfocus .exControls {
+  display: none;
+}
+.wstage.wfocus #examLab[data-step='0'] .exDeck {
+  height: clamp(240px, calc(var(--extent) - 229px), 828px);
+}
+.wstage.wfocus #examLab .exPanel {
+  justify-content: center;
+}
+.wstage.wfocus .exRead .exStem,
+.wstage.wfocus .exRead .exTasks {
+  font-size: clamp(18px, 1.4vw, 26px);
+}
+.wstage.wfocus .exResponse {
+  flex: 0;
+}
+@media (max-width: 834px) {
+  .wstage .exDeck,
+  .wstage.wfocus #examLab[data-step='0'] .exDeck {
+    height: clamp(205px, 34svh, 72vw);
+  }
+}
+@media (min-width: 835px) {
+  [data-dd365-work] #examLab .exDeck {
+    height: clamp(300px, calc(100svh - 480px), 664px);
+  }
+}
+@media print {
+  #paper .exPage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 264mm;
+    width: 100%;
+    color: #162f42;
+    font:
+      11.75pt/1.57 -apple-system,
+      BlinkMacSystemFont,
+      'PingFang HK',
+      'Noto Sans HK',
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  #paper .exPage .exLetterhead,
+  #paper .exByline,
+  #paper .exPage footer,
+  #paper .exWriteFields {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4mm;
+  }
+  #paper .exLetterhead {
+    border-bottom: 0.6mm solid #193c55;
+    padding: 1.8mm 0 3.2mm;
+    font-size: 10.5pt;
+    color: #153d5a;
+  }
+  #paper .exLetterhead strong {
+    font-size: 12pt;
+    letter-spacing: 0.06em;
+  }
+  #paper .exLetterhead b {
+    color: #195775;
+  }
+  #paper .exByline {
+    margin-top: 5mm;
+    font-size: 10pt;
+    color: #355469;
+  }
+  #paper .exPage h2 {
+    font-size: 18pt;
+    display: flex;
+    align-items: baseline;
+    gap: 4mm;
+    margin: 4mm 0 2.5mm;
+  }
+  #paper .exPage h2 span {
+    font-size: 16pt;
+    color: #156383;
+  }
+  #paper .exPage .exStem {
+    margin: 0 0 2.5mm;
+  }
+  #paper .exPage .exTasks {
+    display: grid;
+    gap: 1mm;
+  }
+  #paper .exPage .exTask > span {
+    font-weight: 550;
+  }
+  #paper .exPage .exTask small {
+    font-size: 10.5pt;
+  }
+  #paper .exPaperPic {
+    width: 148mm;
+    height: 82.2mm;
+    margin: 4mm auto 1.5mm;
+  }
+  #paper .exPaperPic svg,
+  #paper .exWorkedRow svg {
+    width: 100%;
+    height: auto;
+  }
+  #paper .exPaperNote {
+    text-align: center;
+    color: #405f72;
+    font-size: 10pt;
+  }
+  #paper .exPrintChoices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 4mm;
+    gap: 2mm;
+  }
+  #paper .exPrintChoices div {
+    border: 0.28mm solid #9db2bf;
+    padding: 2mm 2.5mm;
+    border-radius: 2mm;
+    font-size: 11pt;
+  }
+  #paper .exPrintChoices b {
+    color: #174661;
+    margin-right: 2mm;
+  }
+  #paper .exWriting {
+    margin-top: 5mm;
+    color: #304f63;
+    font-size: 11pt;
+  }
+  #paper .exWriting div {
+    height: 11mm;
+    border-bottom: 0.23mm solid #b6c6ce;
+  }
+  #paper .exWriteFields {
+    margin: 5mm 0 0;
+    border-top: 0.36mm solid #466a7f;
+    padding-top: 3mm;
+    font-size: 12pt;
+    font-weight: 660;
+  }
+  #paper .exPage footer {
+    border-top: 0.3mm solid #bdccd4;
+    margin-top: auto;
+    padding-top: 2mm;
+    font-size: 8.8pt;
+    color: #405e72;
+  }
+  #paper .exPage footer b {
+    white-space: nowrap;
+    color: #194461;
+  }
+  #paper .exWorked {
+    margin-top: 4mm;
+  }
+  #paper .exWorkedRow {
+    display: grid;
+    grid-template-columns: 72mm minmax(0, 1fr);
+    align-items: center;
+    border-top: 0.26mm solid #bccfda;
+    gap: 5mm;
+    min-height: 45mm;
+  }
+  #paper .exWorkedRow > div + div {
+    font-size: 11.3pt;
+    line-height: 1.5;
+  }
+  #paper .exWorkedRow b {
+    color: #15577b;
+    letter-spacing: 0.05em;
+  }
+  #paper .exWorkedRow strong {
+    display: block;
+    color: #183c56;
+    margin-top: 1.7mm;
+    font-size: 12.6pt;
+  }
+  #paper .exCompare {
+    margin-top: 3mm;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #2d4b61;
+  }
+}
+/* Compare exactly the two questions the class can reopen by code. */
+.exCompareLink {
+  position: relative;
+  display: grid;
+  align-self: stretch;
+  gap: 5px;
+  text-align: left;
+  justify-content: stretch;
+  margin: 17px 0 0;
+  padding: 12px 32px 13px 15px;
+  border: 1px solid #deebf0;
+  background: #f4f9fb;
+}
+.exCompareLink span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1b5c78;
+  font-weight: 750;
+  font-size: 14px;
+}
+.exCompareLink b {
+  color: #34576c;
+  font-size: 15px;
+  font-weight: 530;
+  line-height: 1.55;
+}
+.exCompareLink > .wicon {
+  position: absolute;
+  right: 10px;
+  top: calc(50% - 9px);
+  color: #346987;
+}
+.exCompareLink:hover {
+  background: #e6f4fb;
+}
+.exResponse:has(.exAsk, .exChoices, .exSafe) .exCompareLink {
+  order: 1;
+}
+.exResponse:has(.exAsk, .exChoices, .exSafe) .exAction {
+  order: 2;
+}
+.exResponse:has(.exReply:not([hidden])) .exCompareLink {
+  display: none;
+}
+.w1 .exPairDialog.wpanel {
+  width: min(980px, 96vw);
+}
+.exPairPrompt {
+  font-size: 20px;
+  line-height: 1.52;
+  margin-bottom: 16px;
+}
+.exTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+.exTwo > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid #d6e3ea;
+  border-radius: 17px;
+  overflow: hidden;
+}
+.exTwo > div > strong {
+  font-size: 17px;
+  padding: 12px 16px;
+}
+.exTwo strong b {
+  color: #135e88;
+  margin-right: 7px;
+}
+.exPairPic {
+  background: radial-gradient(ellipse at center, #184263, #081d30);
+}
+.exPairPic svg {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.exTwo p {
+  line-height: 1.6;
+  margin: 13px 16px;
+  color: #1d394e;
+  font-size: 16px;
+}
+.exTwo .exTasks {
+  display: grid;
+  gap: 5px;
+  line-height: 1.45;
+  margin: 0 16px 16px;
+  font-size: 15px;
+}
+.exTwo .exTask small {
+  display: none;
+}
+.exTwo .exTask {
+  gap: 5px;
+}
+.exTwo mark {
+  color: #82430b;
+  background: #ffebbe;
+  border-radius: 3px;
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.exTwo em {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: #13587d;
+  font-weight: 710;
+  font-size: 16px;
+  font-style: normal;
+  padding: 0 16px 12px;
+}
+.w1 .exTwo .wbutton {
+  margin-top: auto;
+  color: #195271;
+  border-top: 1px solid #dbe6ed;
+  background: #f7fafc;
+  border-radius: 0;
+}
+.exLinkText {
+  padding: 14px 18px;
+  line-height: 1.6;
+  font-weight: 620;
+  color: #135947;
+  background: #ebf8f2;
+  margin-top: 14px;
+  border-radius: 14px;
+}
+.exRead .exTerm:is(:hover, [aria-pressed='true']) {
+  color: var(--tint);
+}
+.w1 #examLab .exTerm[aria-pressed='true'] {
+  color: var(--tint);
+}
+#examLab[data-hosted] .exBrand > span,
+#examLab[data-hosted] .exBrand small,
+#examLab[data-hosted] .exLang {
+  display: none;
+}
+.w1 .exTools [data-w='exLeave'] {
+  white-space: nowrap;
+}
+@media (max-height: 820px) and (min-width: 835px) {
+  .exCompareLink {
+    margin: 12px 0 0;
+    padding: 8px 30px 8px 11px;
+    gap: 3px;
+  }
+  .exCompareLink b {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .exCompareLink span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 834px) {
+  .exResponse .exCompareLink,
+  .exResponse:has(.exAsk, .exChoices, .exSafe) .exCompareLink {
+    order: 3;
+  }
+  .exCompareLink {
+    margin-top: 14px;
+    padding-block: 10px;
+  }
+  .exCompareLink b {
+    font-size: 14px;
+  }
+  .exPairPrompt {
+    font-size: 17px;
+  }
+  .exTwo {
+    gap: 9px;
+  }
+  .exTwo p,
+  .exTwo em {
+    font-size: 14px;
+    margin: 10px;
+  }
+  .exTwo em {
+    padding: 0;
+  }
+  .exTwo > div > strong {
+    padding: 9px 10px;
+    font-size: 15px;
+  }
+  .exTwo .exTasks {
+    margin: 0 10px 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 580px) {
+  .exPairDialog .wbody {
+    padding: 15px 10px;
+  }
+  .exTwo > div {
+    border-radius: 11px;
+  }
+  .exTwo p,
+  .exTwo em {
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 8px;
+  }
+  .w1 .exTwo .wbutton {
+    font-size: 13px;
+    padding: 7px 4px;
+    gap: 4px;
+  }
+  .exTwo > div > strong {
+    font-size: 14px;
+  }
+  .exTwo .exTasks {
+    margin: 0 8px 8px;
+    font-size: 13px;
+  }
+  .exPairPic svg {
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  .exPairPrompt,
+  .exLinkText {
+    font-size: 15px;
+    padding-inline: 7px;
+  }
+}
+
+/* 007 · Read the givens one at a time, then locate the unknowns. */
+#examLab .exBuildCount {
+  color: #cce2ee;
+  padding: 8px 13px;
+  border: 1px solid #b1daf439;
+  background: #072033a6;
+  font-size: 15px;
+  font-weight: 640;
+  letter-spacing: 0.06em;
+  border-radius: 12px;
+}
+#examLab[data-build='true'] .exStatus {
+  max-width: 42%;
+}
+#examLab[data-build='true'] .exRead {
+  display: flex;
+  flex-direction: column;
+  flex: auto;
+  margin-bottom: 14px;
+}
+#examLab[data-build='true'] .exPrompt {
+  display: flex;
+  flex-direction: column;
+  flex: auto;
+}
+#examLab[data-build='true'] .exResponse {
+  border-top: 1px solid #e3ebef;
+  flex: none;
+  padding-top: 17px;
+}
+#examLab[data-build='true'] .exRead h2 {
+  margin: 16px 0 8px;
+}
+.exReadHead,
+.exFullHead,
+.exReadHead b,
+.exFullHead span,
+.exReadButtons {
+  display: flex;
+  align-items: center;
+}
+.exReadHead,
+.exFullHead {
+  justify-content: space-between;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.exReadHead b,
+.exFullHead > span {
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 690;
+  color: #106956;
+}
+.w1 #examLab .exReadHead .wbutton,
+.w1 #examLab .exFullHead .wbutton {
+  color: #175679;
+  padding: 6px 9px;
+  font-size: 15px;
+  border-radius: 9px;
+  background: #edf5f9;
+  min-height: 38px;
+  gap: 5px;
+}
+.w1 #examLab .exReadHead .wbutton {
+  flex-direction: row-reverse;
+}
+.w1 #examLab :is(.exReadHead, .exFullHead) .wbutton:hover {
+  background: #dcebf4;
+}
+.exReadButtons {
+  gap: 9px;
+  align-items: stretch;
+}
+.w1 #examLab .exReadButtons .wbutton {
+  min-height: 48px;
+  border-radius: 13px;
+  padding: 8px;
+}
+.w1 #examLab .exReadButtons .wbutton.only {
+  min-width: 46px;
+  min-height: 48px;
+  border: 1px solid #d6e4eb;
+}
+.w1 #examLab .exReadButtons [data-w='exPlay'][aria-pressed='true'] {
+  background: #155881;
+  color: white;
+}
+.w1 #examLab .exReadButtons [data-w='exLater'] {
+  flex: 1;
+  font-size: 17px;
+  flex-direction: row-reverse;
+  gap: 10px;
+}
+.exLines {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  flex: auto;
+  gap: 4px;
+}
+.exJump {
+  display: none;
+}
+#examLab :is(.exLine, .exJump button)[data-cue='0'] {
+  --line: var(--cue0);
+  --pale: #e9f8fd;
+  --edge: #98daef;
+}
+#examLab :is(.exLine, .exJump button)[data-cue='1'] {
+  --line: var(--cue1);
+  --pale: #fff5e5;
+  --edge: #f7cc83;
+}
+#examLab :is(.exLine, .exJump button)[data-cue='2'] {
+  --line: var(--cue2);
+  --pale: #f8f0ff;
+  --edge: #d8b7ec;
+}
+#examLab :is(.exLine, .exJump button)[data-cue='goal'] {
+  --line: #00664e;
+  --pale: #e6faf2;
+  --edge: #8fdbc2;
+}
+.w1 #examLab .exLine {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 13px;
+  background: transparent;
+  border: 1.3px solid transparent;
+  box-shadow: none;
+  color: #536977;
+  font-size: clamp(16px, 1.27vw, 21px);
+  line-height: 1.5;
+  white-space: normal;
+  text-align: left;
+  font-weight: 490;
+  height: auto;
+  width: 100%;
+  position: relative;
+  overflow: visible;
+  min-width: 0;
+}
+#examLab .exCount {
+  display: grid;
+  place-content: center;
+  color: #586f80;
+  background: #f7fafc;
+  font-weight: 680;
+  font-size: 14px;
+  width: 27px;
+  height: 27px;
+  flex: none;
+  border: 1px solid #d7e3ea;
+  border-radius: 50%;
+}
+#examLab .exLine strong {
+  font-weight: 610;
+}
+.w1 #examLab .exLine[data-done='true'] {
+  color: #263f50;
+}
+.w1 #examLab .exLine[data-done='true'] .exCount {
+  background: var(--pale);
+  color: var(--line);
+  border-color: var(--edge);
+}
+.w1 #examLab .exLine:is([data-done='true'], [aria-current='step']) strong {
+  color: var(--line);
+  font-weight: 710;
+}
+.w1 #examLab .exLine:hover {
+  background: #f1f6f9;
+}
+.w1 #examLab .exLine[aria-current='step'] {
+  background: var(--pale);
+  border-color: var(--edge);
+  color: #172e41;
+  font-weight: 590;
+}
+.w1 #examLab .exLine[aria-current='step'] .exCount {
+  color: white;
+  background: var(--line);
+  border-color: var(--line);
+}
+.w1 #examLab .exLine[data-changed='true'] strong,
+.w1 #examLab .exTerm[data-changed='true'] {
+  background: #fff0ca;
+  color: var(--line, var(--tint));
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px #fff0ca;
+}
+.exPrecision {
+  font-size: 14px;
+  color: #476176;
+  line-height: 1.48;
+  font-weight: 570;
+  margin: 11px 0 0;
+}
+.exPage .exPrecision {
+  font-size: 10.5pt;
+  margin: 2mm 0;
+}
+#examLab[data-build='true'] .exCaption {
+  min-height: 78px;
+}
+#examLab[data-build='true'] .exCaption > div {
+  max-width: 95%;
+}
+#examLab[data-build='true'] .exCompareHead > span {
+  max-width: 48%;
+  text-wrap: balance;
+}
+.w1 #examLab .exViews .wbutton:disabled {
+  opacity: 0.46;
+}
+.w1 #examLab .exFullHead {
+  margin: 0 0 9px;
+}
+@media (min-width: 835px) and (max-height: 810px) {
+  #examLab[data-build='true'] .exPanel {
+    padding: 16px 19px;
+  }
+  #examLab[data-build='true'] .exRead h2 {
+    margin: 7px 0;
+  }
+  .w1 #examLab .exLine {
+    padding: 8px 10px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  #examLab[data-build='true'] .exResponse {
+    padding-top: 10px;
+  }
+  #examLab[data-build='true'] .exRead {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 834px) {
+  #examLab[data-build='true'] .exRead {
+    padding: 10px 17px 9px;
+    margin: 0;
+  }
+  #examLab[data-build='true'] .exRead h2 {
+    margin: 6px 0 4px;
+    font-size: 21px;
+  }
+  #examLab[data-build='true'] .exResponse {
+    padding: 10px 17px 13px;
+    order: 3;
+  }
+  #examLab[data-build='true'] .exCompareHead > span {
+    display: none;
+  }
+  #examLab[data-build='true'] .exStage {
+    order: 2;
+  }
+  .exReadHead {
+    gap: 3px;
+    margin: 0;
+  }
+  #examLab .exReadHead b {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .w1 #examLab .exReadHead .wbutton {
+    font-size: 14px;
+    min-height: 35px;
+  }
+  .w1 #examLab .exLine:not([aria-current='step']) {
+    display: none;
+  }
+  .w1 #examLab .exLine {
+    padding: 9px 12px;
+    min-height: 62px;
+    align-items: center;
+    font-size: 17px;
+  }
+  .w1 #examLab .exLine .exCount {
+    display: none;
+  }
+  .exJump {
+    display: flex;
+    gap: 7px;
+    margin: 1px 0 4px;
+  }
+  .w1 #examLab .exJump button {
+    flex: 1;
+    display: flex;
+    height: 39px;
+    min-height: 39px;
+    min-width: 0;
+    padding: 4px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #536c7b;
+    background: linear-gradient(#dce8ec, #dce8ec) center 91%/100% 4px no-repeat;
+    box-shadow: none;
+  }
+  .w1 #examLab .exJump button:is([aria-current='step'], [data-done='true']) {
+    background: linear-gradient(var(--line), var(--line)) center 91%/100% 4px no-repeat;
+    color: var(--line);
+  }
+  .w1 #examLab .exJump button[aria-current='step'] {
+    font-weight: 790;
+    background-color: var(--pale);
+  }
+  .exReadButtons {
+    gap: 8px;
+  }
+  #examLab[data-build='true'] .exCaption {
+    min-height: 61px;
+    padding: 7px 11px 12px;
+  }
+  #examLab[data-build='true'] .exCaption > div {
+    line-height: 1.4;
+    max-width: 100%;
+  }
+  #examLab[data-build='true'] .exDeck {
+    height: clamp(203px, 30svh, 60vw);
+  }
+  #examLab[data-build='true'] .exPrecision {
+    font-size: 13px;
+    margin: 5px 0 0;
+  }
+  #examLab[data-build='true'] .exHud {
+    padding: 7px 13px 0;
+  }
+  #examLab .exBuildCount {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 540px) {
+  #examLab[data-build='true'] .exRead {
+    padding: 6px 12px 9px;
+  }
+  #examLab[data-build='true'] .exRead h2 {
+    font-size: 20px;
+  }
+  .w1 #examLab .exLine {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  #examLab[data-build='true'] .exResponse {
+    padding: 9px 12px 11px;
+  }
+  #examLab[data-build='true'] .exControls {
+    padding: 0 12px 4px;
+  }
+  #examLab[data-build='true'] .exDeck {
+    height: clamp(185px, 28svh, 65vw);
+  }
+  #examLab[data-build='true'] .exCaption > div {
+    font-size: 14px;
+  }
+  .w1 #examLab .exReadButtons .wbutton.only {
+    min-width: 44px;
+  }
+  .w1 #examLab .exReadButtons [data-w='exLater'] {
+    font-size: 16px;
+  }
+  .w1 #examLab .exReadHead b .wicon {
+    display: none;
+  }
+  .w1 #examLab .exFullHead > span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 374px), (max-width: 540px) and (max-height: 755px) {
+  #examLab[data-build='true'] .exRead {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px;
+  }
+  #examLab[data-build='true'] .exPrompt {
+    display: contents;
+  }
+  #examLab[data-build='true'] :is(.exJump, .exLines, .exPrecision) {
+    grid-column: 1/-1;
+  }
+  #examLab[data-build='true'] .exReadHead {
+    justify-content: flex-end;
+  }
+  #examLab[data-build='true'] :is(.exReadHead b, .exMeta > span) {
+    display: none;
+  }
+  #examLab[data-build='true'] .exRead h2 {
+    display: none;
+  }
+  #examLab[data-build='true'] .exMeta {
+    margin-bottom: 5px;
+  }
+  .exReadButtons {
+    gap: 5px;
+  }
+  .w1 #examLab .exReadButtons [data-w='exLater'] {
+    gap: 5px;
+    padding: 4px;
+    font-size: 15px;
+  }
+  .w1 #examLab .exLine {
+    font-size: 15px;
+  }
+}
+/* Put the reading controls directly beneath the drawing on short displays. */
+@media (max-width: 834px) and (max-height: 812px) {
+  #examLab[data-build='true'] .exStage {
+    display: contents;
+  }
+  #examLab[data-build='true'] .exBoard {
+    order: 2;
+    isolation: isolate;
+    flex: none;
+  }
+  #examLab[data-build='true'] .exControls {
+    order: 4;
+    border-top: 1px solid var(--w-stroke);
+  }
+}
+@media (max-width: 374px) and (max-height: 620px) {
+  #examLab[data-build='true'] .exMeta {
+    margin-bottom: 0;
+  }
+  #examLab[data-build='true'] .exJump {
+    margin-bottom: 1px;
+  }
+  #examLab[data-build='true'] .exTop {
+    min-height: 49px;
+    padding-block: 1px;
+  }
+  #examLab[data-build='true'] .exDeck {
+    height: 161px;
+  }
+  #examLab[data-build='true'] .exCaption {
+    padding: 4px 10px 7px;
+    min-height: 45px;
+  }
+  #examLab[data-build='true'] .exCaption > div {
+    font-size: 13px;
+  }
+  #examLab[data-build='true'] .exHud {
+    padding: 3px 10px 0;
+  }
+  #examLab[data-build='true'] .exHud .exStatus {
+    font-size: 12px;
+  }
+  #examLab[data-build='true'][data-code^='E01'] .exStatus {
+    display: none;
+  }
+  #examLab[data-build='true'] .exRead {
+    padding-block: 2px 5px;
+  }
+  #examLab[data-build='true'] .exResponse {
+    padding-block: 6px;
+  }
+  #examLab[data-build='true'] .exPrecision {
+    margin-top: 1px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 835px) and (max-height: 695px) {
+  #examLab[data-build='true'] .exTop {
+    padding-block: 3px;
+    min-height: 60px;
+  }
+  #examLab[data-build='true'] .exPanel {
+    padding: 10px 14px;
+  }
+  #examLab[data-build='true'] .exDeck {
+    height: clamp(238px, calc(100svh - 325px), 338px);
+  }
+  #examLab[data-build='true'] .exCaption {
+    min-height: 60px;
+    padding-block: 7px;
+  }
+  #examLab[data-build='true'] .exControls {
+    padding-block: 4px 8px;
+  }
+  #examLab[data-build='true'] .exHud {
+    padding-top: 7px;
+  }
+  #examLab[data-build='true'] .exRead h2 {
+    font-size: 21px;
+    margin-block: 4px;
+  }
+  #examLab[data-build='true'] .exReadHead {
+    margin-bottom: 5px;
+  }
+  #examLab[data-build='true'] .exResponse {
+    padding-top: 6px;
+  }
+  #examLab[data-build='true'] .exLines {
+    gap: 2px;
+  }
+  .w1 #examLab .exLine {
+    padding: 5px 8px;
+    gap: 8px;
+    font-size: 15.5px;
+  }
+}
+
+#examLab .exValue {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #164968;
+  font-weight: 710;
+  white-space: nowrap;
+  font-size: clamp(16px, 1.32vw, 22px);
+}
+#examLab #exNumber {
+  background: #eff7fc;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: #115c84;
+  padding: 4px 2px;
+  text-align: center;
+  border-radius: 8px;
+  min-width: 42px;
+  width: var(--digits);
+  height: 37px;
+  border: 1px solid #c9dee9;
+  box-shadow: none;
+}
+#examLab #exNumber:focus {
+  outline: 2px solid #187fab;
+  outline-offset: 1px;
+  background: #fff;
+  min-width: 67px;
+}
+#examLab #exNumber::placeholder {
+  color: #185a79;
+  opacity: 1;
+}
+@media (max-width: 834px) {
+  #examLab[data-build='true'][data-moved='true'] .exCompareHead > span {
+    display: block;
+    font-size: 12px;
+    color: #74500b;
+    max-width: 45%;
+  }
+  #examLab .exValue {
+    font-size: 16px;
+    gap: 3px;
+  }
+  #examLab #exNumber {
+    height: 35px;
+    min-width: 36px;
+  }
+  #examLab[data-build='true'] .exCompareHead {
+    min-height: 50px;
+  }
+  #examLab .exCompareHead {
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+  .w1 #examLab .exCompareHead button {
+    padding: 6px;
+  }
+  #examLab .exCompareHead > span {
+    flex: 1;
+    min-width: 70px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* One shared reading position, with a model, question paper and true-shape construction. */
+.exBoard {
+  container: exstage / inline-size;
+}
+#examLab .exHud {
+  padding: 11px 14px 10px;
+  gap: 9px;
+}
+#examLab .exHud .exStatus {
+  display: none;
+}
+#examLab .exPaneTabs {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+#examLab .exPaneTabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  min-width: 0;
+  padding: 6px 13px;
+  border: 1px solid #8ab9d552;
+  border-radius: 11px;
+  background: #092137;
+  color: #d2e4f1;
+  font-size: clamp(14px, 1.05vw, 17px);
+  font-weight: 650;
+  gap: 7px;
+  white-space: nowrap;
+}
+#examLab .exPaneTabs [aria-pressed='true'] {
+  background: #e1f1f6;
+  color: #123a4c;
+  border-color: #e1f1f6;
+  opacity: 1;
+}
+#examLab .exPaneTabs button:hover:not(:disabled) {
+  border-color: #5fe6cf;
+}
+#examLab .exPaneTabs button:disabled {
+  cursor: default;
+}
+.exCheckIcon {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+}
+.exCheckIcon svg {
+  stroke-width: 2.6;
+}
+.exPaneTabs [aria-pressed='true'] .exCheckIcon {
+  color: #fff;
+  background: #08736c;
+}
+.exPaneTabs [aria-pressed='false'] .exCheckIcon {
+  color: #b7dce8;
+  background: #21415b;
+}
+.exPaneTabs [aria-pressed='true'] .exCheckIcon svg + svg,
+.exPaneTabs [aria-pressed='false'] .exCheckIcon svg:first-child {
+  display: none;
+}
+.exDeck {
+  width: 100%;
+  position: relative;
+  display: grid;
+  flex: 1 0 auto;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 9px;
+  padding-inline: 12px;
+}
+.exDeck[data-panes='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.exDeck[data-panes='3'] {
+  grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1.12fr) minmax(0, 1fr);
+  min-height: 420px;
+}
+.exDeck[data-panes='3'] [data-pane='model'] {
+  grid-row: 1 / 3;
+}
+.exPane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #acd4ee3d;
+  border-radius: 15px;
+  background: radial-gradient(ellipse at 54% 40%, #1c435f99, #06182cb0);
+}
+.exPane[data-pane='paper'] {
+  background: #fff;
+  border-color: #fff;
+  color: #1d3644;
+}
+.exPane[data-pane='flat'] {
+  background:
+    radial-gradient(#b1d4e155 0.85px, transparent 1px) center/19px 19px,
+    #eff8fa;
+  border-color: #cce1ea;
+  color: #164456;
+}
+.exPaneHead,
+.exPaneName {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.exPaneHead {
+  flex: none;
+  gap: 3px;
+  padding: 5px 6px 0 12px;
+  color: inherit;
+}
+.exPaneName {
+  margin-right: auto;
+  gap: 7px;
+  font-size: clamp(13px, 1.01vw, 17px);
+  line-height: 1.2;
+  font-weight: 670;
+}
+.exPaneName .wicon {
+  flex: none;
+}
+[data-pane='model'] .exPaneName {
+  color: #c2ddeb;
+}
+#examLab .exPaneHead > button {
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  min-height: 0;
+  min-width: 0;
+  flex: none;
+  color: inherit;
+  border-radius: 9px;
+  background: none;
+  border-color: transparent;
+  opacity: 0.8;
+}
+#examLab .exPaneHead > button:hover {
+  opacity: 1;
+  background: #4b90b42b;
+}
+#examLab [data-pane='model'] .exPaneHead > button:hover {
+  background: #96d4ff2a;
+}
+#examLab .exPaneName:empty {
+  display: none;
+}
+#examLab .exPaneHead .exViews {
+  gap: 0;
+  margin-right: auto;
+  padding: 2px;
+  border-radius: 10px;
+}
+.w1 #examLab .exPaneHead .exViews .wbutton {
+  min-height: 32px;
+  min-width: 39px;
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 4px 11px;
+}
+#examLab .exDeck[data-panes='1'] [data-pane='model'] {
+  border-color: transparent;
+  background: none;
+}
+#examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneHead {
+  padding: 0 3px;
+}
+#examLab .exDeck[data-panes='1'] .exViews {
+  margin-inline: auto;
+}
+#examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneHead:has(.exPaneName:only-child) {
+  display: none;
+}
+#examLab .exPicture,
+#examLab .exAuxSvg {
+  min-height: 0;
+  width: 100%;
+  flex: 1 1 0;
+  position: relative;
+  isolation: isolate;
+}
+#examLab[data-kind='space'] .exPicture {
+  cursor: grab;
+}
+#examLab[data-kind='space'] .exPicture:active {
+  cursor: grabbing;
+}
+#examLab .exAuxSvg {
+  -webkit-user-select: none;
+  user-select: none;
+}
+#examLab .exAuxSvg svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.exAuxSvg [data-hit],
+.exAuxSvg [data-line] {
+  cursor: pointer;
+}
+#examLab .exHud > :is(.exGuide, .exBuildCount) {
+  flex: none;
+  white-space: nowrap;
+}
+#examLab .exCaption > div {
+  text-wrap: pretty;
+}
+.exTopicFilter {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0 12px;
+  background: #fff;
+}
+.w1 .exTopicFilter .wbutton {
+  border: 1px solid #c7d9e2;
+  padding: 7px 14px;
+  font-size: 15px;
+  min-height: 38px;
+}
+.w1 .exTopicFilter [aria-pressed='true'] {
+  background: #064e59;
+  border-color: #064e59;
+  color: #fff;
+}
+@container exstage (min-width: 785px) {
+  #examLab .exHud .exStatus {
+    display: flex;
+    font-size: 14px;
+    max-width: 25%;
+  }
+}
+@container exstage (max-width: 680px) {
+  #examLab .exHud {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  #examLab .exPaneTabs {
+    gap: 4px;
+  }
+  #examLab .exPaneTabs button {
+    font-size: 14px;
+    min-height: 36px;
+    gap: 5px;
+    padding-inline: 9px;
+  }
+  #examLab .exGuide span {
+    display: none;
+  }
+  #examLab .exGuide {
+    width: 38px;
+    min-width: 38px;
+    min-height: 36px;
+    padding: 5px;
+  }
+  #examLab .exPaneHead {
+    padding: 3px 4px 0 8px;
+    gap: 1px;
+  }
+  #examLab .exPaneHead > button {
+    width: 30px;
+    height: 30px;
+  }
+  #examLab .exPaneName {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .exDeck {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+  .exDeck[data-panes='3'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 380px;
+  }
+  .w1 #examLab .exPaneHead .exViews .wbutton {
+    padding: 3px 7px;
+    font-size: 13px;
+    min-height: 29px;
+    min-width: 33px;
+  }
+}
+@container exstage (max-width: 510px) {
+  #examLab .exHud {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  #examLab .exPaneTabs button {
+    padding-inline: 7px;
+    font-size: 13px;
+    gap: 4px;
+    min-height: 34px;
+  }
+  #examLab .exCheckIcon {
+    width: 15px;
+    height: 15px;
+  }
+  #examLab .exCheckIcon svg {
+    width: 12px;
+    height: 12px;
+  }
+  #examLab .exBuildCount {
+    padding: 4px 6px;
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+  .exDeck[data-panes='3'] {
+    grid-template: minmax(0, 1.04fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(360px, 45svh, 450px);
+  }
+  .exDeck[data-panes='3'] [data-pane='model'] {
+    grid-row: 1;
+    grid-column: 1/3;
+  }
+  #examLab .exDeck[data-panes='3'] [data-pane]:not([data-pane='model']) .exPaneName span {
+    font-size: 0;
+  }
+  #examLab .exDeck[data-panes='3'] [data-pane]:not([data-pane='model']) .exPaneName span::after {
+    content: attr(data-brief);
+    font-size: 12px;
+  }
+  #examLab .exDeck[data-panes='3'] .exPaneName .wicon {
+    display: none;
+  }
+  @media (max-width: 540px) {
+    .exDeck[data-panes='2'] {
+      grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1fr);
+      min-height: clamp(360px, 46svh, 468px);
+    }
+  }
+  #examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneHead {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  #examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneName {
+    display: none;
+  }
+  #examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneHead {
+    justify-content: flex-end;
+  }
+  #examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneHead :is(button, .exViews) {
+    pointer-events: auto;
+  }
+  #examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneName {
+    font-size: 12px;
+  }
+  #examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneHead:has(.exViews) {
+    position: relative;
+    padding-block: 1px;
+  }
+  #examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneHead:has(.exViews) + .exPicture {
+    min-height: 158px;
+  }
+  #examLab[data-kind='space'] .exDeck[data-panes='1'] .exPaneName {
+    visibility: hidden;
+  }
+  #examLab[data-kind='space'] .exDeck[data-panes='1'] [data-w='exHome'] {
+    margin-left: auto;
+  }
+}
+@container exstage (max-width: 363px) {
+  #examLab .exPaneTabs button {
+    padding-inline: 5px;
+    font-size: 12.5px;
+    gap: 3px;
+  }
+  #examLab .exPaneTabs {
+    gap: 3px;
+  }
+  #examLab .exCheckIcon {
+    width: 13px;
+    height: 13px;
+  }
+  #examLab .exGuide {
+    width: 32px;
+    min-width: 32px;
+  }
+}
+@container exstage (max-width: 322px) {
+  #examLab .exCheckIcon {
+    display: none;
+  }
+  #examLab .exPaneTabs button {
+    font-size: 12.5px;
+    padding-inline: 8px;
+  }
+  #examLab .exPaneTabs [aria-pressed='false'] {
+    border-style: dashed;
+  }
+}
+@media (max-width: 540px) {
+  .w1 .exTopicFilter .wbutton {
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+  .exTopicFilter {
+    gap: 5px;
+  }
+}
+@media (max-height: 620px) and (max-width: 374px) {
+  #examLab[data-code^='E01'][data-build='true'] .exDeck[data-panes='1'] {
+    min-height: 194px;
+  }
+}
+
+/* Keep the active sentence, optional comparison and transport together. */
+@media (max-width: 540px) {
+  #examLab[data-build='true']:not([data-panes='1']) .exRead {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1px;
+    padding: 6px 11px;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exPrompt {
+    display: contents;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) :is(.exJump, .exLines, .exPrecision) {
+    grid-column: 1/-1;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exReadHead {
+    justify-content: flex-end;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) :is(.exReadHead b, .exMeta > span, .exRead h2) {
+    display: none;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exMeta {
+    margin: 0;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exStage {
+    display: contents;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exBoard {
+    order: 2;
+    flex: none;
+    isolation: isolate;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exControls {
+    order: 4;
+    border-top: 1px solid var(--w-stroke);
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exCaption {
+    padding: 6px 11px;
+    min-height: 48px;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exResponse {
+    padding: 8px 12px;
+  }
+  #examLab[data-build='true']:not([data-panes='1']) .exLine {
+    padding: 6px 9px;
+    font-size: 15px;
+    min-height: 48px;
+  }
+}
+@media (min-width: 835px) and (max-height: 790px) {
+  #examLab .exDeck[data-panes='3'] {
+    min-height: clamp(330px, calc(100svh - 303px), 403px);
+  }
+  #examLab .exDeck[data-panes='3'] .exPaneHead {
+    padding-top: 2px;
+  }
+  #examLab .exDeck[data-panes='3'] .exPaneHead > button {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (min-width: 835px) and (max-width: 940px) {
+  #examLab .exDeck:not([data-panes='1']) .exPaneName .wicon {
+    display: none;
+  }
+  #examLab .exDeck:not([data-panes='1']) .exPaneName {
+    font-size: 12px;
+  }
+  #examLab .exDeck:not([data-panes='1']) .exPaneHead {
+    padding-inline: 4px;
+  }
+  #examLab .exDeck:not([data-panes='1']) .exPaneHead > button {
+    width: 27px;
+  }
+  .w1 #examLab .exDeck:not([data-panes='1']) .exViews .wbutton {
+    min-width: 0;
+    font-size: 12.5px;
+    padding-inline: 5px;
+  }
+}
+#examLab .exMeta > span {
+  text-wrap: balance;
+}
+
+/* A pupil can keep an independent sketch beside any of the live figures. */
+.exPane[data-pane='sketch'] {
+  background: #fffdf7;
+  border-color: #f6efde;
+  color: #42546a;
+}
+#examLab .exPaneTabs [data-v='sketch'][aria-pressed='true'] {
+  background: #fff1c8;
+  border-color: #fff1c8;
+  color: #684811;
+}
+.exSketch {
+  display: block;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 0;
+  flex: 1 1 0;
+  touch-action: none;
+  cursor: crosshair;
+  background: radial-gradient(#cad2db 1px, transparent 1.1px) center/18px 18px;
+}
+.exSketch:focus-visible {
+  outline: 2px solid #277abb;
+  outline-offset: -3px;
+}
+.exSketchTools {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+  margin-left: auto;
+}
+#examLab .exSketchTools button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  width: 33px;
+  height: 33px;
+  color: #194d78;
+  border: none;
+  border-radius: 8px;
+}
+#examLab .exSketchTools button:is(:hover:not(:disabled), [aria-pressed='true']) {
+  background: #d4e8f5;
+  color: #0e568a;
+}
+#examLab .exSketchTools button:disabled {
+  color: #88939a;
+  opacity: 0.6;
+  cursor: default;
+}
+#examLab [data-pencil='line'] svg {
+  transform: rotate(-42deg);
+  stroke-width: 2.5;
+}
+.exBlank {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  color: #d9edf6;
+  background: #1338516b;
+  border: 1px dashed #84b4c980;
+  border-radius: 16px;
+  padding: 15px;
+}
+.exBlank p {
+  max-width: 33ch;
+  margin: 0;
+  font-weight: 550;
+  line-height: 1.5;
+  font-size: 17px;
+}
+.exDeck[data-panes='4'] {
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  min-height: 418px;
+}
+.exDeck[data-panes='3']:not(:has([data-pane='model']:not([hidden]))) [data-pane='sketch'] {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+@container exstage (max-width: 828px) {
+  #examLab .exHud .exStatus {
+    display: none;
+  }
+  #examLab .exPaneTabs button {
+    padding-inline: 10px;
+  }
+}
+@container exstage (max-width: 640px) {
+  #examLab .exPaneTabs [data-v='sketch'] span {
+    display: none;
+  }
+  #examLab .exPaneTabs [data-v='sketch'] {
+    min-width: 36px;
+    padding: 5px;
+  }
+  #examLab .exSketchTools button {
+    width: 29px;
+    height: 30px;
+  }
+  #examLab .exDeck:not([data-panes='1']) [data-pane='sketch'] .exPaneName {
+    display: none;
+  }
+  #examLab .exDeck .exPane[data-pane='sketch'] .exPaneHead {
+    padding-inline: 3px;
+  }
+  #examLab .exSketchTools {
+    margin-right: auto;
+    margin-left: 0;
+  }
+}
+@container exstage (max-width:510px) {
+  .exDeck[data-panes='3']:not(:has([data-pane='model']:not([hidden]))) [data-pane='sketch'] {
+    grid-column: 1/3;
+    grid-row: 1;
+  }
+  #examLab .exDeck[data-panes='3'] [data-pane='sketch'] .exPaneName {
+    display: none;
+  }
+  #examLab .exPaneTabs button {
+    padding-inline: 7px;
+  }
+  #examLab .exPaneTabs [data-v='sketch'] {
+    min-width: 33px;
+  }
+  #examLab .exDeck[data-panes='4'] {
+    min-height: clamp(505px, 66svh, 640px);
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  }
+  .exDeck[data-panes='4'] :is([data-pane='model'], [data-pane='sketch']) {
+    grid-column: 1/3;
+  }
+  #examLab .exDeck[data-panes='4'] .exPaneName .wicon {
+    display: none;
+  }
+  #examLab .exDeck[data-panes='4'] .exPaneName span {
+    font-size: 0;
+  }
+  #examLab .exDeck[data-panes='4'] .exPaneName span::after {
+    content: attr(data-brief);
+    font-size: 12px;
+  }
+  #examLab .exDeck[data-panes='3']:has([data-pane='model']:not([hidden])) [data-pane='sketch'] .exPaneHead {
+    padding-inline: 1px;
+    gap: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px;
+  }
+  #examLab
+    .exDeck[data-panes='3']:has([data-pane='model']:not([hidden]))
+    [data-pane='sketch']
+    [data-w='exHide'] {
+    display: none;
+  }
+  #examLab .exDeck[data-panes='3'] .exSketchTools button {
+    width: 25px;
+  }
+}
+@container exstage (max-width:398px) {
+  #examLab .exPaneTabs button {
+    padding-inline: 6px;
+    gap: 3px;
+    font-size: 12.5px;
+  }
+  #examLab .exPaneTabs {
+    gap: 3px;
+  }
+  #examLab .exCheckIcon {
+    width: 13px;
+    height: 13px;
+  }
+  #examLab .exPaneTabs [data-v='sketch'] {
+    min-width: 30px;
+  }
+}
+@container exstage (max-width:357px) {
+  #examLab .exCheckIcon {
+    display: none;
+  }
+  #examLab .exPaneTabs [aria-pressed='false'] {
+    border-style: dashed;
+  }
+}
+@container exstage (max-width:312px) {
+  #examLab .exPaneTabs button {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  #examLab .exPaneTabs [data-v='sketch'] {
+    min-width: 27px;
+    padding: 3px;
+  }
+}
+@media (min-width: 835px) and (max-height: 790px) {
+  #examLab .exDeck[data-panes='4'] {
+    min-height: clamp(340px, calc(100svh - 306px), 418px);
+  }
+}
+@media (max-width: 540px) {
+  #examLab[data-build='true'][data-panes='0'] .exDeck {
+    height: 155px;
+  }
+}
+
+.w1 .exPrintExtra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 12px;
+  line-height: 1.38;
+  font-size: 15px;
+  color: #174164;
+  background: #f0f6f9;
+  border-radius: 12px;
+  margin-top: 13px;
+}
+.exPrintExtra input {
+  width: 20px;
+  height: 20px;
+  accent-color: #086656;
+  flex: none;
+}
+@media print {
+  #paper .exPaperViews {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4mm;
+    margin: 4mm auto 1.5mm;
+    width: 100%;
+    text-align: center;
+    padding-block: 2mm;
+    border-block: 0.25mm solid #c9dbe2;
+    font-size: 10.5pt;
+  }
+  #paper .exPaperViews svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #paper .exPaperViews > div + div {
+    border-left: 0.25mm solid #c9dbe2;
+  }
+}
+/* Fold the question model. The original deck and its sketch stay mounted
+   while a fold is in progress, so returning never erases student work. */
+.exBrand b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exSubject {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  font-size: 13px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  font-weight: 760;
+  border-radius: 6px;
+  color: #006556;
+  background: #d5f1e9;
+}
+@media (max-width: 700px) {
+  .exSubject {
+    font-size: 11px;
+    padding: 3px 5px;
+  }
+  .exBrand b {
+    gap: 5px;
+  }
+}
+@media (max-width: 540px) {
+  .exBrand b {
+    display: grid;
+    gap: 0;
+  }
+  .exBrand b::before {
+    content: 'DSE';
+    font-size: 15px;
+    line-height: 1.05;
+  }
+  .exSubject {
+    display: block;
+    background: none;
+    padding: 0;
+    color: #00786c;
+    font-size: 12px;
+    line-height: 1.15;
+  }
+}
+#examLab .exPaneHead > button.fxStart {
+  width: auto;
+  max-width: none;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 11px;
+  background: #86edcf;
+  color: #082f39;
+  font-size: 14px;
+  font-weight: 740;
+  border: 1px solid #aff7e3;
+  border-radius: 9px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#examLab .exPane[data-pane='model'] .exPaneHead > button.fxStart:hover {
+  background: #ccfff1;
+  color: #09283b;
+}
+#examLab[data-model='true'] .exPaneHead > button.fxAlt {
+  display: none;
+}
+#examLab .exPaneHead:has(.fxStart:not(.fxAlt)) .exPaneName {
+  white-space: nowrap;
+}
+#examLab .exPaneHead > button.fxAlt {
+  font-size: 13px;
+  background: #d5f6ed;
+  color: #035d51;
+  border-color: #a1d9d0;
+}
+#examLab[data-folding='true'] .exBoard > :is(.exHud, .exDeck, .exCaption) {
+  display: none;
+}
+#examLab .exPaneHead:has(.fxStart:not(.fxAlt)) {
+  min-height: 38px;
+}
+@container exstage (max-width:750px) {
+  #examLab .exDeck:not([data-panes='1']) .exPaneHead:has(.fxStart:not(.fxAlt)) .exPaneName,
+  #examLab[data-model='false'] .exDeck:not([data-panes='1']) .exPaneHead:has(.fxAlt) .exPaneName {
+    display: none;
+  }
+  #examLab .exPaneHead > .fxStart {
+    margin-right: auto;
+  }
+}
+@container exstage (max-width:510px) {
+  #examLab .exPaneHead > button.fxStart {
+    font-size: 13px;
+    padding-inline: 8px;
+    gap: 4px;
+    height: 30px;
+  }
+  #examLab .exDeck[data-panes='1'] [data-pane='model'] .exPaneHead:has(.fxStart) {
+    position: relative;
+    padding-inline: 4px;
+  }
+  #examLab .exDeck:not([data-panes='1']) .exPaneHead:has(.fxAlt) .fxAlt svg {
+    display: none;
+  }
+}
+@container exstage (max-width:391px) {
+  #examLab .exDeck:not([data-panes='1']) .exPaneHead > button.fxAlt {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}
+#examLab .fxLesson {
+  color: #f0f9ff;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  isolation: isolate;
+  container: folding / inline-size;
+  line-height: 1.35;
+  --ice: #ceebf5;
+  --teal: #86edcf;
+  --fade: #9cbacf;
+  --line: #b8e6ff42;
+  --light: #eff8fa;
+  --deep: #0b283e;
+}
+#examLab .fxLesson[hidden],
+#examLab .fxMap[hidden],
+#examLab .fxPaper[hidden] {
+  display: none !important;
+}
+#examLab .fxLesson button,
+#examLab .fxLesson select {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 0 10px;
+  width: auto;
+  min-width: 0;
+  min-height: 36px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 690;
+  letter-spacing: 0;
+  transition:
+    background-color 0.14s,
+    border-color 0.14s;
+}
+#examLab .fxLesson button:not(:has(span)) {
+  width: 36px;
+  padding: 0;
+}
+#examLab .fxLesson button:hover:not(:disabled) {
+  background: #26516a;
+  border-color: #6592a7;
+}
+#examLab .fxLesson button:disabled {
+  opacity: 0.44;
+  cursor: default;
+}
+#examLab .fxLesson :is(button, select, input, .fxVector):focus-visible {
+  outline: 2px solid #ffdb7c;
+  outline-offset: 1px;
+}
+#examLab .fxLesson .fxVector:focus-visible {
+  outline-offset: -4px;
+}
+.fxTop,
+.fxTopline,
+.fxName,
+.fxTopline span,
+.fxTransport,
+.fxNote,
+.fxPick,
+.fxPair {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.fxTop {
+  gap: 6px;
+  padding: 11px 13px 10px;
+}
+.fxName {
+  gap: 7px;
+  margin-right: auto;
+  font-size: 16px;
+  white-space: nowrap;
+  color: var(--teal);
+}
+.fxPick {
+  position: relative;
+  flex: 0 1 auto;
+  max-width: 200px;
+}
+.fxPick > .wicon {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+  color: #94d9e9;
+}
+.fxPick > .wicon:last-child {
+  right: 8px;
+  left: auto;
+}
+#examLab .fxPick select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  padding: 0 26px 0 32px;
+  background: #15394e;
+  border-color: #42677c;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+#examLab .fxPick select :is(option, optgroup) {
+  background: #fff;
+  color: #123044;
+}
+#examLab .fxTop button:has(span) {
+  border-color: #477086;
+  background: #10314a;
+}
+#examLab .fxTop button[aria-pressed='true'] {
+  background: #ceefe8;
+  color: #093f42;
+  border-color: #c9f1e7;
+}
+#examLab .fxLesson .fxTop button[aria-pressed='true']:hover {
+  background: #a7e7dc;
+  color: #0c3643;
+}
+#examLab .fxLesson .fxTop button[data-fx='straight'] {
+  color: #ffdd9d;
+  border-color: #a98242;
+}
+#examLab .fxLesson .fxTop button[data-fx='straight'][aria-pressed='true'] {
+  background: #ffe0a0;
+  color: #1d3944;
+}
+.fxPair {
+  padding: 0 13px;
+  gap: 9px;
+  align-items: stretch;
+  flex: 1 0 auto;
+  height: clamp(267px, calc(100svh - 480px), 610px);
+}
+.fxLive,
+.fxMap,
+.fxPaper {
+  display: flex;
+  flex-direction: column;
+  flex: 1.55 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 54% 36%, #29557970, #07192ea6);
+}
+.fxMap {
+  flex: 1 1 0;
+  background:
+    radial-gradient(#b1d4e16e 0.84px, transparent 1px) center/19px 19px,
+    var(--light);
+  color: #164456;
+}
+.fxPaper {
+  flex: 1 1 0;
+  color: #143346;
+  background: #fff;
+}
+.fxPaper .fxVector {
+  cursor: default;
+}
+.fxTopline {
+  padding: 4px 6px 0 13px;
+  justify-content: space-between;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 665;
+}
+.fxTopline span {
+  gap: 6px;
+}
+.fxLive .fxTopline {
+  color: var(--ice);
+}
+.fxTopline b {
+  color: #4a7486;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  padding-right: 8px;
+}
+#examLab .fxLesson .fxTopline button {
+  min-height: 30px;
+  width: 32px;
+}
+.fxVector {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.fxLive .fxVector {
+  cursor: grab;
+}
+.fxVector > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fxVector [data-piece] {
+  cursor: pointer;
+}
+.fxVector .fxLabels {
+  pointer-events: none;
+}
+.fxVector [data-point='P'] {
+  cursor: ns-resize;
+  pointer-events: auto;
+}
+.fxLive .fxVector:active {
+  cursor: grabbing;
+}
+.fxNote {
+  gap: 13px;
+  font-size: clamp(15px, 2cqi, 18px);
+  font-weight: 550;
+  line-height: 1.4;
+  min-height: 71px;
+  padding: 11px 19px 8px;
+  letter-spacing: 0;
+}
+.fxNote b {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 7px;
+  color: var(--teal);
+  background: #0d3c47;
+  border: 1px solid #286074;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.fxNote span {
+  text-wrap: pretty;
+}
+#examLab .fxLesson .fxNote button {
+  margin-left: auto;
+  background: #12394f;
+  border-color: #4e7285;
+  min-height: 31px;
+  width: 31px;
+}
+#examLab .fxLesson:not([data-locked='true']) .fxNote button {
+  display: none;
+}
+.exAskClass .fxAsk {
+  border-top: 1px solid #c2dbea;
+  padding-top: 11px;
+  color: #075e59;
+  font-weight: 600;
+}
+.fxTransport {
+  padding: 6px 17px 15px;
+  gap: 9px;
+}
+#examLab .fxTransport button {
+  min-height: 42px;
+  background: #123952;
+  color: #e3f3fb;
+  border-color: #406880;
+  font-size: 15px;
+}
+#examLab .fxTransport button[data-fx='run'] {
+  color: #c7fff0;
+  width: 42px;
+}
+#examLab .fxTransport button[data-fx='run'][data-reverse='true'][aria-pressed='false'] svg {
+  transform: rotate(180deg);
+}
+#examLab .fxTransport button[data-fx='next'] {
+  flex-direction: row-reverse;
+}
+#examLab .fxLesson:not([data-flat='true']) .fxTransport button[data-fx='next'],
+#examLab .fxLesson[data-flat='true'] .fxTransport button[data-fx='prev'] {
+  background: var(--teal);
+  color: #092f3e;
+  border-color: #a4ffe5;
+}
+#examLab .fxTransport button:has(span) {
+  padding-inline: 14px;
+}
+.fxTrack {
+  position: relative;
+  margin-inline: 9px;
+  min-width: 34px;
+  flex: 1;
+}
+#examLab .fxTrack input[type='range'] {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: block;
+  margin: 0;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  accent-color: var(--teal);
+  touch-action: pan-y;
+}
+.fxTrack > div {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: calc(50% - 2px);
+  height: 4px;
+  background: #517188;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.fxTrack > div::before {
+  content: '';
+  height: 4px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 5px;
+  background: #73dcbc;
+  width: var(--filled, 0%);
+}
+.fxTrack > div i {
+  display: block;
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #89afc2;
+  border-radius: 50%;
+  background: #153754;
+}
+.fxTrack > div i.done {
+  border-color: #a2f3d7;
+  background: #6cdcbc;
+}
+#examLab .fxTrack input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 19px;
+  height: 19px;
+  box-shadow: 0 0 0 2px #07344a;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #43c89e;
+}
+#examLab .fxTrack input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #43c89e;
+}
+#examLab .fxTrack input::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+#examLab .fxDialog {
+  padding: 0;
+  width: min(96vw, 1550px);
+  height: min(94dvh, 1060px);
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  overflow: auto;
+  color: white;
+  border: 1px solid #9cbed044;
+  border-radius: 21px;
+  background: radial-gradient(ellipse at 35% 45%, #1d4058, #081d30);
+}
+#examLab .fxDialog::backdrop {
+  background: #03121dc4;
+}
+#examLab .fxDialog .fxLesson {
+  min-height: 100%;
+}
+.fxDialog .fxPair {
+  height: clamp(260px, calc(94dvh - 206px), 848px);
+}
+#examLab .fxDialog[open] {
+  display: block;
+}
+body:has(.fxDialog[open]) {
+  overflow: hidden;
+}
+@container folding (min-width:506px) and (max-width:959px) {
+  .fxLesson[data-paper='true'][data-map='true'] .fxPair {
+    display: grid;
+    grid-template-columns: 1.34fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    min-height: 340px;
+  }
+  .fxLesson[data-paper='true'][data-map='true'] .fxLive {
+    grid-row: 1/3;
+  }
+  .fxLesson[data-paper='true'][data-map='true'] :is(.fxPaper, .fxMap) .fxTopline {
+    padding-top: 2px;
+    min-height: 24px;
+  }
+}
+@container folding (max-width:760px) {
+  #examLab .fxLesson .fxTop button[data-fx='paper'] {
+    width: 32px;
+    padding: 0;
+  }
+  #examLab .fxLesson .fxTop button[data-fx='paper'] span {
+    display: none;
+  }
+  #examLab .fxLesson .fxTop button[data-fx='paper'] svg {
+    display: block;
+  }
+}
+@container folding (max-width:700px) {
+  .fxName {
+    display: none;
+  }
+  .fxPick {
+    margin-right: auto;
+  }
+  .fxTop {
+    gap: 4px;
+    padding: 8px;
+  }
+  .fxPair {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .fxLive {
+    flex: 1.24 1 0;
+  }
+  .fxTransport {
+    gap: 5px;
+    padding: 3px 10px 12px;
+  }
+  .fxNote {
+    gap: 9px;
+    padding: 7px 12px;
+    font-size: 15px;
+  }
+  .fxNote b {
+    font-size: 13px;
+  }
+  .fxTopline {
+    font-size: 12px;
+    padding: 2px 4px 0 8px;
+    min-height: 31px;
+  }
+  #examLab .fxLesson button:has(span) {
+    font-size: 13px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
+}
+@container folding (max-width:505px) {
+  #examLab .fxLesson .fxTop button {
+    min-height: 34px;
+    gap: 3px;
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  #examLab .fxLesson .fxTop button:not(:has(span)) {
+    width: 30px;
+    padding: 0;
+  }
+  #examLab .fxLesson .fxTop button:has(span):not([data-fx='map'], [data-fx='paper']) svg {
+    display: none;
+  }
+  .fxPick > .wicon:first-child {
+    display: none;
+  }
+  #examLab .fxLesson .fxPick select {
+    min-height: 34px;
+    font-size: 13px;
+    padding-left: 8px;
+    padding-right: 21px;
+  }
+  .fxPick > .wicon:last-child {
+    right: 5px;
+  }
+  .fxPair {
+    flex-direction: column;
+    height: clamp(348px, 43svh, 450px);
+  }
+  .fxLesson[data-map='false'][data-paper='false'] .fxPair {
+    height: clamp(222px, 32svh, 358px);
+  }
+  .fxLive,
+  .fxMap,
+  .fxPaper {
+    border-radius: 12px;
+  }
+  .fxLive {
+    flex: 1.27 1 0;
+  }
+  .fxLesson[data-paper='true'][data-map='true'] .fxPair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1.22fr 1fr;
+  }
+  .fxLesson[data-paper='true'][data-map='true'] .fxLive {
+    grid-column: 1/3;
+  }
+  .fxPaper .fxTopline {
+    padding-top: 1px;
+    min-height: 21px;
+  }
+  .fxPaper .fxTopline svg {
+    display: none;
+  }
+  .fxMap .fxTopline {
+    position: absolute;
+    z-index: 1;
+    padding: 3px 7px;
+    height: 26px;
+    min-height: 0;
+  }
+  .fxMap .fxTopline b,
+  .fxMap .fxTopline svg {
+    display: none;
+  }
+  .fxNote {
+    min-height: 72px;
+    font-size: 14px;
+  }
+  .fxNote b {
+    max-width: 35%;
+    white-space: normal;
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .fxTrack {
+    margin-inline: 2px;
+  }
+  #examLab .fxLesson .fxTransport button {
+    font-size: 14px;
+    min-height: 38px;
+  }
+  #examLab .fxLesson .fxTransport button[data-fx='run'] {
+    width: 36px;
+  }
+  .fxDialog .fxPair,
+  .fxDialog .fxLesson[data-map='false'] .fxPair {
+    height: max(340px, calc(94dvh - 201px));
+  }
+}
+@container folding (max-width:360px) {
+  #examLab .fxLesson .fxTop button[data-fx='map'] svg {
+    display: none;
+  }
+  .fxTop {
+    padding-inline: 6px;
+    gap: 2px;
+  }
+  .fxPick {
+    max-width: 126px;
+  }
+  #examLab .fxLesson .fxTop button[data-fx='paper'] {
+    width: 28px;
+  }
+  #examLab .fxLesson .fxTop button:has(span):not([data-fx='paper']) {
+    padding-inline: 5px;
+  }
+  #examLab .fxLesson .fxTransport button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .fxTransport {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+  .fxNote {
+    font-size: 13.5px;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 540px) {
+  #examLab .fxDialog {
+    width: 98vw;
+    height: 97dvh;
+    border-radius: 15px;
+  }
+  .w1 .exTopicFilter .wbutton {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+}
+@media print {
+  #examLab .fxDialog[open] {
+    display: none !important;
+  }
+}
+
+/* Paired trials use one scale and one control, not two independent diagrams. */
+.w1.figures .mathClue {gap:8px}
+.w1.figures .mathClue button {flex:1;white-space:nowrap;padding-inline:7px}
+.w1.figures dialog.msLab {width:min(974px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:#f6f9fa;color:#152e44}
+.msLab .whead {background:white;border-color:#d9e6ea}
+.msLab .wbody {padding:16px 22px 21px;display:flex;flex-direction:column;gap:12px}
+.msLab .wbody>* {flex-shrink:0}
+.msTop,.msRange,.msPresets,.msAction,.msRead section {display:flex;align-items:center;gap:12px}
+.msTop {flex-wrap:wrap;font-size:18px}
+.msTop span {padding:7px 12px;border-radius:12px;font-weight:690;background:#dcefed;color:#0c5956;font-size:15px}
+.msImages,.msRead {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.msPair,.msTrace {border:1px solid #d3e1ea;border-radius:15px;overflow:hidden;background:white}
+.msPair {background-color:#fbfcfc;background-image:radial-gradient(#d9e4e9 1px, transparent 1px);background-size:16px 16px}
+.msImages svg {display:block;width:100%;max-height:32dvh;overflow:hidden}
+.msRead section {padding:9px 16px;border-radius:15px;background:#dff3ee;color:#064f51}
+.msRead section+section {background:#ffe8db;color:#85320d}
+.msRead section>b {display:grid;place-items:center;border:1.5px solid currentColor;border-radius:12px;width:34px;height:34px;flex-shrink:0}
+.msRead section span {font-size:14px;line-height:1.35}
+.msRead strong {display:block;line-height:1.4;font-size:19px;word-break:break-word}
+.msControl {padding:10px 16px;background:#fff;border:1px solid #d9e6ea;border-radius:18px}
+.msRange {font-weight:700;color:#85320d}
+.msRange input {min-width:56px;flex:1;height:42px;accent-color:#b34516;margin:0}
+.msPresets {margin-top:7px;flex-wrap:wrap;gap:7px}
+.msPresets button:last-child {margin-left:auto}
+.w1.figures .msLab .wbody button {color:#12304d;font:680 15px/1.3 system-ui;min-height:44px;border:1px solid #b7cbd6;background:white;border-radius:12px;padding:8px 14px}
+.w1.figures .msLab .wbody button[aria-pressed=true] {background:#ffeadb;border-color:#b34516;color:#85320d}
+.w1.figures .msLab .wbody button:is(:hover,:focus-visible) {border-color:#00675f;box-shadow:0 0 0 1px #00675f}
+.w1.figures .msLab .wbody [data-scan=note] {background:#00665e;border-color:#00665e;color:white}
+.w1.figures .msLab .wbody [data-scan=pin] {background:#e0f4f3;border-color:#95d5cb;color:#065657}
+.w1.figures .msLab .wbody button:disabled {opacity:.5}
+.msAction {justify-content:flex-end}
+.msKey {color:#3c576f;font-size:14px;line-height:1.55}
+@media(max-width:760px){
+ .msLab .wbody {padding:10px 14px;gap:8px}
+ .msTop {gap:4px;font-size:16px}
+ .msImages,.msRead {gap:7px}
+ .msRead section {gap:6px;padding:9px;align-items:start}
+ .msRead section>b {border:0;display:block;font-size:15px;width:auto;height:auto}
+ .msRead section span {font-size:13px}
+ .msRead section strong {font-size:16px}
+ .msControl {padding:8px 10px}
+ .msRange {flex-wrap:wrap;font-size:14px;gap:4px}
+ .msRange label {flex-basis:100%}
+ .msPresets {margin-top:5px;gap:5px}
+ .msAction {gap:6px}
+ .w1.figures .msLab .wbody button {font-size:14px;padding:6px 9px}
+}
+@media(max-width:540px) {
+ .msImages {grid-template-columns:1fr}
+ .msImages svg {max-height:clamp(147px,21dvh,206px)}
+ .msLab .wbody {padding:9px}
+ .msLab .whead {padding:6px 12px}
+ .msTop span {font-size:14px;padding:4px 9px}
+ .msAction>* {flex:1}
+ .msLab .msKey {font-size:13px}
+}
+
+.w1 #examLab[data-hosted] [data-w=exPractice] {display:none}
+.epFiles,.epList {display:flex;gap:8px;flex-wrap:wrap}
+.epFiles>* {flex:1}
+.epDialog .wbody {line-height:1.65}
+.epDialog h3 {margin:20px 0 7px}
+.epDialog .epHelp {margin-top:0}
+.epDialog .wbutton {min-height:44px}
+@media(max-width:540px) {
+ .msLab .wbody .msAction {position:sticky;bottom:-9px;background:#f6f9faee;padding:6px 0 calc(8px + env(safe-area-inset-bottom));margin-top:-5px;backdrop-filter:blur(9px)}
+ .msLab .wbody .msAction button {min-height:48px}
+}
+
+#examLab .fxLesson .fxNote [data-fx=measure] {display:inline-flex!important;width:auto;min-height:42px;gap:6px;color:#063f42;background:#93f2d2;border:0;white-space:nowrap;padding-inline:11px}
+#examLab .fxLesson[data-locked=true] .fxNote [data-fx=measure] {display:none!important}
+.w1 dialog.mtString {width:min(660px,calc(100vw - 20px));color:#17374a;background:#fbfcfd;max-height:calc(100dvh - 20px)}
+.mtString .wbody {display:flex;flex-direction:column;gap:12px;line-height:1.55;padding:14px 20px}
+.mtString .wbody>* {flex:none}
+.mtPrompt {font-weight:690}
+.mtNet {touch-action:none;user-select:none;background:#fff;border:1px solid #d7e6ed;border-radius:16px;cursor:ns-resize}
+.mtNet svg {display:block;max-height:36dvh;margin:auto;width:auto;max-width:100%}
+.mtMove,.mtTally,.mtButtons {display:flex;align-items:center;gap:10px}
+.mtMove output,.mtMove label {color:#8a3314;font-weight:bold;min-width:38px}
+.mtMove output {font-variant-numeric:tabular-nums;text-align:right;min-width:80px}
+.mtMove input {min-width:30px;flex:1;accent-color:#b34516;height:40px;margin:0}
+.mtTally>div {flex:1;padding:8px 14px;border:1px solid #f5d0ba;border-radius:12px;color:#8b3412;background:#fff0e5}
+.mtTally>div+div {color:#095752;border-color:#bce1d7;background:#def6f0}
+.mtTally span {font-size:14px}
+.mtTally b {display:block;font-variant-numeric:tabular-nums;font-size:23px}
+.mtButtons {justify-content:flex-end}
+.mtButtons button {min-height:46px;background:white;border:1px solid #bbcfd9;color:#143754;border-radius:12px;padding:6px 12px;font-weight:700}
+.mtButtons button[hidden] {display:none!important}
+.mtButtons [data-string=use],.mtButtons:has([data-string=use][hidden]) [data-string=check] {background:#09695d;border-color:#09695d;color:white}
+@media(max-width:540px) {
+ #examLab .fxLesson .fxNote [data-fx=measure] svg {display:none}
+ #examLab .fxLesson .fxNote [data-fx=measure] {padding-inline:7px;font-size:13px}
+ .mtString .wbody {padding:12px;gap:9px}
+ .mtTally>div {padding:8px}
+ .mtTally b {font-size:19px}
+ .mtButtons {flex-wrap:wrap;gap:6px}
+ .mtButtons button {padding:6px 8px;font-size:14px}
+}
+@media (max-width:375px) and (max-height:675px) {
+ .w1 dialog.mtString {margin:auto;max-height:calc(100dvh - 8px)}
+ .mtString .whead {padding:5px 12px}
+ .mtString .wbody {padding:8px 10px;gap:6px;font-size:14px;line-height:1.4}
+ .mtNet svg {max-height:27dvh}
+ .mtTally>div {padding:6px}
+ .mtTally span {font-size:13px}
+ .mtTally b {font-size:17px}
+ .mtButtons {gap:4px;justify-content:space-between}
+ .mtButtons button {min-height:44px;padding-inline:5px}
+}
+.w1 .mtButtons [data-string=use]:is(:hover,:focus-visible),
+.w1 .mtButtons:has([data-string=use][hidden]) [data-string=check]:is(:hover,:focus-visible){background:#05564c;color:white}
