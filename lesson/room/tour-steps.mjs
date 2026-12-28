@@ -15,6 +15,10 @@ const tracks = {
       ],
       [
         [
+          "lineRead",
+          "if:.exReadButtons|.exLines, .exPrompt, .exRead"
+        ],
+        [
           "read",
           ".exPrompt"
         ],
@@ -43,6 +47,10 @@ const tracks = {
           ".exChoices, .exFields"
         ],
         [
+          "lastLine",
+          "if:.exLines .exLine:last-child[aria-current=step]|[data-w=exLater]"
+        ],
+        [
           "listen",
           ".exReadButtons"
         ],
@@ -52,6 +60,10 @@ const tracks = {
         ]
       ],
       [
+        [
+          "checked",
+          ".exReply.ok"
+        ],
         [
           "check",
           "[data-w=exCheck]"
@@ -71,7 +83,7 @@ const tracks = {
           "[data-w=exExplain]"
         ],
         [
-          "whole",
+          "startAnswer",
           "[data-w=exWhole]"
         ],
         [
@@ -219,12 +231,8 @@ const tracks = {
           "@w:mathExplore"
         ],
         [
-          "book",
-          "@d:book"
-        ],
-        [
-          "file",
-          "$files"
+          "modelMenu",
+          "$about"
         ]
       ]
     ],

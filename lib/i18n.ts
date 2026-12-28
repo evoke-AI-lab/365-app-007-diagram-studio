@@ -3637,7 +3637,7 @@ export const dd365Tutorial = {
       ],
       "measure": [
         "試改一個數值",
-        "輕移滑桿，看看圖形和題目哪裏改變了。按重設可以回到原來的數值。"
+        "移動滑桿，找出題目和圖中一起改變的部分。按「還原題目」可回到原來的數值。"
       ],
       "derive": [
         "跟着圖看推算",
@@ -3653,7 +3653,7 @@ export const dd365Tutorial = {
       ],
       "listen": [
         "逐句看圖",
-        "用下方的前後箭嘴逐句看圖，也可以按播放連續觀看。"
+        "按「下一句」讀完每句，再按「開始作答」。也可以選「看全題」直接作答。"
       ],
       "steps": [
         "找出這一步的原因",
@@ -3661,15 +3661,15 @@ export const dd365Tutorial = {
       ],
       "check": [
         "核對自己的答案",
-        "作答後按這裏核對。留意回應，答對後這個按鈕會帶你到下一題。"
+        "按「核對答案」，根據回應再試一次。答對後，先留在這題看圖解。"
       ],
       "whole": [
-        "返回完整題目",
-        "按這裏結束逐句讀題，回到完整題目作答。"
+        "先看完整題目",
+        "按「看全題」顯示作答區。選答案或輸入數值後，按「核對答案」。"
       ],
       "solve": [
         "逐步推算",
-        "用這排按鈕回看上一步或繼續，留意每一步在圖上標出了甚麼。"
+        "按圖解下方的「下一步」，逐一比較圖中的標記和算式。完成後才繼續操作教學。"
       ],
       "explain": [
         "對照解題步驟",
@@ -3684,12 +3684,12 @@ export const dd365Tutorial = {
         "打開「我的練習」，可以儲存練習或重新開啟之前的檔案。"
       ],
       "save": [
-        "儲存練習",
-        "到「檔案」查看這個畫面提供的儲存和開啟選項。"
+        "保留練習",
+        "在「檔案」選「儲存進度」，離開前確認已取得練習檔。練習和插圖冊分開儲存。"
       ],
       "topics": [
-        "揀一個主題",
-        "按這裏選擇想探索的圖形。也可以用目前的題目跟着做。"
+        "選擇一個主題",
+        "選擇想探索的圖形，或使用目前的題目。先看看題目給了哪些條件。"
       ],
       "change": [
         "慢慢移動滑桿",
@@ -3737,7 +3737,7 @@ export const dd365Tutorial = {
       ],
       "handle": [
         "拖動控制點",
-        "在題目圖上移動一個控制點，留意圖形和數值怎樣改變。"
+        "在「題目」圖上拖動有色控制點，看看圖形與數值怎樣改變。"
       ],
       "numeric": [
         "輸入準確數值",
@@ -3756,8 +3756,28 @@ export const dd365Tutorial = {
         "按「檔案」儲存可再編輯的插圖冊。如只需要圖片，可選匯出。"
       ],
       "model": [
-        "回到互動圖形",
-        "按這裏，用目前的圖形再做一次預測。"
+        "返回探究模型",
+        "按「探索此圖」，試用這幅圖作預測。"
+      ],
+      "lineRead": [
+        "把每句對應到圖上",
+        "點選句子或它的編號，找出圖中剛加入的部分。留意已知的長度或角度。"
+      ],
+      "modelMenu": [
+        "返回探究模型",
+        "按左上角的作品名稱打開「學科操作」，再選「探索此圖」，試用自己的圖形作預測。"
+      ],
+      "lastLine": [
+        "開始作答",
+        "已讀完最後一句。按「開始作答」顯示完整題目和作答區。"
+      ],
+      "checked": [
+        "看看答題回應",
+        "已答對。先按教學的「下一步」找出圖解按鈕，暫時保留這一題。"
+      ],
+      "startAnswer": [
+        "先打開作答區",
+        "按「看全題」回到作答區，再按「逐步圖解」了解每一步的理由。"
       ]
     }
   },
@@ -3785,8 +3805,8 @@ export const dd365Tutorial = {
         "Find one given value on the diagram. Use the reading control above the question to follow the construction line by line."
       ],
       "measure": [
-        "Change one value",
-        "Move the slider a little. Watch the drawing and question for changes. Reset restores the initial value."
+        "Change a value",
+        "Move the slider. What changes in the figure and the question? Use the reset arrow to restore the question."
       ],
       "derive": [
         "Follow the calculation",
@@ -3801,24 +3821,24 @@ export const dd365Tutorial = {
         "Choose an option or enter your figures. Check the units and the requested precision first."
       ],
       "listen": [
-        "Follow each line",
-        "Use the arrows below to move line by line, or press play to watch the sequence."
+        "Read one line at a time",
+        "Read each line with the right arrow, then start answering. You can also go straight to the whole question."
       ],
       "steps": [
         "Understand the step",
         "Read the explanation and find the corresponding feature on the diagram."
       ],
       "check": [
-        "Check your work",
-        "Check your answer here. Read the feedback. After a correct answer this button leads to the next question."
+        "Check your answer",
+        "Check your answer and use the feedback to try again. Once correct, stay on this question to explore the solution."
       ],
       "whole": [
-        "Return to the question",
-        "End line-by-line reading here and return to the full question to answer it."
+        "View the complete question",
+        "View the whole question. Select or enter your answer, then check it."
       ],
       "solve": [
-        "Work through the solution",
-        "Use these buttons to go back or move forward. Look for what each step highlights on the diagram."
+        "Work through the diagram",
+        "Use Next below the solution to compare the markings and calculations. Continue the guide after the final step."
       ],
       "explain": [
         "Compare the solution",
@@ -3833,12 +3853,12 @@ export const dd365Tutorial = {
         "Use My practice to save your practice or reopen an earlier file."
       ],
       "save": [
-        "Keep your work",
-        "Open Files to see the available save and open options."
+        "Keep your practice",
+        "Choose Save progress in Files and check that the file arrived. Practice and diagram books are saved separately."
       ],
       "topics": [
-        "Pick a topic",
-        "Choose the model to explore here, or follow along with the current one."
+        "Choose a topic",
+        "Pick a figure or stay with this one. What information does the question give you?"
       ],
       "change": [
         "Move the slider",
@@ -3886,7 +3906,7 @@ export const dd365Tutorial = {
       ],
       "handle": [
         "Drag a handle",
-        "Move a handle on the question diagram. Watch the shape and values update."
+        "In the question view, drag a coloured handle. Watch how the figure and its values change."
       ],
       "numeric": [
         "Enter an exact value",
@@ -3905,8 +3925,28 @@ export const dd365Tutorial = {
         "Open Files to save an editable book or use the export option for an image."
       ],
       "model": [
-        "Explore the model",
-        "Return to the interactive model to make a prediction with this diagram."
+        "Explore your drawing",
+        "Choose the highlighted control to make a prediction with your drawing."
+      ],
+      "lineRead": [
+        "Match each line to the diagram",
+        "Select a sentence or its number. What was added to the diagram? Look for the given lengths or angles."
+      ],
+      "modelMenu": [
+        "Explore your drawing",
+        "Open the app title at the top left and choose the action to explore this drawing. Make a prediction with your diagram."
+      ],
+      "lastLine": [
+        "Start answering",
+        "You have reached the final sentence. Choose the highlighted button to open the whole question and answer area."
+      ],
+      "checked": [
+        "Review your answer",
+        "That is correct. Choose Next in the guide to find the solution for this question."
+      ],
+      "startAnswer": [
+        "Open the answer area",
+        "View the full question, then open the illustrated solution to explore the reasoning."
       ]
     }
   }
