@@ -1,4 +1,5 @@
-import { rad, deg, solve, fmt, trim } from './relations.js'
+import { tr } from '../../../lib/diagram-i18n.ts'
+import { rad, deg, solve, fmt, trim, slopeStep } from './relations.js'
 import { ink, seg, sum, sub, unit, len, dot, mid, ends, O, X, Y } from './ink.js'
 const norm = (a) => [Math.cos(a), -Math.sin(a)]
 const towards = (p, c) => unit(sub(p, c))
@@ -73,11 +74,11 @@ function circle(g, p, q, step) {
     const snap = [p.r, -p.r, 0].find((x) => Math.abs(x - z) * k <= 5)
     return { d: snap ?? trim(Math.round(z * 10) / 10) }
   }
-  g.handle(a, '垂距', updateD, seg(a, b))
-  g.handle(b, '垂距', updateD)
+  g.handle(a, tr('垂距'), updateD, seg(a, b))
+  g.handle(b, tr('垂距'), updateD)
   g.handle(
     m,
-    '半徑',
+    tr('半徑'),
     (_, delta) => ({ r: Math.round((p.r + dot(delta, towards(m, O)) / k) * 10) / 10 }),
     '',
     'gold',
@@ -130,19 +131,20 @@ function graph(g, p, q, step) {
     const near = sum(a, unit(v), -side * Math.min(55, len(sub(side > 0 ? l : r, a)) * 0.35))
     g.handle(
       near,
-      (side > 0 ? '實' : '虛') + '線截距',
+      tr('{0}線截距', (side > 0 ? tr('實') : tr('虛'))),
       (_, delta) => ({ [c]: Math.round((p[c] - (delta[1] + delta[0] * p[m]) / k) * 2) / 2 }),
       seg(l, r),
       color,
     )
     g.handle(
       handle,
-      (side > 0 ? '實' : '虛') + '線斜率',
+      tr('{0}線斜率', (side > 0 ? tr('實') : tr('虛'))),
       (_, delta) => {
         const a1 = sum(handle, delta),
           x = a1[0] - a[0],
           y = a[1] - a1[1]
-        return { [m]: Math.round((y / (side * Math.max(side * x, 6))) * 4) / 4 }
+        const slope = y / (side * Math.max(side * x, 6))
+        return { [m]: trim(Math.round(slope / slopeStep) * slopeStep, 2) }
       },
       '',
       color,
@@ -191,11 +193,11 @@ function triangle(g, p, q, step) {
       g.label(fmt(p.b), mid(B, C), Y, 'answer', 23, 10, false)
     }
   }
-  g.handle(A, '頂點 A', (_, d) => ({
+  g.handle(A, tr('頂點 A'), (_, d) => ({
     x: Math.round((p.x + d[0] / k) * 10) / 10,
     h: Math.round((p.h - d[1] / k) * 10) / 10,
   }))
-  g.handle(C, '底邊 BC', (_, d) => ({ b: Math.round((p.b + d[0] / k) * 10) / 10 }), '', 'gold')
+  g.handle(C, tr('底邊 BC'), (_, d) => ({ b: Math.round((p.b + d[0] / k) * 10) / 10 }), '', 'gold')
 }
 function ray(g, p, q, step) {
   const angle = rad(p.i),
@@ -238,7 +240,7 @@ function ray(g, p, q, step) {
   }
   g.handle(
     s,
-    '入射角',
+    tr('入射角'),
     (pos) => ({ i: Math.round(deg(Math.atan2(O[0] - pos[0], Math.max(0.01, O[1] - pos[1]))) * 10) / 10 }),
     seg(s, O),
   )
@@ -276,6 +278,9 @@ function force(g, p, q, step) {
   if (showR) {
     g.label('R', c, towards(c, origin), 'answer')
     if (p.θ === 0 || p.θ === 180) g.dot(c, 'answer', 5)
+  } else if (step >= 3) {
+    // A zero resultant has no direction. Label it without inventing an arrow.
+    g.label('R = 0 N', sum(origin, Y, 46), Y, 'answer', 27, 4, false)
   }
   const aUpdate = (_, d) => ({ a: Math.round((p.a + d[0] / k) * 10) / 10 })
   const bUpdate = (_, d) => {
@@ -286,8 +291,8 @@ function force(g, p, q, step) {
     }
   }
   const crowded = same || len(sub(a, b)) < 55
-  g.handle(crowded ? sum(a, Y, 24) : a, '水平力', aUpdate, seg(origin, a))
-  g.handle(crowded ? sum(b, Y, -24) : b, '第二道力', bUpdate, seg(origin, b), 'gold')
+  g.handle(crowded ? sum(a, Y, 24) : a, tr('水平力'), aUpdate, seg(origin, a))
+  g.handle(crowded ? sum(b, Y, -24) : b, tr('第二道力'), bUpdate, seg(origin, b), 'gold')
 }
 export function diagram(fig, step = 0, options = {}) {
   const g = ink(options)

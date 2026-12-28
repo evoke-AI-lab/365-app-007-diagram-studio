@@ -448,7 +448,7 @@
     width: 100%;
   }
   .sheetPage.drawing:before {
-    content: '拖有色控制點，或者直接改下方數值。';
+    content: attr(data-instruction);
     display: block;
     text-align: center;
     font-size: 13px;
@@ -478,6 +478,16 @@
   }
   .titleBar > div:first-child {
     gap: 6px;
+    min-width: 0;
+  }
+  .titleBar:lang(en) #kindBtn {
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.17;
+  }
+  .titleBar:lang(en) .editTools {
+    flex: none;
   }
   #kindBtn {
     font-size: 19px;
@@ -663,4 +673,28 @@
   .figurePrint h3 {
     font-size: 12pt;
   }
+}
+#versions,
+#format {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  width: 100%;
+  max-width: 100%;
+  padding-inline-end: 34px;
+}
+.field:has(#versions, #format) {
+  position: relative;
+}
+.field:has(#versions, #format)::after {
+  content: '';
+  position: absolute;
+  bottom: 19px;
+  right: 15px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
 }

@@ -1,6 +1,7 @@
 // Analytic orthographic projection. The great circle lives in z=0. The
 // moving plane cuts a disk through the sphere; only the segment in z=0
 // represents the chord of the problem. Drawing and drag share this basis.
+import { tr } from '../../../lib/diagram-i18n.ts'
 import { solve, rad, fmt } from '../../first-five/src/relations.js'
 import { cutLens } from './projection.js'
 import { ice, orange, mint, paper, pi, mid, plus, length } from './geo-ink.js'
@@ -116,7 +117,7 @@ export function sphereInk(canvas, onChange) {
       )
       return true
     } catch (err) {
-      console.warn('切面啟用向量畫法', err)
+      console.warn(tr('切面啟用向量畫法'), err)
       return false
     }
   }
@@ -306,7 +307,7 @@ export function paintCut(ctx, fig, state, glass) {
       if (sol.count === 2) line(c, dot2(l, k), paper, 1.3)
     }
     dot(c, paper, 2.5, paper, 0)
-    text([c[0], c[1] + ih * 0.447], '正視圖', '#dfeff6', Math.min(14, iw * 0.122), 'thin')
+    text([c[0], c[1] + ih * 0.447], tr('正視圖'), '#dfeff6', Math.min(14, iw * 0.122), 'thin')
     g.restore()
   }
   const dx = (normal[0] * r) / p.r,

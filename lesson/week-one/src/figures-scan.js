@@ -1,3 +1,4 @@
+import { tr } from '../../../lib/diagram-i18n.ts'
 import { $, $$, esc, panel } from './dom.js'
 import { fmt, trim } from '../../first-five/src/relations.js'
 import { scaleFor, measure, traceOf, pairEvidence } from './measure-pair.js'
@@ -28,7 +29,7 @@ function overlay(first,now,scale) {
       let segment=line([31,y],[345,y],c,1.8,dash)
       if(s.count===2)segment+=line([cx-h,y],[cx+h,y],c,4)+line(origin,[cx+h,y],c,2)+dot([cx-h,y],c)+dot([cx+h,y],c)
       if(s.count===1)segment+=dot([cx,y],c,6)
-      return segment+label([i?358:18,y+5],i?'乙':'甲',c,16)
+      return segment+label([i?358:18,y+5],i?tr('乙'):tr('甲'),c,16)
     })
   }else if(k==='triangle'){
     const u=Math.min(310/(scale.hi-scale.lo),176/p.h), start=(376-(scale.hi+scale.lo)*u)/2, y=211
@@ -36,7 +37,7 @@ function overlay(first,now,scale) {
     bg=line([12,y],[364,y],muted,2,dash)+line(l,r,ink,4)+label([l[0],y+21],'B')+label([r[0],y+21],'C')+line([10,y-u*p.h],[366,y-u*p.h],muted,1.5,dash)
     drawing=both(({x},c,i)=>{
       const v=[start+u*x,y-u*p.h]
-      return `<polygon points="${l} ${v} ${r}" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="2.6"/>`+line([v[0],y],v,c,2,dash)+dot(v,c)+label([v[0]+(i?8:-8),v[1]-11],i?'乙':'甲',c,15)
+      return `<polygon points="${l} ${v} ${r}" fill="${c}" fill-opacity=".1" stroke="${c}" stroke-width="2.6"/>`+line([v[0],y],v,c,2,dash)+dot(v,c)+label([v[0]+(i?8:-8),v[1]-11],i?tr('乙'):tr('甲'),c,15)
     })
   }else if(k==='graph'){
     const u=17, pt=(x,y)=>[cx+x*u,cy-y*u]
@@ -46,7 +47,7 @@ function overlay(first,now,scale) {
       return line(pt(-13,p.c-13*x),pt(13,p.c+13*x),c,3,i?'stroke-dasharray="8 5"':dash)+target
     })
   }else if(k==='ray'){
-    bg=`<rect x="0" y="122" width="376" height="122" fill="#dcedf4"/>`+grid(cx,cy)+label([18,22],'n₁ = '+fmt(p.n1),ink,14,'start')+label([18,227],'n₂ = '+fmt(p.n2),ink,14,'start')+label([cx+7,19],'法線',ink,13,'start')
+    bg=`<rect x="0" y="122" width="376" height="122" fill="#dcedf4"/>`+grid(cx,cy)+label([18,22],'n₁ = '+fmt(p.n1),ink,14,'start')+label([18,227],'n₂ = '+fmt(p.n2),ink,14,'start')+label([cx+7,19],tr('法線'),ink,13,'start')
     const pt=(a,r,h=1)=>[cx+r*Math.sin(a*Math.PI/180),cy+h*r*Math.cos(a*Math.PI/180)]
     drawing=both(({x,sol:s},c,i)=>ray(pt(-x,i?98:110,-1),origin,c,2.8)+ray(origin,pt(s.tir?x:s.t,i?98:110,s.tir?-1:1),c,3.2))
   }else{
@@ -57,7 +58,7 @@ function overlay(first,now,scale) {
       return line(v,t,c,1.7,dash)+line(end,t,c,1.7,dash)+ray(o,v,c,2)+ray(o,t,c,4)+dot(t,c)
     })+ray(o,end,ink,3)+dot(o,ink,4)
   }
-  return `<svg viewBox="0 0 376 244" role="img" aria-label="甲乙疊圖。${esc(first.note)}。${esc(now.note)}">${bg}${drawing}</svg>`
+  return `<svg viewBox="0 0 376 244" role="img" aria-label="${esc(tr('甲乙疊圖。{0}。{1}', first.note, now.note))}">${bg}${drawing}</svg>`
 }
 function chart(base,a,b,rows,scale) {
   const {lo,hi,xName,yName,xUnit,yUnit}=scale
@@ -85,7 +86,7 @@ function chart(base,a,b,rows,scale) {
     return line([X,43],[X,186],c,1.6,dash)+label([X,39],letter,c)+
       (inside(r.y)?dot([X,Y],c,6.5):label([X,Y-5],r.y===null?'×':r.y>top?'↑':'↓',c,20))
   }
-  return `<svg viewBox="0 0 376 244" role="img" aria-label="${yName}與${xName}的關係">${grid}${samples}${marker(a,sea,'甲')}${marker(b,amber,'乙')}</svg>`
+  return `<svg viewBox="0 0 376 244" role="img" aria-label="${esc(tr('{0}與{1}的關係', yName, xName))}">${grid}${samples}${marker(a,sea,tr('甲'))}${marker(b,amber,tr('乙'))}</svg>`
 }
 
 export function scan(base,apply) {
@@ -96,23 +97,22 @@ export function scan(base,apply) {
   function stop(){
     cancelAnimationFrame(frame)
     frame=0
-    play.textContent='自動移動'
+    play.textContent=tr('自動移動')
     play.setAttribute('aria-pressed','false')
   }
   const readout=letter=>`<section><b>${letter}</b><div><span></span><strong></strong></div></section>`
-  const d=panel('疊圖實驗',
-    `<div class="msTop"><span>固定　${esc(s.fixed)}</span><strong>${esc(s.prompt)}</strong></div>
+  const d=panel(tr('疊圖實驗'),
+    `<div class="msTop"><span>${esc(tr('固定　{0}', s.fixed))}</span><strong>${esc(s.prompt)}</strong></div>
     <div class="msImages"><div class="msPair"></div><div class="msTrace"></div></div>
-    <div class="msRead">${readout('甲')}${readout('乙')}</div>
+    <div class="msRead">${readout(tr('甲'))}${readout(tr('乙'))}</div>
     <div class="msControl">
-      <div class="msRange"><label for="msSlider">移動乙圖的${s.xName}</label><input type="range" id="msSlider" min="${s.lo}" max="${s.hi}" step="any"><button data-scan="run" aria-pressed="false">自動移動</button></div>
-      <div class="msPresets">${s.marks.map(([label],i)=>`<button data-mark="${i}">${label}</button>`).join('')}<button data-scan="pin">固定乙為新甲</button></div>
+      <div class="msRange"><label for="msSlider">${esc(tr('移動乙圖的{0}', s.xName))}</label><input type="range" id="msSlider" min="${s.lo}" max="${s.hi}" step="any"><button data-scan="run" aria-pressed="false">${tr('自動移動')}</button></div>
+      <div class="msPresets">${s.marks.map(([label],i)=>`<button data-mark="${i}">${label}</button>`).join('')}<button data-scan="pin">${tr('固定乙為新甲')}</button></div>
     </div>
-    <div class="msKey"><b>甲圖固定，乙圖可移動。</b> 點線圖是模型推算。× 表示沒有該數值。${base.kind==='graph'?'箭嘴表示數值在圖外。':base.kind==='circle'?'相切時只有一個切點，沒有弦。':''}</div>
-    <div class="msAction"><button data-scan="apply">返回乙圖的位置</button><button data-scan="note">放入我的回答</button></div>`,
+    <div class="msKey"><b>${tr('甲圖固定，乙圖可移動。')}</b> ${tr('點線圖是模型推算。× 表示沒有該數值。')}${base.kind==='graph'?tr('箭嘴表示數值在圖外。'):base.kind==='circle'?tr('相切時只有一個切點，沒有弦。'):''}</div>
+    <div class="msAction"><button data-scan="apply">${tr('返回乙圖的位置')}</button></div>`,
     'msLab','',()=>{stop();document.removeEventListener('visibilitychange',stop)})
   const slider=$('#msSlider',d), play=$('[data-scan=run]',d), pin=$('[data-scan=pin]',d)
-  const note=$('[data-scan=note]',d)
   function draw() {
     $('.msPair',d).innerHTML=overlay(a,b,s)
     $('.msTrace',d).innerHTML=chart(base,a,b,rows,s)
@@ -124,7 +124,7 @@ export function scan(base,apply) {
     slider.value=String(b.x)
     slider.setAttribute('aria-valuetext',b.note)
     for(const el of $$('[data-mark]',d))el.setAttribute('aria-pressed',String(s.marks[+el.dataset.mark][1]===b.x))
-    pin.disabled=note.disabled=Math.abs(a.x-b.x)<1e-7
+    pin.disabled=Math.abs(a.x-b.x)<1e-7
   }
   function move(x,exact=false) {
     const normalized=exact?x:trim(Math.max(s.lo,Math.min(s.hi,Math.round(x/s.step)*s.step)),2)
@@ -141,7 +141,7 @@ export function scan(base,apply) {
   pin.onclick=()=>{stop();a=b;draw()}
   play.onclick=()=>{
     if(frame)return stop()
-    play.textContent='暫停'
+    play.textContent=tr('暫停')
     play.setAttribute('aria-pressed','true')
     const began=performance.now()
     function tick(time){
@@ -158,12 +158,5 @@ export function scan(base,apply) {
   }
   document.addEventListener('visibilitychange',stop)
   $('[data-scan=apply]',d).onclick=()=>{stop();d.close();apply(b.f)}
-  note.onclick=()=>{
-    const text=pairEvidence(base,a,b)
-    if(!text)return
-    stop()
-    d.close()
-    window.dispatchEvent(new CustomEvent('dd365:add-evidence',{detail:{code:s.code,text}}))
-  }
   draw()
 }

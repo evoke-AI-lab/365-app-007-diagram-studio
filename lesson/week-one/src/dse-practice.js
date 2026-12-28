@@ -1,6 +1,8 @@
 import { question, readCode } from './dse-maths.js'
 import { diagramCode, diagramFrom } from './preset.js'
 import { spaceMeasure } from './dse-space.js'
+import { critical } from '../../first-five/src/relations.js'
+import { dd365Texts } from '../../../lib/i18n.ts'
 
 // The suffix is the index of a tick on a printed question's own ruler.
 // Only a canonical public question code plus a permitted tick may travel.
@@ -16,6 +18,15 @@ export function exerciseFor(raw,lang='zh-HK'){
   if(value>base.max+1e-7)return null
   const q=question(base.id,lang,value)
   return examCode(q)===match[1].toUpperCase()+'-T'+match[2]?q:null
+}
+// Check the original address before the studio falls back to its circle.
+// A valid diagram has to round-trip through its public, canonical spelling.
+export function validQuestionCode(raw) {
+  if (typeof raw !== 'string' || !/^[a-z0-9-]{1,25}$/i.test(raw)) return false
+  const code = raw.toUpperCase()
+  if (code.startsWith('E')) return !!exerciseFor(code)
+  const fig = diagramFrom(code)
+  return !!fig && diagramCode(fig) === code
 }
 const wording=q=>[...q.lines,...q.tasks].join(q.lang==='en'?' ':'').replace(/[[\]]/g,'')
 export function diagramTask(raw){
@@ -33,14 +44,16 @@ export function diagramTask(raw){
   const fig=diagramFrom(code)
   if(!fig||code!==diagramCode(fig))return null
   const p=fig.p
-  const constants=({
+  const atCritical=fig.kind==='ray' && p.n1>p.n2 && Math.abs(p.i-critical(p))<1e-9
+  const constants=(lang)=>({
     circle:'r = '+p.r+', d = '+Math.abs(p.d),
     graph:'m = '+p.m+', b = '+p.b+', k = '+p.k+', c = '+p.c,
     triangle:'b = '+p.b+', h = '+p.h+', x = '+p.x,
-    ray:'n₁ = '+p.n1+', n₂ = '+p.n2+', i = '+Number(p.i?.toFixed(3))+'°',
+    ray:'n₁ = '+p.n1+', n₂ = '+p.n2+', i = '+
+      (atCritical?dd365Texts[lang].criticalAngle+' ≈ ':'')+Number(p.i?.toFixed(3))+'°',
     force:'F₁ = '+p.a+' N, F₂ = '+p.b+' N, θ = '+p.θ+'°',
   })[fig.kind]
-  return {code,base:code.slice(0,3),data:constants}
+  return {code,base:code.slice(0,3),data:{'zh-HK':constants('zh-HK'),en:constants('en')}}
 }
 export function practiceKey(q){return q.live?q.id+'@'+q.start:q.id}
 function fromKey(key){
@@ -49,11 +62,17 @@ function fromKey(key){
   const q=question(id,'zh-HK',value===undefined?undefined:Number(value))
   return q&&practiceKey(q)===key?q:null
 }
+// A copied table cell can have tabs around the number. Legacy v1 files
+// include them. Never join two numbers separated by a tab inside a field.
+function practiceValue(s) {
+  return s.includes('\t') ? s.replace(/^\s+|\s+$/gu, (edge) => edge.replaceAll('\t', '')) : s
+}
 export function serialisePractice(answers){
   const rows=[]
   for(const [key,a] of answers){
-    if(a.selected===null&&!a.answer.some(s=>s))continue
-    rows.push([key,a.selected,Array.from(a.answer,s=>s||'')])
+    const values=Array.from(a.answer,s=>practiceValue(s||''))
+    if(a.selected===null&&!values.some(Boolean))continue
+    rows.push([key,a.selected,values])
   }
   return JSON.stringify(rows)
 }
@@ -69,12 +88,14 @@ export function restorePractice(data){
     if(!q||answers.has(key)||!Array.isArray(answer))throw Error('Question')
     if(q.choices){
       if(answer.length||!Number.isInteger(selected)||selected<0||selected>=q.choices.length)throw Error('Option')
-    }else if(selected!==null||answer.length>q.labels.length||!answer.every(v=>typeof v==='string'&&v.length<=18&&!/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(v)))throw Error('Value')
-    answers.set(key,{answer,selected,seen:false,solved:false,reply:null})
+    }else if(selected!==null||answer.length>q.labels.length||!answer.every(v=>typeof v==='string'&&v.length<=18))throw Error('Value')
+    const values=answer.map(practiceValue)
+    if(values.some(v=>/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(v)))throw Error('Value')
+    answers.set(key,{answer:values,selected,seen:false,solved:false,reply:null})
   }
   return {answers,current:examCode(current)}
 }
-// Never include hints, marking, personal identifiers or the diagram book in a submission.
+// Format only the current answer for the local My practice panel.
 export function practiceEvidence(q,response) {
   if(q.choices)return response.selected===null?'':q.id+'　'+String.fromCharCode(65+response.selected)+'　'+q.choices[response.selected]
   const lines=q.labels.flatMap((label,i)=>{

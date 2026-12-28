@@ -365,7 +365,6 @@ export function folding(root, schedule, onEnd) {
       pause()
       state.at = e.key === 'Home' ? 0 : n()
       state.orbit = {}
-      state.selected = ''
       schedule()
     } else if (e.key === ' ') {
       e.preventDefault()

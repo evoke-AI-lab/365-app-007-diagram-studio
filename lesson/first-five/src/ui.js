@@ -1,3 +1,4 @@
+import { diagramLanguage, tr } from '../../../lib/diagram-i18n.ts'
 import { nameOf } from '../../week-one/src/lineup.js'
 import { downloadReceipt } from './download-receipt.js'
 const progressReceipt=downloadReceipt('project')
@@ -35,11 +36,11 @@ export function frame({ body, tools = '', more = '', instructions, extra = '', n
   documentActions = more
   const returnable = false
   $('#app').innerHTML = `<header class="mast"><div class="mastrow">
-   ${nav && returnable ? '<a class="logo" href="./index.html" aria-label="返回應用目錄" title="返回應用目錄">' + brand + '</a>' : '<span class="logo">' + brand + '</span>'}
-   <div class="mastname"><h1>${meta.name}</h1><span>DD365 &nbsp; / &nbsp; ${meta.no}</span></div>
+   ${nav && returnable ? '<a class="logo" href="./index.html" aria-label="' + tr('返回應用目錄') + '" title="' + tr('返回應用目錄') + '">' + brand + '</a>' : '<span class="logo">' + brand + '</span>'}
+   <div class="mastname"><h1>${tr(meta.name)}</h1><span>DD365 &nbsp; / &nbsp; ${meta.no}</span></div>
    <div class="tools" id="tools">${tools}</div>
-   ${instructions ? btn('help', '使用方法', 'CircleHelp', 'sq flat') : ''}
-   ${more ? btn('files', '檔案及更多', 'Menu', 'sq flat') : ''}
+   ${instructions ? btn('help', tr('使用方法'), 'CircleHelp', 'sq flat') : ''}
+   ${more ? btn('files', tr('檔案及更多'), 'Menu', 'sq flat') : ''}
  </div></header><main>${body}</main>${extra}`
 }
 export function onActions(routes, root = document) {
@@ -59,11 +60,11 @@ export function onActions(routes, root = document) {
 }
 onActions({
   close: (el) => el.closest('dialog')?.close(),
-  help: () => dialog('使用方法', typeof help === 'function' ? help() : help),
+  help: () => dialog(tr('使用方法'), typeof help === 'function' ? help() : help),
   files: () =>
     dialog(
-      '檔案及更多',
-      `<div class="menu-list">${typeof documentActions === 'function' ? documentActions() : documentActions}</div><p class="fine">只在本頁處理。離開前請另存工作檔。</p>`,
+      tr('檔案及更多'),
+      `<div class="menu-list">${typeof documentActions === 'function' ? documentActions() : documentActions}</div><p class="fine">${tr('只在本頁處理。離開前請另存工作檔。')}</p>`,
       {
         cls: 'narrow',
         bind: (d) =>
@@ -82,9 +83,10 @@ export function tips(pairs) {
 }
 export function dialog(title, content, { foot = '', cls = '', bind, closed, locked = false } = {}) {
   const d = document.createElement('dialog')
+  d.lang = diagramLanguage()
   d.className = cls
   d.setAttribute('aria-label', title)
-  d.innerHTML = `<header><h2>${esc(title)}</h2>${locked ? '' : btn('close', '關閉', 'X', 'sq flat')}</header><div class="sheet">${content}</div>${foot ? '<footer>' + foot + '</footer>' : ''}`
+  d.innerHTML = `<header><h2>${esc(title)}</h2>${locked ? '' : btn('close', tr('關閉'), 'X', 'sq flat')}</header><div class="sheet">${content}</div>${foot ? '<footer>' + foot + '</footer>' : ''}`
   document.body.append(d)
   d.addEventListener(
     'close',
@@ -106,11 +108,11 @@ export function dialog(title, content, { foot = '', cls = '', bind, closed, lock
   bind?.(d)
   return d
 }
-export function confirmAction(title, text, ok = '確定', warn = false) {
+export function confirmAction(title, text, ok = tr('確定'), warn = false) {
   return new Promise((resolve) => {
     dialog(title, '<p>' + esc(text) + '</p>', {
       cls: 'narrow',
-      foot: btn('close', '取消') + btn('yes', ok, '', warn ? 'warn' : 'primary'),
+      foot: btn('close', tr('取消')) + btn('yes', ok, '', warn ? 'warn' : 'primary'),
       bind: (d) => ($('[data-do=yes]', d).onclick = () => d.close('yes')),
       closed: (v) => resolve(v === 'yes'),
     })
@@ -127,7 +129,7 @@ export function say(message, duration = 3200) {
 export function fault(e) {
   console.error(e)
   const d = $('dialog[open]:last-of-type .sheet')
-  const text = e?.userMsg || '未能完成，請檢查檔案或瀏覽器支援。'
+  const text = e?.userMsg || tr('未能完成，請檢查檔案或瀏覽器支援。')
   if (d) {
     let p = $('.fault', d) || document.createElement('p')
     p.className = 'fault'
@@ -139,7 +141,7 @@ export function fault(e) {
 export const fail = (msg) => {
   throw Object.assign(Error(msg), { userMsg: msg })
 }
-export function ensure(v, msg = '檔案內容有誤，請選擇這款應用匯出的工作檔。') {
+export function ensure(v, msg = tr('檔案內容有誤，請選擇這款應用匯出的工作檔。')) {
   if (!v) fail(msg)
   return v
 }
@@ -148,7 +150,7 @@ export function touch(v = true) {
   progressReceipt.change(dirty)
 }
 export const isDirty = () => dirty
-export const mayLeave = () => !dirty || confirmAction('離開目前工作？', '未儲存的修改將會遺失。', '繼續', true)
+export const mayLeave = () => !dirty || confirmAction(tr('離開目前工作？'), tr('未儲存的修改將會遺失。'), tr('繼續'), true)
 window.addEventListener('beforeunload', (e) => {
   if (dirty) {
     e.preventDefault()
@@ -173,7 +175,7 @@ document.addEventListener('keydown', (e) => {
 })
 export function download(name, value, type = 'application/octet-stream') {
   const blob = value instanceof Blob ? value : new Blob([value], { type })
-  if (!blob.size) fail('未能匯出空白檔案。')
+  if (!blob.size) fail(tr('未能匯出空白檔案。'))
   const url = URL.createObjectURL(blob),
     a = document.createElement('a')
   a.download = name.replace(/[/:\\*?"<>|]/g, '-')
@@ -194,26 +196,26 @@ export function saveWork(state, name = meta.name, kind = app, reset = true) {
     'application/json',
   )
   if (reset && dirty) progressReceipt.request(()=>touch(false))
-  say('已要求下載，請核對檔案。')
+  say(tr('已要求下載，請核對檔案。'))
 }
 export async function openWork(read, { kind = app, max = 40, ask = true } = {}) {
   const f = await pick('.json,application/json')
   if (!f) return
-  ensure(f.size <= max * 1048576, '檔案太大。上限 ' + max + ' MB。')
+  ensure(f.size <= max * 1048576, tr('檔案太大。上限 {0} MB。', max))
   let data
   try {
     data = JSON.parse(await f.text())
   } catch {
-    fail('請選擇先前以「儲存進度」下載的作品檔。')
+    fail(tr('請選擇先前以「儲存進度」下載的作品檔。'))
   }
   ensure(
     data?.version === 1 && data.app === kind && data.state,
-    '請開啟「' + meta.name + '」匯出的正確版本。',
+    tr('請開啟「{0}」匯出的正確版本。', tr(meta.name)),
   )
   if (ask && !(await mayLeave())) return
   await read(data.state)
   touch(false)
-  say('已開啟工作檔')
+  say(tr('已開啟工作檔'))
 }
 export function pick(accept = 'image/png,image/jpeg,image/webp,image/heic,image/heif', capture = false) {
   return new Promise((resolve) => {
@@ -245,14 +247,14 @@ export function imageOf(url) {
     const im = new Image()
     im.onload = () => resolve(im)
     im.onerror = () =>
-      reject(Object.assign(Error('image'), { userMsg: '無法讀取圖片，請用相機相片、PNG 或 JPEG。' }))
+      reject(Object.assign(Error('image'), { userMsg: tr('無法讀取圖片，請用相機相片、PNG 或 JPEG。') }))
     im.src = url
   })
 }
 export async function photo(f, max = 1200) {
   ensure(
     f && f.size <= 25 * 1048576 && (!f.type || /^image\/(jpeg|png|webp|heic|heif|avif)$/i.test(f.type)),
-    '請用 25 MB 以內的一般相片。',
+    tr('請用 25 MB 以內的一般相片。'),
   )
   const url = URL.createObjectURL(f)
   try {
@@ -335,6 +337,6 @@ export function ledger(initial, limit = 60) {
 }
 // Shared, ink-light heading for the apps' own classroom printouts.
 export function worksheetHead(label, teacher = false) {
-  return `<div class="lessonHeader"><strong>${brand} DD365 <span> /　${esc(meta.name)}</span></strong><span>${teacher ? '教師參考' : esc(label)}</span></div>`
+  return `<div class="lessonHeader"><strong>${brand} DD365 <span> /　${esc(tr(meta.name))}</span></strong><span>${teacher ? tr('教師參考') : esc(label)}</span></div>`
 }
-export const worksheetName = '<span class="nameLine">姓名 ____________________　　 班別 ________</span>'
+export const worksheetName = () => '<span class="nameLine">' + tr('姓名 ____________________　　 班別 ________') + '</span>'
