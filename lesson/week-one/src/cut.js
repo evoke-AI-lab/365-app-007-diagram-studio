@@ -13,7 +13,7 @@ const fragment = `#version 300 es
 precision highp float;
 uniform vec3 ex,ey,ez,axis,normal;
 uniform vec2 centre,size;
-uniform float scale,shift;
+uniform float scale,shift,slicing;
 out vec4 color;
 float line(float d,float s){return 1.-smoothstep(.0,max(.0005,fwidth(d)*s),abs(d));}
 float tile(vec2 coord){
@@ -41,12 +41,12 @@ void main(){
  vec2 pos=vec2(dot(hit,axis),hit.z);
  float frame=box(pos,vec2(1.3,1.12),.064);
  float board=1.-smoothstep(-1./scale,1./scale,frame);
- board*=smoothstep(.002,.042,abs(nd));
+ board*=slicing*smoothstep(.002,.042,abs(nd));
  float edge=line(frame,1.62);
  float disks=dot(pos,pos)+shift*shift-1.;
  float inside=(1.-smoothstep(-.012,.005,disks))*step(abs(shift),.99999);
  float cutEdge=line(disks,2.4)*step(abs(shift),.99999);
- float warmth=exp(-5.*abs(dot(N,normal)-shift));
+ float warmth=slicing*exp(-5.*abs(dot(N,normal)-shift));
  float v=clamp(.35+.36*N.y+.26*N.x,.0,1.);
  vec3 base=mix(vec3(.015,.13,.231),vec3(.04,.32,.44),v);
  vec3 rimC=mix(vec3(.18,.87,.9),vec3(.66,.86,1.),smoothstep(-.58,.6,N.y));
@@ -112,7 +112,7 @@ export function sphereInk(canvas, onChange) {
       gl.linkProgram(program)
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
       vars = Object.fromEntries(
-        ['ex', 'ey', 'ez', 'axis', 'normal', 'centre', 'scale', 'shift'].map((s) => [s, loc(s)]),
+        ['ex', 'ey', 'ez', 'axis', 'normal', 'centre', 'scale', 'shift', 'slicing'].map((s) => [s, loc(s)]),
       )
       return true
     } catch (err) {
@@ -130,7 +130,7 @@ export function sphereInk(canvas, onChange) {
     ok = boot()
     onChange()
   })
-  return function draw(lens, x, y, r, k, w, h) {
+  return function draw(lens, x, y, r, k, w, h, slicing = true) {
     if (!ok || gl.isContextLost()) return false
     const d = Math.min(Math.max(1.5, devicePixelRatio || 1), 2, 2950 / w, 2000 / h)
     const px = Math.round(w * d),
@@ -147,6 +147,7 @@ export function sphereInk(canvas, onChange) {
     gl.uniform2f(vars.centre, x * d, (h - y) * d)
     gl.uniform1f(vars.scale, r * d)
     gl.uniform1f(vars.shift, k)
+    gl.uniform1f(vars.slicing, slicing ? 1 : 0)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
     return true
   }

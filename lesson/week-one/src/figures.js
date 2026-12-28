@@ -10,6 +10,9 @@ import { names, toCode, getKind, lesson, inquiry, examples, editValue } from './
 import { inkScene, length } from './geo-ink.js'
 import { paintCut, sphereInk } from './cut.js'
 import * as math from './maths.js'
+import { dseSession } from './dse.js'
+import { scan } from './figures-scan.js'
+import { exerciseFor,examCode } from './dse-practice.js'
 
 const setText = (b, s) => {
   $('span', b).textContent = s
@@ -27,7 +30,7 @@ const pressed = (b) => 'aria-pressed="' + Boolean(b) + '"'
 const stage = `<section id="mathLab" class="frame">
  <header class="mathBar">
   <button data-w="mathMenu" aria-haspopup="dialog"></button>
-  <div class="mathActions">${btn('mathSettings', '參數', 'SlidersHorizontal', 'ghost') + btn('mathCommit', '編輯題圖', 'Pencil', '')}</div></header>
+  <div class="mathActions">${btn('mathDse', 'DSE 看圖解題 · 數學', 'GraduationCap', 'pale') + btn('mathSettings', '參數', 'SlidersHorizontal', 'ghost') + btn('mathCommit', '編輯題圖', 'Pencil', '')}</div></header>
  <div class="mathGrid">
   <div class="mathWindow">
    <div class="mathModel" id="mathModel">
@@ -89,7 +92,7 @@ export function extend(bundle) {
     'afterbegin',
     btn('mathBook', '插圖冊', 'Library', 'ghost') +
       btn('mathSeries', '三題對照', 'GalleryHorizontalEnd', 'fill') +
-      btn('mathExplore', '探索此圖', 'Move3D', 'pale'),
+      btn('mathExplore', '探索此圖', 'Move3D', 'pale')
   )
   const lab = $('#mathLab'),
     canvas = $('.mathPaint'),
@@ -109,6 +112,11 @@ export function extend(bundle) {
     memo = '',
     pending = 0,
     dirty = false
+  const dse = dseSession(
+    lab,
+    () => fig.kind,
+    () => diagramCode(fig)
+  )
   const glass = sphereInk(gl, schedule)
   function schedule() {
     if (!pending && exploring) pending = requestAnimationFrame(draw)
@@ -136,6 +144,7 @@ export function extend(bundle) {
     redraw()
   }
   function showLab(use) {
+    if (!use && dse.active()) dse.close()
     cancelAnimationFrame(turn)
     turn = 0
     previousAngles = null
@@ -157,7 +166,7 @@ export function extend(bundle) {
       tell(
         rows.length === 1
           ? '第 ' + (at + 1) + ' 幅，可以繼續改圖。'
-          : '已加入第 ' + (at + 1) + ' 至 ' + (at + rows.length) + ' 幅。',
+          : '已加入第 ' + (at + 1) + ' 至 ' + (at + rows.length) + ' 幅。'
       )
       return true
     } catch (err) {
@@ -186,7 +195,7 @@ export function extend(bundle) {
       opt.innerHTML = q.items
         .map(
           ([a], i) =>
-            `<button data-w="mathPick" data-v="${i}"><span>${'ABC'[i]}</span><b>${esc(a)}</b>${icon('ChevronRight', 17)}</button>`,
+            `<button data-w="mathPick" data-v="${i}"><span>${'ABC'[i]}</span><b>${esc(a)}</b>${icon('ChevronRight', 17)}</button>`
         )
         .join('')
       xp.innerHTML = ''
@@ -197,8 +206,10 @@ export function extend(bundle) {
       xp.innerHTML = `${reply ? '<div class="mathReply ' + (pick === q.correct ? 'right' : '') + '">' + esc(reply) + '</div>' : ''}<div class="answerLive"><b>${esc(q.key)}</b><p>${esc(q.reason)}</p></div>`
       clue.innerHTML = btn('mathSteps', '逐步看圖', 'ListChecks', 'pale')
     }
+    clue.insertAdjacentHTML('afterbegin',btn('mathCompare','疊圖實驗','ChartNoAxesCombined','fill'))
   }
   function redraw() {
+    lab.dataset.exercise=diagramCode(fig)
     const { kind, p } = fig,
       d = defs[kind]
     const top = button('mathMenu')
@@ -241,7 +252,9 @@ export function extend(bundle) {
     const keys = sub.prompts.map((x) => x[0]).join('.')
     if (memo !== keys) {
       memo = keys
-      $('.mathQuick').innerHTML = sub.prompts.map(([name], i) => btn('mathPreset', name, '', 'ghost', i)).join('')
+      $('.mathQuick').innerHTML = sub.prompts
+        .map(([name], i) => btn('mathPreset', name, '', 'ghost', i))
+        .join('')
     }
     $$('[data-w=mathPreset]').forEach((b, i) => {
       b.setAttribute('aria-pressed', String(Object.entries(sub.prompts[i][1]).every(([k, q]) => p[k] === q)))
@@ -256,7 +269,7 @@ export function extend(bundle) {
     }
     canvas.setAttribute(
       'aria-label',
-      d[0] + '。' + sub.chip + '，' + sub.name + ' ' + prompt + '。方向鍵改數值，Home 重設。',
+      d[0] + '。' + sub.chip + '，' + sub.name + ' ' + prompt + '。方向鍵改數值，Home 重設。'
     )
     schedule()
   }
@@ -367,7 +380,7 @@ export function extend(bundle) {
     <small>${families[k].task}</small></button>`
         })
         .join('')}</div>`,
-      'mathChooser',
+      'mathChooser'
     )
     on(
       {
@@ -376,7 +389,7 @@ export function extend(bundle) {
           replace(initial(getKind(id)))
         },
       },
-      d,
+      d
     )
   }
   function settings() {
@@ -386,7 +399,7 @@ export function extend(bundle) {
       '改數值',
       `<div class="mathFields">${fields.map((f) => `<label><b>${f.name} ${f.unit}</b><input type="number" data-prop="${f.id}" value="${fig.p[f.id]}" min="${f.min}" max="${f.max}" inputmode="decimal" step="any"><span>${fmt(f.min)} 至 ${fmt(f.max)}</span></label>`).join('')}</div><p class="mathHelp">${family.hint}${fig.kind === 'graph' ? ' 斜率以 0.25 為單位。' : ''}</p><span role="alert" class="invalidMath"></span>`,
       'mathSettings',
-      btn('mathApply', '套用', 'Check', 'fill'),
+      btn('mathApply', '套用', 'Check', 'fill')
     )
     function apply() {
       try {
@@ -420,7 +433,7 @@ export function extend(bundle) {
       families[fig.kind].name,
       `<div class="mathWalk"><div></div><p>${esc(s.ask)}</p><ol></ol></div>`,
       'mathSteps',
-      btn('proofBack', '上一步', 'ArrowLeft') + btn('proofNext', '下一步', 'ArrowRight', 'fill'),
+      btn('proofBack', '上一步', 'ArrowLeft') + btn('proofNext', '下一步', 'ArrowRight', 'fill')
     )
     let at = 1
     const page = () => {
@@ -447,7 +460,7 @@ export function extend(bundle) {
           }
         },
       },
-      d,
+      d
     )
     page()
   }
@@ -484,7 +497,7 @@ export function extend(bundle) {
       'mathTriplet',
       btn('mathThreePaper', '列印', 'Printer') +
         btn('mathThreeExport', 'SVG', 'Image', '', 'svg') +
-        btn('mathThreeExport', '下載 Word', 'FileDown', 'fill', 'docx'),
+        btn('mathThreeExport', '下載 Word', 'FileDown', 'fill', 'docx')
     )
     function drawSet() {
       const group = examples(fig, boundary)
@@ -539,13 +552,13 @@ export function extend(bundle) {
                 if (!d.open) throw Error('已取消')
                 return raster(...args)
               },
-              (a, b) => (report.textContent = '已整理 ' + a + ' / ' + b + ' 幅'),
+              (a, b) => (report.textContent = '已整理 ' + a + ' / ' + b + ' 幅')
             )
             if (d.open) {
               dl(
                 families[fig.kind].name + '-三題對照-' + (practice ? '附試做碼-' : '') + format + '.zip',
                 f.bytes,
-                f.mime,
+                f.mime
               )
               report.textContent = '已要求下載。請只向學生派發「題目」版本。'
             }
@@ -556,12 +569,13 @@ export function extend(bundle) {
           }
         },
       },
-      d,
+      d
     )
     drawSet()
   }
   on({
     mathMenu: topics,
+    mathCompare: () => scan(fig,next=>{pick=null;replace(next,false)}),
     mathSettings: settings,
     mathMove: (n) => nudge(+n),
     mathSeries: collection,
@@ -601,8 +615,15 @@ export function extend(bundle) {
     },
   })
   window.addEventListener('hashchange', () => {
+    const exam = exerciseFor(location.hash)
+    if (exam) {
+      if (!exploring) showLab(true)
+      dse.open(examCode(exam), false)
+      return
+    }
     const seed = diagramFrom(location.hash)
     if (seed) {
+      dse.close(false)
       replace(seed)
       showLab(true)
     }
@@ -611,6 +632,10 @@ export function extend(bundle) {
     'keydown',
     (e) => {
       if (!exploring || (!e.ctrlKey && !e.metaKey) || $('dialog[open]')) return
+      if (dse.active()) {
+        if (['s', 'z'].includes(e.key.toLowerCase())) e.stopImmediatePropagation()
+        return
+      }
       if (e.key.toLowerCase() === 's') {
         e.preventDefault()
         e.stopImmediatePropagation()
@@ -621,18 +646,22 @@ export function extend(bundle) {
         e.stopImmediatePropagation()
       }
     },
-    true,
+    true
   )
   showLab(true)
+  const exam = exerciseFor(location.hash || document.body.dataset.exam)
+  if (exam) dse.open(examCode(exam), false)
   return {
-    getCode: () => diagramCode(exploring ? fig : api.current()),
+    getCode: () => dse.code() || diagramCode(exploring ? fig : api.current()),
     prepare: () => {
+      if (dse.active()) return dse.prepare()
       if (!exploring) {
         replace(api.current())
         showLab(true)
       }
     },
     leave: () => {
+      dse.leave()
       drag = null
     },
   }
