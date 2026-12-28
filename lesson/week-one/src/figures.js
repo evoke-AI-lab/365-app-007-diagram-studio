@@ -1,7 +1,7 @@
 // icons: Box TriangleRight Spline MoveUpRight Minus Plus ChartNoAxesCombined PanelRightOpen MoveHorizontal Paperclip PanelsTopLeft ChevronRight
+import { bindDiagramButtons, diagramLanguage, setDiagramLanguage, tr } from '../../../lib/diagram-i18n.ts'
 import { $, $$, on, icon, btn, panel, esc, clamp, dl, tell, goTop, reduced, pngFile } from './dom.js'
-import { families, initial, fmt, trim, validFigure, solve, critical } from '../../first-five/src/relations.js'
-import { classLink, paintQR } from './school.js'
+import { familyFor, initial, fmt, trim, validFigure, solve, critical } from '../../first-five/src/relations.js'
 import { diagramCode, diagramFrom } from './preset.js'
 import { diagram } from '../../first-five/src/diagrams.js'
 import { publish, pxWidth } from '../../first-five/src/publishing.js'
@@ -11,8 +11,10 @@ import { inkScene, length } from './geo-ink.js'
 import { paintCut, sphereInk } from './cut.js'
 import * as math from './maths.js'
 import { dseSession } from './dse.js'
+import { replaceHash, titleFor } from './diagram-navigation.js'
 import { scan } from './figures-scan.js'
 import { exerciseFor,examCode } from './dse-practice.js'
+import { dd365Texts } from '../../../lib/i18n.ts'
 
 const setText = (b, s) => {
   $('span', b).textContent = s
@@ -27,7 +29,7 @@ const defs = {
   force: ['兩力合成', '向量相加', '拖 F₂ 箭頭，改變兩力夾角。', 'MoveUpRight'],
 }
 const pressed = (b) => 'aria-pressed="' + Boolean(b) + '"'
-const stage = `<section id="mathLab" class="frame">
+const stage = `<section id="mathLab" class="frame" data-dd365-follow-language>
  <header class="mathBar">
   <button data-w="mathMenu" aria-haspopup="dialog"></button>
   <div class="mathActions">${btn('mathDse', 'DSE 看圖解題 · 數學', 'GraduationCap', 'pale') + btn('mathSettings', '參數', 'SlidersHorizontal', 'ghost') + btn('mathCommit', '編輯題圖', 'Pencil', '')}</div></header>
@@ -90,9 +92,9 @@ export function extend(bundle) {
   editor.insertAdjacentHTML('beforebegin', stage)
   tools.insertAdjacentHTML(
     'afterbegin',
-    btn('mathBook', '插圖冊', 'Library', 'ghost') +
-      btn('mathSeries', '三題對照', 'GalleryHorizontalEnd', 'fill') +
-      btn('mathExplore', '探索此圖', 'Move3D', 'pale')
+    btn('mathBook', tr('插圖冊'), 'Library', 'ghost') +
+      btn('mathSeries', tr('三題對照'), 'GalleryHorizontalEnd', 'fill') +
+      btn('mathExplore', tr('探索此圖'), 'Move3D', 'pale')
   )
   const lab = $('#mathLab'),
     canvas = $('.mathPaint'),
@@ -109,14 +111,23 @@ export function extend(bundle) {
     turn = 0,
     previousAngles = null
   let exploring = true,
+    fromBook = false,
+    demo = null,
     memo = '',
     pending = 0,
     dirty = false
+  const translateButtons = bindDiagramButtons($('#app'))
   const dse = dseSession(
     lab,
     () => fig.kind,
-    () => diagramCode(fig)
+    identify
   )
+  function identify() {
+    // The address of a private workbook should never contain its contents.
+    const code = fromBook ? toCode(fig.kind) : diagramCode(fig)
+    titleFor(code, tr(defs[fig.kind][0]))
+    return code
+  }
   const glass = sphereInk(gl, schedule)
   function schedule() {
     if (!pending && exploring) pending = requestAnimationFrame(draw)
@@ -129,9 +140,10 @@ export function extend(bundle) {
     gl.hidden = !live.gl
     box.dataset.ink = live.gl ? 'glass' : fig.kind === 'circle' ? (view.front ? 'front' : 'vector') : 'plane'
   }
-  function replace(next, reset = true) {
+  function replace(next, reset = true, sync = true) {
     fig = structuredClone(next)
     if (reset) {
+      fromBook = false
       cancelAnimationFrame(turn)
       turn = 0
       previousAngles = null
@@ -142,6 +154,7 @@ export function extend(bundle) {
     }
     sub = lesson(fig)
     redraw()
+    if (sync && !demo && !dse.active()) replaceHash(identify(), !!drag || range.matches(':active'))
   }
   function showLab(use) {
     if (!use && dse.active()) dse.close()
@@ -157,7 +170,10 @@ export function extend(bundle) {
     for (const x of $$('[data-do=book],[data-do=output],[data-do=files]', mast)) x.hidden = use
     drag = null
     goTop()
-    if (use) redraw()
+    if (use) {
+      redraw()
+      if (!dse.active()) identify()
+    } else titleFor('', tr('插圖冊'))
   }
   function commit(rows) {
     try {
@@ -165,8 +181,8 @@ export function extend(bundle) {
       showLab(false)
       tell(
         rows.length === 1
-          ? '第 ' + (at + 1) + ' 幅，可以繼續改圖。'
-          : '已加入第 ' + (at + 1) + ' 至 ' + (at + rows.length) + ' 幅。'
+          ? tr('第 {0} 幅，可以繼續改圖。', (at + 1))
+          : tr('已加入第 {0} 至 {1} 幅。', (at + 1), (at + rows.length))
       )
       return true
     } catch (err) {
@@ -182,7 +198,7 @@ export function extend(bundle) {
     const stageAnswer = $('.mathFocusAnswer')
     stageAnswer.hidden = !ready
     stageAnswer.textContent = ready ? q.key : ''
-    $('.mathPrompt>span').innerHTML = tag(ready ? '解' : '估', ready ? '對照圖形' : '先作預測')
+    $('.mathPrompt>span').innerHTML = tag(ready ? tr('解') : tr('估'), ready ? tr('對照圖形') : tr('先作預測'))
     button('mathTry').hidden = !ready
     $('.mathAsk h2').textContent = q.title
     $('.mathProblem').textContent = q.focus
@@ -199,46 +215,47 @@ export function extend(bundle) {
         )
         .join('')
       xp.innerHTML = ''
-      clue.innerHTML = btn('mathSee', '看解法', 'Eye', 'ghost')
+      clue.innerHTML = btn('mathSee', tr('看解法'), 'Eye', 'ghost')
     } else {
       let reply = ''
-      if (pick !== null) reply = pick === q.correct ? '預測正確。' : q.items[pick][1]
+      if (pick !== null) reply = pick === q.correct ? tr('預測正確。') : q.items[pick][1]
       xp.innerHTML = `${reply ? '<div class="mathReply ' + (pick === q.correct ? 'right' : '') + '">' + esc(reply) + '</div>' : ''}<div class="answerLive"><b>${esc(q.key)}</b><p>${esc(q.reason)}</p></div>`
-      clue.innerHTML = btn('mathSteps', '逐步看圖', 'ListChecks', 'pale')
+      clue.innerHTML = btn('mathSteps', tr('逐步看圖'), 'ListChecks', 'pale')
     }
-    clue.insertAdjacentHTML('afterbegin',btn('mathCompare','疊圖實驗','ChartNoAxesCombined','fill'))
+    clue.insertAdjacentHTML('afterbegin',btn('mathCompare',tr('疊圖實驗'),'ChartNoAxesCombined','fill'))
   }
   function redraw() {
     lab.dataset.exercise=diagramCode(fig)
     const { kind, p } = fig,
-      d = defs[kind]
+      d = defs[kind].map((label) => tr(label))
     const top = button('mathMenu')
-    if (!top.dataset.kind || top.dataset.kind !== kind) {
+    if (top.dataset.kind !== kind || top.lang !== diagramLanguage()) {
+      top.lang = diagramLanguage()
       top.innerHTML = icon(d[3], 25) + '<span>' + d[0] + '</span>' + icon('ChevronDown', 19)
       top.dataset.kind = kind
-      top.setAttribute('aria-label', d[0] + '，轉換課題')
+      top.setAttribute('aria-label', tr('{0}，轉換課題', d[0]))
       lab.dataset.kind = kind
     }
     button('mathFront').hidden = kind !== 'circle'
     button('mathDouble').hidden = kind !== 'triangle'
-    setText(button('mathFront'), view.front ? '立體' : '正視')
-    setText(button('mathDouble'), view.twice ? '單一三角形' : '再拼一塊')
+    setText(button('mathFront'), view.front ? tr('立體') : tr('正視'))
+    setText(button('mathDouble'), view.twice ? tr('單一三角形') : tr('再拼一塊'))
     $('.mathHint').textContent =
       kind === 'circle'
         ? view.front
-          ? '正視圖　·　沿橙點移動直線 ℓ。'
-          : '橙色切面　·　拖動橙點移動切面，拖球轉向。'
+          ? tr('正視圖　·　沿橙點移動直線 ℓ。')
+          : tr('橙色切面　·　拖動橙點移動切面，拖球轉向。')
         : d[2]
     $('.mathChip').textContent = sub.chip
     $('.mathRangeRow label').textContent = sub.name
     const v = p[sub.key],
       value =
         kind === 'ray' && solve(fig).edge
-          ? '臨界角 ≈ ' + fmt(v, 3) + '°'
+          ? tr('臨界角 ≈ {0}°', fmt(v, 3))
           : fmt(v) + (sub.unit === 'cm' ? ' ' : '') + sub.unit
     const prompt =
       kind === 'circle'
-        ? '垂距 ' + fmt(Math.abs(v)) + ' cm　·　' + (v > 0 ? '上方' : v < 0 ? '下方' : '圓心')
+        ? tr('垂距 {0} cm　·　{1}', fmt(Math.abs(v)), (v > 0 ? tr('上方') : v < 0 ? tr('下方') : tr('圓心')))
         : value
     $('#mathRead').textContent = prompt
     range.min = sub.min
@@ -262,14 +279,14 @@ export function extend(bundle) {
     updateChoice()
     const list = examples(fig).rows
     const st = $('.variationStrip'),
-      finger = JSON.stringify(list)
+      finger = diagramLanguage() + JSON.stringify(list)
     if (st.dataset.last !== finger) {
       st.innerHTML = list.map(({ fig: f }) => '<span>' + mini(f, 0, 75) + '</span>').join('')
       st.dataset.last = finger
     }
     canvas.setAttribute(
       'aria-label',
-      d[0] + '。' + sub.chip + '，' + sub.name + ' ' + prompt + '。方向鍵改數值，Home 重設。'
+      tr('{0}。{1}，{2} {3}。方向鍵改數值，Home 重設。', d[0], sub.chip, sub.name, prompt)
     )
     schedule()
   }
@@ -294,7 +311,7 @@ export function extend(bundle) {
     replace(editValue(fig, { [key]: clamp(v, min, max) }), false)
   }
   const nudge = (n) =>
-    change(trim(fig.p[sub.key] + n * { d: 0.1, x: 0.1, k: 0.25, i: 0.1, θ: 1 }[sub.key], 2), true)
+    change(trim(fig.p[sub.key] + n * { d: 0.1, x: 0.1, k: sub.step, i: 0.1, θ: 1 }[sub.key], 2), true)
   range.oninput = () => change(+range.value)
   const key = (e) => {
     if (e.key === 'Home' && e.target === canvas) {
@@ -371,13 +388,13 @@ export function extend(bundle) {
   }
   function topics() {
     const d = panel(
-      '選課題',
+      tr('選課題'),
       `<div class="mathFamilies">${names
         .map((k) => {
           const id = toCode(k)
           return `<button data-w="mathOpen" data-v="${id}" ${pressed(fig.kind === k)}>
-    <span>${mini(initial(k), 3, 72)}</span><strong>${families[k].name}</strong>
-    <small>${families[k].task}</small></button>`
+    <span>${mini(initial(k), 3, 72)}</span><strong>${familyFor(k).name}</strong>
+    <small>${familyFor(k).task}</small></button>`
         })
         .join('')}</div>`,
       'mathChooser'
@@ -393,13 +410,14 @@ export function extend(bundle) {
     )
   }
   function settings() {
-    const family = families[fig.kind],
+    const family = familyFor(fig.kind),
       fields = family.fields
+    const slopeHint = dd365Texts[diagramLanguage()].slopePrecision
     const d = panel(
-      '改數值',
-      `<div class="mathFields">${fields.map((f) => `<label><b>${f.name} ${f.unit}</b><input type="number" data-prop="${f.id}" value="${fig.p[f.id]}" min="${f.min}" max="${f.max}" inputmode="decimal" step="any"><span>${fmt(f.min)} 至 ${fmt(f.max)}</span></label>`).join('')}</div><p class="mathHelp">${family.hint}${fig.kind === 'graph' ? ' 斜率以 0.25 為單位。' : ''}</p><span role="alert" class="invalidMath"></span>`,
+      tr('改數值'),
+      `<div class="mathFields">${fields.map((f) => `<label><b>${f.name} ${f.unit}</b><input type="number" data-prop="${f.id}" value="${fig.p[f.id]}" min="${f.min}" max="${f.max}" inputmode="decimal" step="any"><span>${tr('{0} 至 {1}', fmt(f.min), fmt(f.max))}</span></label>`).join('')}</div><p class="mathHelp">${family.hint}${fig.kind === 'graph' ? ' ' + slopeHint : ''}</p><span role="alert" class="invalidMath"></span>`,
       'mathSettings',
-      btn('mathApply', '套用', 'Check', 'fill')
+      btn('mathApply', tr('套用'), 'Check', 'fill')
     )
     function apply() {
       try {
@@ -408,8 +426,8 @@ export function extend(bundle) {
           const el = $('[data-prop="' + id + '"]', d),
             x = el.valueAsNumber
           if (!Number.isFinite(x) || x < min || x > max)
-            throw Error(name + ' 應介乎 ' + min + ' 至 ' + max + ' 之間。')
-          if (['m', 'k'].includes(id) && !Number.isInteger(x * 4)) throw Error('請用 0.25 的倍數，例如 1.5。')
+            throw Error(tr('{0} 應介乎 {1} 至 {2} 之間。', name, min, max))
+          if (['m', 'k'].includes(id) && trim(x, 2) !== x) throw Error(slopeHint)
           props[id] = id === 'i' && Math.abs(x - (critical(props) ?? -1)) < 1e-9 ? x : trim(x, 2)
         }
         const f = editValue(fig, props)
@@ -430,10 +448,10 @@ export function extend(bundle) {
   function steps() {
     const s = solve(fig)
     const d = panel(
-      families[fig.kind].name,
+      familyFor(fig.kind).name,
       `<div class="mathWalk"><div></div><p>${esc(s.ask)}</p><ol></ol></div>`,
       'mathSteps',
-      btn('proofBack', '上一步', 'ArrowLeft') + btn('proofNext', '下一步', 'ArrowRight', 'fill')
+      btn('proofBack', tr('上一步'), 'ArrowLeft') + btn('proofNext', tr('下一步'), 'ArrowRight', 'fill')
     )
     let at = 1
     const page = () => {
@@ -444,7 +462,7 @@ export function extend(bundle) {
           .map((t) => '<li>' + esc(t) + '</li>')
           .join('') + (at === 3 ? '<li class="lastStep">' + esc(s.result) + '</li>' : '')
       $('[data-w=proofBack]', d).disabled = at === 1
-      setText($('[data-w=proofNext]', d), at === 3 ? '完成' : '下一步')
+      setText($('[data-w=proofNext]', d), at === 3 ? tr('完成') : tr('下一步'))
     }
     on(
       {
@@ -464,40 +482,22 @@ export function extend(bundle) {
     )
     page()
   }
-  async function pagesForPractice(rows) {
-    const items = []
-    for (const { fig } of rows) {
-      const code = diagramCode(fig)
-      if (!code) throw Error('無法編成題碼')
-      const href = classLink(location.href, 'figures', code)
-      if (!href) {
-        items.push({ code })
-        continue
-      }
-      const c = document.createElement('canvas')
-      paintQR(c, href)
-      const png = new Uint8Array(await (await pngFile(c)).arrayBuffer())
-      items.push({ code, png })
-    }
-    return items
-  }
   function collection() {
     let boundary = false,
       answers = false,
       rows,
       book
     const d = panel(
-      '三題對照',
-      `${fig.kind === 'circle' ? '<div class="mathSetSwitch">' + btn('chooseSet', '比較弦長', '', 'ghost', 0) + btn('chooseSet', '比較交點', '', 'ghost', 1) + '</div>' : ''}
+      tr('三題對照'),
+      `${fig.kind === 'circle' ? '<div class="mathSetSwitch">' + btn('chooseSet', tr('比較弦長'), '', 'ghost', 0) + btn('chooseSet', tr('比較交點'), '', 'ghost', 1) + '</div>' : ''}
    <p class="mathSetNote"></p>
    <div class="mathThrees"></div>
-   <div class="mathBookOpts">${btn('mathAnswers', '對照解答', 'Eye', 'ghost') + btn('mathThreeUse', '加入插圖冊', 'Library', 'ghost')}</div>
-   <label class="wordPractice"><input type="checkbox" id="includePractice"><span><b>Word 每題附課後試做碼${classLink(location.href, 'figures', 'F01') ? '及 QR 碼' : ''}</b><small>學生開題後可查看解法。測考請留空。</small></span></label>
-   <p class="mathSetDetail">壓縮檔內有兩份 Word，每份三題。題目版有作答位置，教師版另有步驟和解答。請用繁體中文字型，列印選原大。</p><div class="mathSetReport" role="status"></div>`,
+   <div class="mathBookOpts">${btn('mathAnswers', tr('對照解答'), 'Eye', 'ghost') + btn('mathThreeUse', tr('加入插圖冊'), 'Library', 'ghost')}</div>
+   <p class="mathSetDetail">${tr('壓縮檔內有兩份 Word，每份三題。題目版有作答位置，教師版另有步驟和解答。請用繁體中文字型，列印選原大。')}</p><div class="mathSetReport" role="status"></div>`,
       'mathTriplet',
-      btn('mathThreePaper', '列印', 'Printer') +
+      btn('mathThreePaper', tr('列印'), 'Printer') +
         btn('mathThreeExport', 'SVG', 'Image', '', 'svg') +
-        btn('mathThreeExport', '下載 Word', 'FileDown', 'fill', 'docx')
+        btn('mathThreeExport', tr('下載 Word'), 'FileDown', 'fill', 'docx')
     )
     function drawSet() {
       const group = examples(fig, boundary)
@@ -505,13 +505,13 @@ export function extend(bundle) {
       book = createSet(api, rows)
       $$('[data-w=chooseSet]', d).forEach((b, i) => b.setAttribute('aria-pressed', String(!!i === boundary)))
       $('.mathSetNote', d).textContent = group.note
-      setText($('[data-w=mathAnswers]', d), answers ? '只看題目' : '對照解答')
+      setText($('[data-w=mathAnswers]', d), answers ? tr('只看題目') : tr('對照解答'))
       $('.mathThrees', d).innerHTML = rows
         .map(({ fig: f }, j) => {
           const r = solve(f)
-          return `<button data-w="mathSelectOne" data-v="${j}" aria-label="開啟${'甲乙丙'[j]}題">
-     <strong>${'甲乙丙'[j]}</strong><span>${mini(f, answers ? 3 : 0, 90, book)}</span>
-     <div><b>${esc(answers ? r.result : r.ask)}</b><small>開啟此題 ${icon('ArrowUpRight', 15)}</small></div>
+          return `<button data-w="mathSelectOne" data-v="${j}" aria-label="${tr('開啟{0}題', tr('甲乙丙')[j])}">
+     <strong>${tr('甲乙丙')[j]}</strong><span>${mini(f, answers ? 3 : 0, 90, book)}</span>
+     <div><b>${esc(answers ? r.result : r.ask)}</b><small>${tr('開啟此題')} ${icon('ArrowUpRight', 15)}</small></div>
     </button>`
         })
         .join('')
@@ -542,28 +542,26 @@ export function extend(bundle) {
           const report = $('.mathSetReport', d)
           busy(true)
           try {
-            report.textContent = '準備題圖…'
-            const practice = format === 'docx' && $('#includePractice', d).checked
-            const references = practice ? await pagesForPractice(rows) : undefined
+            report.textContent = tr('準備題圖…')
             const f = await publish(
               book,
-              { steps: [0, 3], format, all: true, references },
+              { steps: [0, 3], format, all: true },
               async (...args) => {
-                if (!d.open) throw Error('已取消')
+                if (!d.open) throw Error(tr('已取消'))
                 return raster(...args)
               },
-              (a, b) => (report.textContent = '已整理 ' + a + ' / ' + b + ' 幅')
+              (a, b) => (report.textContent = tr('已整理 {0} / {1} 幅', a, b))
             )
             if (d.open) {
               dl(
-                families[fig.kind].name + '-三題對照-' + (practice ? '附試做碼-' : '') + format + '.zip',
+                tr('{0}-三題對照-{1}{2}.zip', familyFor(fig.kind).name, '', format),
                 f.bytes,
                 f.mime
               )
-              report.textContent = '已要求下載。請只向學生派發「題目」版本。'
+              report.textContent = tr('已要求下載。解壓後可分別查看題圖和解答。')
             }
           } catch {
-            report.textContent = '未能準備檔案。可改用 SVG 或列印。'
+            report.textContent = tr('未能準備檔案。可改用 SVG 或列印。')
           } finally {
             busy(false)
           }
@@ -582,8 +580,10 @@ export function extend(bundle) {
     mathSet: collection,
     mathBook: () => showLab(false),
     mathExplore: () => {
-      replace(api.current())
+      replace(api.current(), true, false)
+      fromBook = true
       showLab(true)
+      replaceHash(identify())
     },
     mathCommit: () => commit([fig]),
     mathSteps: steps,
@@ -624,7 +624,7 @@ export function extend(bundle) {
     const seed = diagramFrom(location.hash)
     if (seed) {
       dse.close(false)
-      replace(seed)
+      replace(seed, true, false)
       showLab(true)
     }
   })
@@ -648,6 +648,25 @@ export function extend(bundle) {
     },
     true
   )
+  function syncLanguage(host) {
+    const next = setDiagramLanguage(host.lang)
+    if (lab.lang === next) return
+    lab.lang = mast.lang = next
+    translateButtons()
+    api.refreshLanguage()
+    $('.mathRelated b').textContent = tr('三題對照')
+    $('.mathRelated > span').lastChild.textContent = ' ' + tr('分開匯出題目和解答')
+    sub = lesson(fig)
+    memo = ''
+    redraw()
+    if (!exploring) titleFor('', tr('插圖冊'))
+    else if (!dse.active()) identify()
+  }
+  queueMicrotask(() => {
+    const host = $('dd365-bar') || document.documentElement
+    syncLanguage(host)
+    new MutationObserver(() => syncLanguage(host)).observe(host, { attributes: true, attributeFilter: ['lang'] })
+  })
   showLab(true)
   const exam = exerciseFor(location.hash || document.body.dataset.exam)
   if (exam) dse.open(examCode(exam), false)
@@ -655,14 +674,28 @@ export function extend(bundle) {
     getCode: () => dse.code() || diagramCode(exploring ? fig : api.current()),
     prepare: () => {
       if (dse.active()) return dse.prepare()
+      demo = { exploring, fig, fromBook, view: { ...view }, previousAngles, pick }
       if (!exploring) {
-        replace(api.current())
-        showLab(true)
+        replace(api.current(), true, false)
+        fromBook = true
       }
+      pick = null
+      view.seen = false
+      view.twice = false
+      showLab(true)
     },
     leave: () => {
       dse.leave()
       drag = null
+      if (!demo) return
+      const old = demo
+      demo = null
+      if (dse.active()) dse.close(false)
+      ;({ fig, fromBook, view, pick } = old)
+      sub = lesson(fig)
+      memo = ''
+      showLab(old.exploring)
+      previousAngles = old.previousAngles
     },
   }
 }

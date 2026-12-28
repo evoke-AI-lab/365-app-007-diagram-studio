@@ -1,9 +1,10 @@
-import { diagramTask } from '../week-one/src/dse-practice.js'
+import { diagramTask, validQuestionCode } from '../week-one/src/dse-practice.js'
 import { dd365Files, dseTexts } from '../../lib/i18n.ts'
 
 export const design = {
   main: {
     activity: diagramTask,
+    validQuestionCode,
     practice: {
       when: 'body.examOpen',
       nav: ['w:exPractice'],

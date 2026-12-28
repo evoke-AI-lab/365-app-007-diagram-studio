@@ -1,4 +1,5 @@
 // icons: PenLine Undo2 Eraser Expand Shrink Minimize PanelRightOpen PanelRightClose MousePointer2 Palette Highlighter
+import { diagramLanguage, tr } from '../../../lib/diagram-i18n.ts'
 import { id, $, $$, btn, icon, on, tell } from './dom.js'
 const target = {
   ridge: [
@@ -54,16 +55,16 @@ export function classroom(extra) {
     })
     if (task && b.dataset.v !== task[0]) {
       b.dataset.v = task[0]
-      b.title = task[1]
-      b.setAttribute('aria-label', task[1])
-      b.innerHTML = icon(task[2]) + '<span>' + task[1] + '</span>'
+      b.title = tr(task[1])
+      b.setAttribute('aria-label', b.title)
+      b.innerHTML = icon(task[2]) + '<span>' + b.title + '</span>'
     }
     b.hidden = !task || pen || (id === 'rain' && focus) || (id === 'figures' && !focus)
   }
   function refresh() {
     if (!active) return
     const c = button('chalkFocus'),
-      label = focus ? '顯示控制' : '只看主畫面'
+      label = focus ? tr('顯示控制') : tr('只看主畫面')
     c.hidden = !hasFocus || pen
     c.setAttribute('aria-label', label)
     c.title = label
@@ -86,18 +87,19 @@ export function classroom(extra) {
     focus = bestView()
     rail = document.createElement('div')
     rail.id = 'wRail'
+    rail.lang = diagramLanguage()
     rail.className = 'wrail'
     rail.role = 'group'
-    rail.setAttribute('aria-label', '電子黑板')
+    rail.setAttribute('aria-label', tr('電子黑板'))
     rail.innerHTML =
-      btn('chalkAct', '操作', 'Eye', 'ghost') +
-      btn('chalkFocus', '顯示控制', 'PanelRightOpen', 'ghost') +
-      btn('chalkPen', '畫筆', 'PenLine', 'ghost', '', 'aria-keyshortcuts="p" aria-pressed="false"') +
-      btn('chalkHue', '轉顏色', 'Palette', 'only ghost') +
-      btn('chalkUndo', '上一筆', 'Undo2', 'only ghost') +
-      btn('chalkClear', '清除筆跡', 'Eraser', 'only ghost') +
-      btn('chalkFull', '全螢幕', 'Expand', 'only ghost') +
-      btn('chalkExit', '離開示範', 'Minimize', 'ghost', '', 'aria-keyshortcuts="Escape"')
+      btn('chalkAct', tr('操作'), 'Eye', 'ghost') +
+      btn('chalkFocus', tr('顯示控制'), 'PanelRightOpen', 'ghost') +
+      btn('chalkPen', tr('畫筆'), 'PenLine', 'ghost', '', 'aria-keyshortcuts="p" aria-pressed="false"') +
+      btn('chalkHue', tr('轉顏色'), 'Palette', 'only ghost') +
+      btn('chalkUndo', tr('上一筆'), 'Undo2', 'only ghost') +
+      btn('chalkClear', tr('清除筆跡'), 'Eraser', 'only ghost') +
+      btn('chalkFull', tr('全螢幕'), 'Expand', 'only ghost') +
+      btn('chalkExit', tr('離開示範'), 'Minimize', 'ghost', '', 'aria-keyshortcuts="Escape"')
     ink = document.createElement('canvas')
     ink.className = 'wInk'
     ink.setAttribute('aria-hidden', 'true')
@@ -154,7 +156,7 @@ export function classroom(extra) {
     b.hidden = !document.fullscreenEnabled || pen
     const out = !!document.fullscreenElement
     b.innerHTML = icon(out ? 'Shrink' : 'Expand')
-    b.title = out ? '返回視窗' : '全螢幕'
+    b.title = out ? tr('返回視窗') : tr('全螢幕')
     b.setAttribute('aria-label', b.title)
   }
   function moved() {
@@ -239,20 +241,20 @@ export function classroom(extra) {
     finish()
     const b = button('chalkPen')
     b.setAttribute('aria-pressed', String(pen))
-    b.setAttribute('aria-label', pen ? '收筆' : '畫筆')
-    b.innerHTML = icon(pen ? 'MousePointer2' : 'PenLine') + '<span>' + (pen ? '收筆' : '畫筆') + '</span>'
+    b.setAttribute('aria-label', pen ? tr('收筆') : tr('畫筆'))
+    b.innerHTML = icon(pen ? 'MousePointer2' : 'PenLine') + '<span>' + (pen ? tr('收筆') : tr('畫筆')) + '</span>'
     ink.classList.toggle('ready', pen)
     for (const key of ['chalkHue', 'chalkClear', 'chalkUndo']) button(key).hidden = !pen
     updateColor()
     repaint()
     refresh()
     sizeMode()
-    if (!pen && lines.length) tell('下次操作畫面時會清走筆跡。')
+    if (!pen && lines.length) tell(tr('下次操作畫面時會清走筆跡。'))
   }
   function updateColor() {
     const b = button('chalkHue')
     b.style.color = hues[color][1]
-    b.title = '轉畫筆顏色 · 目前是' + hues[color][0] + '色'
+    b.title = tr('轉畫筆顏色 · 目前是{0}色', tr(hues[color][0]))
     b.setAttribute('aria-label', b.title)
   }
   on({
@@ -296,7 +298,7 @@ export function classroom(extra) {
           full = true
         }
       } catch {
-        tell('已放大示範。這部裝置未能切換全螢幕。')
+        tell(tr('已放大示範。這部裝置未能切換全螢幕。'))
       }
     },
   })

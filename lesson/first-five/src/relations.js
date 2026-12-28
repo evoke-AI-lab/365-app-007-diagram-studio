@@ -1,5 +1,7 @@
 // Parameters are expressed in mathematical coordinates, never screen pixels.
 // The proof, the three illustrations and the document exports share this model.
+import { diagramLanguage, tr } from '../../../lib/diagram-i18n.ts'
+export const slopeStep = 0.05
 const field = (id, name, init, min, max, step, unit = '') => ({ id, name, init, min, max, step, unit })
 export const families = {
   circle: {
@@ -27,9 +29,9 @@ export const families = {
     drag: '拖動實線或虛線的兩個控制點。',
     task: '聯立方程、平行及重合',
     fields: [
-      field('m', '實線斜率', 1, -4, 4, 0.25),
+      field('m', '實線斜率', 1, -4, 4, slopeStep),
       field('b', '實線截距', -1, -5, 5, 0.5),
-      field('k', '虛線斜率', -0.5, -4, 4, 0.25),
+      field('k', '虛線斜率', -0.5, -4, 4, slopeStep),
       field('c', '虛線截距', 2, -5, 5, 0.5),
     ],
     quick: [
@@ -103,6 +105,22 @@ export const families = {
     hint: '以水平向右為 0°，第二道力由第一道力逆時針量度。',
   },
 }
+// Keep the parameter definitions and callbacks language-independent.
+// Form captions are a view of the same family, never part of a saved file.
+export function familyFor(kind) {
+  const f = families[kind]
+  if (diagramLanguage() !== 'en') return f
+  return {
+    ...f,
+    name: tr(f.name),
+    section: tr(f.section),
+    drag: tr(f.drag),
+    task: tr(f.task),
+    hint: tr(f.hint),
+    fields: f.fields.map((field) => ({ ...field, name: tr(field.name) })),
+    quick: f.quick.map(([caption, action]) => [tr(caption), action]),
+  }
+}
 export const rad = (x) => (x * Math.PI) / 180,
   deg = (x) => (x * 180) / Math.PI
 export const trim = (n, d = 3) => Number(n.toFixed(d))
@@ -158,7 +176,7 @@ export function solve({ kind, p }) {
       count = d > r ? 0 : d === r ? 1 : 2
     const half = Math.sqrt(Math.max(0, r * r - d * d))
     const result =
-      count === 2 ? '兩個交點，弦長 ' + fmt(2 * half, 3) + ' cm' : count === 1 ? '一個切點' : '沒有交點'
+      count === 2 ? tr('兩個交點，弦長 {0} cm', fmt(2 * half, 3)) : count === 1 ? tr('一個切點') : tr('沒有交點')
     return {
       count,
       r,
@@ -166,28 +184,17 @@ export function solve({ kind, p }) {
       half,
       result,
       ask:
-        '圓心為 O，半徑為 ' +
-        fmt(r) +
-        ' cm。O 至直線 ℓ 的距離為 ' +
-        fmt(d) +
-        ' cm。求交點數目。如有兩個交點，求弦長。',
+        tr('圓心為 O，半徑為 {0} cm。O 至直線 ℓ 的距離為 {1} cm。求交點數目。如有兩個交點，求弦長。', fmt(r), fmt(d)),
       steps: [
-        d ? '由 O 向 ℓ 作垂線，垂距為 ' + fmt(d) + ' cm。' : '直線 ℓ 通過圓心 O，垂距為 0。',
-        '比較垂距與半徑，' + fmt(d) + (count === 2 ? ' < ' : count === 1 ? ' = ' : ' > ') + fmt(r) + '。',
+        d ? tr('由 O 向 ℓ 作垂線，垂距為 {0} cm。', fmt(d)) : tr('直線 ℓ 通過圓心 O，垂距為 0。'),
+        tr('比較垂距與半徑，{0}{1}{2}。', fmt(d), (count === 2 ? ' < ' : count === 1 ? ' = ' : ' > '), fmt(r)),
         count === 0
-          ? '圓上各點至 O 的距離均小於垂距，直線在圓外。'
+          ? tr('圓上各點至 O 的距離均小於垂距，直線在圓外。')
           : count === 1
-            ? 'OT 為半徑且垂直於 ℓ，故 ℓ 是切線。'
+            ? tr('OT 為半徑且垂直於 ℓ，故 ℓ 是切線。')
             : d
-              ? '垂線平分弦，AB = 2√(' +
-                fmt(r) +
-                '² − ' +
-                fmt(d) +
-                '²) ' +
-                (near(trim(2 * half, 3), 2 * half) ? '= ' : '≈ ') +
-                fmt(2 * half, 3) +
-                ' cm。'
-              : 'AB 是直徑，長度是半徑的兩倍。',
+              ? tr('垂線平分弦，AB = 2√({0}² − {1}²) {2}{3} cm。', fmt(r), fmt(d), (near(trim(2 * half, 3), 2 * half) ? '= ' : '≈ '), fmt(2 * half, 3))
+              : tr('AB 是直徑，長度是半徑的兩倍。'),
       ],
     }
   }
@@ -200,7 +207,7 @@ export function solve({ kind, p }) {
       y = dm ? m * x + b : null
     const line1 = 'y = ' + eq(m, b),
       line2 = 'y = ' + eq(k, c)
-    const result = dm ? '交點 ' + tuple(x, y) : same ? '重合，無限多組解' : '平行，沒有交點'
+    const result = dm ? tr('交點 {0}', tuple(x, y)) : same ? tr('重合，無限多組解') : tr('平行，沒有交點')
     return {
       x,
       y,
@@ -210,21 +217,15 @@ export function solve({ kind, p }) {
       line1,
       line2,
       result,
-      ask: '在同一坐標平面上，判斷直線 ' + line1 + ' 與 ' + line2 + ' 的交點數目。如只有一個交點，求其坐標。',
+      ask: tr('在同一坐標平面上，判斷直線 {0} 與 {1} 的交點數目。如只有一個交點，求其坐標。', line1, line2),
       steps: [
-        '令兩式的 y 值相等，' + eq(m, b) + ' = ' + eq(k, c) + '。',
-        '整理後得 ' + fmt(dm) + 'x = ' + fmt(db) + '。',
+        tr('令兩式的 y 值相等，{0} = {1}。', eq(m, b), eq(k, c)),
+        tr('整理後得 {0}x = {1}。', fmt(dm), fmt(db)),
         dm
-          ? '求得 x ' +
-            (near(trim(x, 3), x) ? '= ' : '≈ ') +
-            fmt(x, 3) +
-            '。代入第一式，y ' +
-            (near(trim(y, 3), y) ? '= ' : '≈ ') +
-            fmt(y, 3) +
-            '。'
+          ? tr('求得 x {0}{1}。代入第一式，y {2}{3}。', (near(trim(x, 3), x) ? '= ' : '≈ '), fmt(x, 3), (near(trim(y, 3), y) ? '= ' : '≈ '), fmt(y, 3))
           : same
-            ? '兩式完全相同，直線上的每一點都是解。'
-            : '左方是 0，右方不是 0，沒有解。',
+            ? tr('兩式完全相同，直線上的每一點都是解。')
+            : tr('左方是 0，右方不是 0，沒有解。'),
       ],
     }
   }
@@ -233,22 +234,18 @@ export function solve({ kind, p }) {
       out = x < 0 || x > b,
       area = (b * h) / 2
     const foot = x === 0 ? 'B' : x === b ? 'C' : 'H',
-      pos = out ? '底邊延長線上' : foot === 'H' ? '底邊內' : '頂點 ' + foot
+      pos = out ? tr('底邊延長線上') : foot === 'H' ? tr('底邊內') : tr('頂點 {0}', foot)
     return {
       out,
       area,
       foot,
-      result: '面積 ' + fmt(area, 5) + ' 平方單位',
+      result: tr('面積 {0} 平方單位', fmt(area, 5)),
       ask:
-        '已知 A' +
-        tuple(x, h) +
-        '、B(0, 0) 及 C' +
-        tuple(b, 0) +
-        '。以 BC 為底，求垂足的坐標及 △ABC 的面積。',
+        tr('已知 A{0}、B(0, 0) 及 C{1}。以 BC 為底，求垂足的坐標及 △ABC 的面積。', tuple(x, h), tuple(b, 0)),
       steps: [
-        'BC 在 x 軸上，' + (out ? '先延長 BC，再' : '') + '由 A 作垂線至 x 軸。',
-        '垂足為 ' + foot + tuple(x, 0) + '，在' + pos + '。高為 ' + fmt(h) + '。',
-        '面積 = ½ × ' + fmt(b) + ' × ' + fmt(h) + ' = ' + fmt(area, 5) + ' 平方單位。',
+        tr('BC 在 x 軸上，{0}由 A 作垂線至 x 軸。', (out ? tr('先延長 BC，再') : '')),
+        tr('垂足為 {0}{1}，在{2}。高為 {3}。', foot, tuple(x, 0), pos, fmt(h)),
+        tr('面積 = ½ × {0} × {1} = {2} 平方單位。', fmt(b), fmt(h), fmt(area, 5)),
       ],
     }
   }
@@ -261,8 +258,8 @@ export function solve({ kind, p }) {
     const crit = critical(p)
     const compare =
       crit === null
-        ? '光線由較低或相同折射率一方入射。'
-        : '臨界角 c = sin⁻¹(' + fmt(n2) + ' / ' + fmt(n1) + ') ≈ ' + fmt(crit, 3) + '°。'
+        ? tr('光線由較低或相同折射率一方入射。')
+        : tr('臨界角 c = sin⁻¹({0} / {1}) ≈ {2}°。', fmt(n2), fmt(n1), fmt(crit, 3))
     return {
       s,
       t,
@@ -270,39 +267,32 @@ export function solve({ kind, p }) {
       tir,
       crit,
       result: tir
-        ? '全內反射，反射角 ' + fmt(i) + '°'
+        ? tr('全內反射，反射角 {0}°', fmt(i))
         : edge
-          ? '沿界面折射，折射角 90°'
-          : '折射角 ' + fmt(t, 3) + '°',
+          ? tr('沿界面折射，折射角 90°')
+          : tr('折射角 {0}°', fmt(t, 3)),
       ask:
-        '光線由折射率 ' +
-        fmt(n1) +
-        ' 的介質射往折射率 ' +
-        fmt(n2) +
-        ' 的介質。' +
-        (edge ? '入射角恰等於臨界角。' : '入射角為 ' + fmt(i) + '°。') +
-        '畫出折射光線及求折射角。如出現全內反射，改畫反射光線。',
+        tr('光線由折射率 {0} 的介質射往折射率 {1} 的介質。{2}畫出折射光線及求折射角。如出現全內反射，改畫反射光線。', fmt(n1), fmt(n2), (edge ? tr('入射角恰等於臨界角。') : tr('入射角為 {0}°。', fmt(i)))),
       steps: [
-        '在入射點 O 作法線，角度由法線量起。' + compare,
-        '由 n₁ sin i = n₂ sin r，算出 n₁ sin i / n₂ ≈ ' +
-          fmt(s, Math.abs(s - 1) < 0.00001 && !edge ? 9 : 5) +
-          '。',
+        tr('在入射點 O 作法線，角度由法線量起。{0}', compare),
+        tr('由 n₁ sin i = n₂ sin r，算出 n₁ sin i / n₂ ≈ {0}。', fmt(s, Math.abs(s - 1) < 0.00001 && !edge ? 9 : 5)),
         tir
-          ? '此值大於 1，無折射角的實數解。反射角等於入射角。'
+          ? tr('此值大於 1，無折射角的實數解。反射角等於入射角。')
           : edge
-            ? '正弦值為 1，折射光沿兩種介質的界面傳播。'
-            : '取反正弦，r ≈ ' + fmt(t, 3) + '°。',
+            ? tr('正弦值為 1，折射光沿兩種介質的界面傳播。')
+            : tr('取反正弦，r ≈ {0}°。', fmt(t, 3)),
       ],
     }
   }
   if (kind === 'force') {
     const { a, b, θ } = p
-    const dx = b * Math.cos(rad(θ)),
-      dy = b * Math.sin(rad(θ)),
+    // Keep axis-aligned forces exact, especially an equal and opposite pair.
+    const dx = θ === 90 ? 0 : b * Math.cos(rad(θ)),
+      dy = θ === 180 ? 0 : b * Math.sin(rad(θ)),
       x = a + dx,
       y = dy
     const mag = Math.hypot(x, y),
-      direction = near(mag) ? null : deg(Math.atan2(y, x))
+      direction = mag === 0 ? null : deg(Math.atan2(y, x))
     return {
       dx,
       dy,
@@ -310,33 +300,17 @@ export function solve({ kind, p }) {
       y,
       mag,
       direction,
-      result: direction === null ? '合力為零，沒有方向' : fmt(mag, 3) + ' N，方向 ' + fmt(direction, 2) + '°',
+      result: direction === null ? tr('合力為零，沒有方向') : tr('{0} N，方向 {1}°', fmt(mag, 3), fmt(direction, 2)),
       ask:
-        '兩力 F₁、F₂ 同時作用於 O，大小分別為 ' +
-        fmt(a) +
-        ' N 及 ' +
-        fmt(b) +
-        ' N，夾角 ' +
-        fmt(θ) +
-        '°。求合力及由 F₁ 逆時針量度的方向角。',
+        tr('兩力 F₁、F₂ 同時作用於 O，大小分別為 {0} N 及 {1} N，夾角 {2}°。求合力及由 F₁ 逆時針量度的方向角。', fmt(a), fmt(b), fmt(θ)),
       steps: [
         θ === 0 || θ === 180
-          ? '兩力共線，沿水平方向直接相加。'
-          : '把兩力各自平移到另一力的箭頭，補成平行四邊形。',
-        '水平分量 = ' +
-          fmt(a) +
-          ' + ' +
-          fmt(b) +
-          ' cos ' +
-          fmt(θ) +
-          '° ≈ ' +
-          fmt(x, 3) +
-          ' N，垂直分量 ≈ ' +
-          fmt(y, 3) +
-          ' N。',
+          ? tr('兩力共線，沿水平方向直接相加。')
+          : tr('把兩力各自平移到另一力的箭頭，補成平行四邊形。'),
+        tr('水平分量 = {0} + {1} cos {2}° ≈ {3} N，垂直分量 ≈ {4} N。', fmt(a), fmt(b), fmt(θ), fmt(x, 3), fmt(y, 3)),
         direction === null
-          ? '兩分量都是 0，兩力平衡。'
-          : '取合力兩分量的平方和再開方，得 ' + fmt(mag, 3) + ' N。方向角約為 ' + fmt(direction, 2) + '°。',
+          ? tr('兩分量都是 0，兩力平衡。')
+          : tr('取合力兩分量的平方和再開方，得 {0} N。方向角約為 {1}°。', fmt(mag, 3), fmt(direction, 2)),
       ],
     }
   }

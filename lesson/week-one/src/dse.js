@@ -18,6 +18,7 @@ import {
 } from './dom.js'
 import {examCode, exerciseFor, practiceKey, serialisePractice, restorePractice, practiceEvidence} from './dse-practice.js'
 import {downloadReceipt} from '../../first-five/src/download-receipt.js'
+import { replaceHash, titleFor } from './diagram-navigation.js'
 import { dseTexts } from './dse-words.js'
 import { panes } from './dse-views.js'
 import { folding } from './dse-fold.js'
@@ -29,7 +30,6 @@ import { assess, codes, codeOf, entryFor, parameter, question, sameValue, words 
 import { animateDrawing, readingActions, readingState, readingText, sequence } from './dse-read.js'
 import { illustrate } from './dse-scenes.js'
 import { bodyText, finalKey, marks, selection, paper, sources, examDrawing } from './dse-paper.js'
-import { classLink, paintQR } from './school.js'
 import { fmt } from '../../first-five/src/relations.js'
 
 const { subject: dseSubject } = dseTexts
@@ -47,16 +47,6 @@ const markLang = (d, lang, t) => {
   d.lang = lang
   setLabel($('[data-w=wDismiss]', d), t.close)
 }
-function replaceHash(id) {
-  try {
-    const url = new URL(location.href)
-    url.hash = id
-    history.replaceState(history.state, '', url)
-  } catch {
-    // A file previewer may forbid history changes. In-page navigation still works.
-  }
-}
-
 export function dseSession(lab, getTopic, restoreCode) {
   const root = document.createElement('section')
   root.id = 'examLab'
@@ -78,8 +68,10 @@ export function dseSession(lab, getTopic, restoreCode) {
   })
   function savePractice(){
     const rows=serialisePractice(answers)
-    const data={format:'DD365-007-Practice',version:1,current:examCode(q),items:JSON.parse(rows)}
-    dl('DD365-'+publication.day+'-'+q.id+'-我的練習.json',JSON.stringify(data),'application/json')
+    const data=JSON.stringify({format:'DD365-007-Practice',version:1,current:examCode(q),items:JSON.parse(rows)})
+    // Only issue a receipt for a file the same reader can reopen.
+    try { restorePractice(data) } catch { return tell(t.practiceInvalid) }
+    dl('DD365-'+publication.day+'-'+q.id+(isEn()?'-Practice.json':'-我的練習.json'),data,'application/json')
     if(pendingPractice)receipt.request(()=>{
       if(serialisePractice(answers)===rows){baseline=rows;practiceChanged()}
     })
@@ -103,7 +95,7 @@ export function dseSession(lab, getTopic, restoreCode) {
         open(saved.current)
         if(response.selected!==null||response.answer.some(Boolean))fullQuestion(true)
         tell(isEn()?'Attempts restored. Check the answers again.':'已重開練習。可重新核對答案。')
-      }catch{tell(isEn()?'Choose a practice file from this activity.':'請選擇「我的練習」儲存的檔案。功課 PDF 請在「回答」開啟。')}
+      }catch{tell(isEn()?'Choose a practice file from this activity.':'請選擇「我的練習」儲存的檔案。')}
     }
     chooser.click()
   }
@@ -113,10 +105,9 @@ export function dseSession(lab, getTopic, restoreCode) {
     const english=isEn(), items=JSON.parse(serialisePractice(answers))
     const text=practiceEvidence(q,response)
     const d=panel(english?'My practice':'我的練習',
-      '<p class="epHelp">'+(english?'Your practice file keeps your answers across questions. Send only the response PDF to your teacher.':'練習檔會保留各題的作答內容，供你下次繼續。只會把你選擇的答案放入功課。')+'</p>'+
+      '<p class="epHelp">'+(english?'Your practice file keeps your answers across questions.':'練習檔會保留各題的作答內容，供你下次繼續。')+'</p>'+
       '<div class="epFiles">'+btn('exStore',english?'Save practice':'儲存練習','Save','fill')+btn('exRecover',english?'Open practice':'重開練習','FolderOpen','pale')+'</div>'+
       '<h3>'+esc(q.id)+'　'+(english?'My answer':'我的答案')+'</h3><p>'+esc(text||(english?'Try this question first.':'請先作答。'))+'</p>'+
-      (text?btn('exRecord',english?'Add to response':'放入我的回答','Pencil','pale'):'')+
       (items.length?'<h3>'+(english?'My attempts':'已作答的練習')+'　'+items.length+'</h3><div class="epList">'+items.map(([key],i)=>{
         const [id,n]=key.split('@'), item=question(id,lang,n===undefined?undefined:+n)
         return btn('exRevisit',id+(item.live?' · '+item.symbol+' '+item.given+' '+item.unit:''),'','ghost',i)
@@ -130,10 +121,6 @@ export function dseSession(lab, getTopic, restoreCode) {
         d.close()
         open(examCode(question(id,lang,n===undefined?undefined:+n)))
         fullQuestion(true)
-      },
-      exRecord:()=>{
-        d.close()
-        window.dispatchEvent(new CustomEvent('dd365:add-evidence',{detail:{code:examCode(q),text}}))
       },
     },d)
   }
@@ -166,7 +153,6 @@ export function dseSession(lab, getTopic, restoreCode) {
   const sizeWatch = new ResizeObserver(schedule)
   const deck = panes(root, schedule, pause)
   const fold = folding(root, schedule, leaveFold)
-  const originalTitle = document.title
   root.dataset.subject = dseSubject.id
   let category = 'all'
   const isEn = () => lang === 'en'
@@ -198,7 +184,6 @@ export function dseSession(lab, getTopic, restoreCode) {
   function close(changeHash = true) {
     if (!active) return
     fold.take()
-    document.title = originalTitle
     stop()
     sizeWatch.disconnect()
     active = false
@@ -221,10 +206,14 @@ export function dseSession(lab, getTopic, restoreCode) {
     view = fresh()
     z = q.start
   }
+  function identify() {
+    root.dataset.exercise = examCode(q)
+    titleFor(root.dataset.exercise, t.enter + ' · ' + t.subject)
+  }
   function useQuestion(item) {
     q = item
     z = q.start
-    root.dataset.exercise = examCode(q)
+    identify()
     const key = practiceKey(q)
     if (project) response = blank()
     else {
@@ -298,15 +287,15 @@ export function dseSession(lab, getTopic, restoreCode) {
     )
   }
   function render() {
+    const origin = document.activeElement
+    const action = root.contains(origin) ? origin.dataset.w : ''
     stop()
     last = null
     root.lang = lang
     root.dataset.code = q.id
-    root.dataset.exercise = examCode(q)
+    identify()
     root.dataset.kind = q.kind
     root.dataset.present = !!project
-    if (!root.hasAttribute('data-hosted'))
-      document.title = q.id + ' · ' + t.enter + ' · ' + dseSubject.label + ' · DD365 '+publication.day
     const cuts = q.code === 'E01'
     const rooms = deck.markup(q, t)
     root.innerHTML = `
@@ -372,6 +361,13 @@ export function dseSession(lab, getTopic, restoreCode) {
     prompt()
     controls()
     reflect()
+    if (action === 'exPair') {
+      select('[data-w=exPair][data-v="' + q.version + '"]')?.focus({ preventScroll: true })
+    } else if (action === 'exCheck') {
+      b('exChoose').focus({ preventScroll: true })
+    } else if (['exChoose', 'exNext', 'exPrev', 'exLang', 'exSwap'].includes(action)) {
+      b(action)?.focus({ preventScroll: true })
+    }
   }
   function prompt() {
     root.dataset.read = read
@@ -712,6 +708,7 @@ export function dseSession(lab, getTopic, restoreCode) {
   function resetQuestion() {
     pause()
     useQuestion(question(q.id, lang))
+    replaceHash(examCode(q))
     newView(read)
     prompt()
     controls()
@@ -754,6 +751,7 @@ export function dseSession(lab, getTopic, restoreCode) {
       return
     }
     useQuestion(question(q.id, lang, n))
+    replaceHash(examCode(q), !!drag || select('#exDial').matches(':active'))
     reveal = false
     if (read >= 0) {
       // Advance to the given being changed, but never erase a later construction.
@@ -967,9 +965,10 @@ export function dseSession(lab, getTopic, restoreCode) {
   function menuCodes() {
     return codes.filter((id) => matchesTopic(id, category))
   }
-  function choose(chosen = category) {
-    let filter =
-      typeof chosen === 'string' && ['plane', 'space', 'fold', 'all'].includes(chosen) ? chosen : category
+  function choose(filter, version, initialFocus) {
+    // Native dialog cancellation should return to the opener, including
+    // on browsers where clicking a button does not give it focus.
+    b('exChoose').focus({ preventScroll: true })
     const d = panel(
       t.menu,
       '<div class="exTopicFilter" role="group" aria-label="' +
@@ -986,7 +985,7 @@ export function dseSession(lab, getTopic, restoreCode) {
         '</div><div class="exPickList">' +
         codes
           .map((id) => {
-            const item = question(codeOf(id, q.version), lang)
+            const item = question(codeOf(id, version), lang)
             const done = answers.get(item.id)
             return (
               '<button type="button" data-w="exLoad" data-topic="' +
@@ -1022,9 +1021,9 @@ export function dseSession(lab, getTopic, restoreCode) {
       '<div class="exPickFoot"><span>' +
         t.practice +
         '　·　' +
-        (q.version ? t.twin : t.base) +
+        (version ? t.twin : t.base) +
         '</span>' +
-        btn('exMenuSwap', q.version ? t.pickBase : t.pickTwin, 'FlipHorizontal2', 'pale') +
+        btn('exMenuSwap', version ? t.pickBase : t.pickTwin, 'FlipHorizontal2', 'pale') +
         '</div>',
     )
     markLang(d, lang, t)
@@ -1037,6 +1036,42 @@ export function dseSession(lab, getTopic, restoreCode) {
       $('.wbody', d).scrollTop = 0
     }
     applyFilter(filter)
+    const list = $('.exPickList', d)
+    const filters = $('.exTopicFilter', d)
+    const visible = () => $$('[data-w=exLoad]:not([hidden])', list)
+    const focusCard = (card) => {
+      if (!card) return
+      card.focus({ preventScroll: true })
+      const rect = card.getBoundingClientRect()
+      if (rect.top < filters.getBoundingClientRect().bottom || rect.bottom > $('.wbody', d).getBoundingClientRect().bottom)
+        card.scrollIntoView({ block: 'center', inline: 'nearest' })
+    }
+    if (initialFocus === 'current') focusCard($('[aria-current=true]:not([hidden])', list) || visible()[0])
+    if (initialFocus === 'swap') $('[data-w=exMenuSwap]', d).focus({ preventScroll: true })
+    d.addEventListener('keydown', (e) => {
+      if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if (!['Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return
+      const isFilter = e.target.dataset.w === 'exFilter'
+      if (!isFilter && e.target.dataset.w !== 'exLoad') return
+      e.preventDefault()
+      e.stopPropagation()
+      const cards = visible()
+      const items = isFilter ? $$('[data-w=exFilter]', filters) : cards
+      const index = items.indexOf(e.target)
+      const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length
+      if (isFilter && e.key === 'ArrowDown') return focusCard(cards[0])
+      if (e.key === 'ArrowUp' && (isFilter || index < columns)) {
+        return $('[aria-pressed=true]', filters).focus()
+      }
+      const positions = {
+        Home: 0, End: items.length - 1,
+        ArrowLeft: index - 1, ArrowRight: index + 1,
+        ArrowUp: index - columns, ArrowDown: index + columns,
+      }
+      const item = items[clamp(positions[e.key], 0, items.length - 1)]
+      if (isFilter) item.focus()
+      else focusCard(item)
+    })
     on(
       {
         exFilter: applyFilter,
@@ -1044,11 +1079,11 @@ export function dseSession(lab, getTopic, restoreCode) {
           category = filter
           d.close()
           open(id)
+          b('exChoose').focus({ preventScroll: true })
         },
-        exMenuSwap: () => {
+        exMenuSwap: (_, button, event) => {
           d.close()
-          open(codeOf(q.code, !q.version))
-          choose(filter)
+          choose(filter, +!version, event.detail === 0 ? 'swap' : '')
         },
       },
       d,
@@ -1192,33 +1227,21 @@ export function dseSession(lab, getTopic, restoreCode) {
     )
   }
   function teach() {
-    const link = classLink(location.href, 'figures', q.id)
     const d = panel(
       t.teacher,
       `<div class="exTeacher">
       <div class="exAskClass"><small>${q.id}　·　${t.concept}</small><h3>${esc(q.live ? t.changedPrompt : q.change)}</h3><p>${t.teacherAsk}</p>${canFold(q.code) ? '<p class="fxAsk">' + esc(foldPrompt(q)) + '</p>' : ''}</div>
-      <div class="exPass"><div><strong>${q.id}</strong><p>${t.teacherPass}</p>${btn('exCopy', t.copy, 'Copy', 'pale')}</div>
-      ${link ? '<canvas role="img" aria-label="QR"></canvas>' : ''}</div>
       <h4>${t.sources}</h4><p>${t.notice}</p>
       ${sources.map(([k, url]) => '<a target="_blank" rel="noreferrer noopener" href="' + url + '">' + esc(t[k]) + icon('ArrowUpRight', 15) + '</a>').join('')}</div>`,
       'exNotes',
       btn('exSheets', t.print, 'Printer') + btn('exPresent', t.projection, 'Maximize', 'fill'),
     )
     markLang(d, lang, t)
-    if (link) paintQR($('canvas', d), link)
     on(
       {
         exSheets: () => {
           d.close()
           worksheets()
-        },
-        exCopy: async () => {
-          try {
-            await navigator.clipboard.writeText(q.id)
-            tell(t.sent)
-          } catch {
-            tell(t.manual + ' ' + q.id)
-          }
         },
         exPresent: () => {
           d.close()
@@ -1296,7 +1319,7 @@ export function dseSession(lab, getTopic, restoreCode) {
       exPlay: play,
       exNext: () => switchBy(1),
       exPrev: () => switchBy(-1),
-      exChoose: choose,
+      exChoose: (_, button, event) => choose(category, q.version, event.detail === 0 ? 'current' : ''),
       exLeave: () => close(),
       exLang: () => setLanguage(isEn() ? 'zh-HK' : 'en'),
       exPair: (v) => {

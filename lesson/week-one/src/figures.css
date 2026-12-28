@@ -612,6 +612,14 @@
   }
 }
 @media (max-width: 900px) {
+  .w1.figures .mathBar:lang(en) [data-w='mathMenu'] {
+    gap: 5px;
+    min-width: min-content;
+    text-align: left;
+  }
+  .w1.figures .mathBar:lang(en) [data-w='mathDse'] .exLong {
+    display: none;
+  }
   .mathGrid {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -1074,7 +1082,7 @@
   letter-spacing: 0.045em;
 }
 .exPicker span {
-  color: #637982;
+  color: #435e6c;
   font-size: 14px;
   font-weight: 530;
 }
@@ -1193,7 +1201,7 @@
   background: #d8edf6;
   color: #0a3149;
 }
-.exGuide {
+#examLab .exGuide {
   background: #17364d;
   border-color: #9bc3d54d;
   border-radius: 13px;
@@ -1206,7 +1214,7 @@
 .exGuide svg {
   color: #ffca70;
 }
-.exGuide:is(:hover, [aria-pressed='true']) {
+#examLab .exGuide:is(:hover, [aria-pressed='true']) {
   background: #314e60;
   border-color: #d3b67d;
 }
@@ -1726,6 +1734,11 @@
   padding: 9px;
   gap: 12px;
   min-height: 95px;
+}
+.exChooser button:focus-visible,
+.exNav button:focus-visible {
+  outline: 3px solid #005e95;
+  outline-offset: -3px;
 }
 .exPickList button[aria-current='true'],
 .exPickList button:hover {
@@ -3642,7 +3655,7 @@
   font-size: 15px;
   min-height: 38px;
 }
-.w1 .exTopicFilter [aria-pressed='true'] {
+.w1 .exChooser .exTopicFilter .wbutton[aria-pressed='true'] {
   background: #064e59;
   border-color: #064e59;
   color: #fff;

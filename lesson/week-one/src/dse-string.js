@@ -1,9 +1,9 @@
 import {$,panel} from './dom.js'
-import {examCode,stringTrial} from './dse-practice.js'
+import {stringTrial} from './dse-practice.js'
 
 // P moves on the actual shared edge of the assigned solid. The shortest
 // length is withheld until the learner commits to a crossing.
-export function compareString(q,ratio,move,closeExpanded){
+export function compareString(q,ratio,move){
   const english=q.lang==='en'
   const t=(zh,en)=>english?en:zh
   let trial=stringTrial(q,ratio),reveal=false
@@ -14,7 +14,7 @@ export function compareString(q,ratio,move,closeExpanded){
     <div class="mtMove"><label for="mtPoint">BP</label><input id="mtPoint" aria-label="${t('移動 P 的高度','Move point P')}" type="range" min="0" max="${trial.z}" step="0.01" value="${trial.rise}"><output></output></div>
     <div class="mtTally"><div><span>${t('我的路線','My path')} AP + PG</span><b></b></div><div><span>${t('拉直後','Straight line')} AG</span><b>?</b></div></div>
     <div class="mtResult" role="status"></div>
-    <div class="mtButtons"><button data-string="back">${t('回到立體圖','Return to 3D')}</button><button data-string="check">${t('核對最短路線','Check my route')}</button><button data-string="use" hidden>${t('放入我的回答','Add to response')}</button></div>`,
+    <div class="mtButtons"><button data-string="back">${t('回到立體圖','Return to 3D')}</button><button data-string="check">${t('核對最短路線','Check my route')}</button></div>`,
     'mtString')
   const range=$('#mtPoint',d),net=$('.mtNet',d)
   const W=trial.w+trial.d,H=trial.z
@@ -46,7 +46,6 @@ export function compareString(q,ratio,move,closeExpanded){
       extra<.005?t('兩條路線相差不足 0.005 cm。','The paths differ by less than 0.005 cm.'):
       t('比直線長約 ','About ')+cm(extra)+t('。',' longer.')
     $('.mtResult',d).textContent=reveal?difference+' '+t('拉直時 BP ≈ ','Straight line at BP ≈ ')+cm(H*ideal)+t('。為甚麼水平距離是 ','. Why is the horizontal span ')+w+' + '+depth+t(' cm？',' cm?'):t('拖動橙點或下方滑桿，看看 AP 和 PG 合起來的長度。','Move the orange point or use the slider. Watch the combined length.')
-    $('[data-string=use]',d).hidden=!reveal
     $('[data-string=check]',d).textContent=reveal?t('再試一次','Try again'):t('核對最短路線','Check my route')
   }
   function slide(height){
@@ -75,12 +74,5 @@ export function compareString(q,ratio,move,closeExpanded){
   range.oninput=()=>slide(+range.value)
   $('[data-string=check]',d).onclick=()=>{reveal=!reveal;draw()}
   $('[data-string=back]',d).onclick=()=>d.close()
-  $('[data-string=use]',d).onclick=()=>{
-    const text=q.id+'　BP ≈ '+cm(trial.rise)+'，AP + PG ≈ '+cm(trial.total)+'。'+
-      t('在展開圖上拉直後，長度約為 ','The straight path on the net is about ')+cm(trial.shortest)+t('。','.')
-    d.close()
-    closeExpanded()
-    window.dispatchEvent(new CustomEvent('dd365:add-evidence',{detail:{code:examCode(q),text}}))
-  }
   draw()
 }

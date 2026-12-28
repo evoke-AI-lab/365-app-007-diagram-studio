@@ -1,3 +1,4 @@
+import { tr } from '../../../lib/diagram-i18n.ts'
 import { solve, rad, deg, fmt } from '../../first-five/src/relations.js'
 import { clamp } from './dom.js'
 import { ice, orange, sky, mint, paper, mid, plus, pi, length } from './geo-ink.js'
@@ -69,7 +70,7 @@ export function graph(ctx, { p }, state) {
     }
     dot(at, paper, 5 * s)
   }
-  text([small ? 85 : 122, h - 22], '虛線　' + r.line2, orange, fs * 0.96, 'tag')
+  text([small ? 85 : 122, h - 22], tr('虛線　{0}', r.line2), orange, fs * 0.96, 'tag')
   return { handle, drag: (_, dy) => p.k - dy / (unit * gripX) }
 }
 export function triangle(ctx, { p }, state) {
@@ -174,7 +175,7 @@ export function ray(ctx, { p }, state) {
     shoot(center, b, col)
     const base = sol.tir ? pi / 2 : -pi / 2
     arc(center, unit, Math.min(a, base), Math.max(a, base), mint, 2 * s)
-    const label = sol.tir ? '反射角 ' + fmt(p.i) + '°' : 'r ' + fmt(sol.t, 3) + '°'
+    const label = sol.tir ? tr('反射角 {0}°', fmt(p.i)) : 'r ' + fmt(sol.t, 3) + '°'
     text([Math.min(w - 56, x + radius * 0.72), y + (sol.tir ? -1 : 1) * radius * 0.71], label, mint, fs, 'tag')
   }
   wash(center, 63 * s, col, 0.39)
@@ -204,7 +205,7 @@ export function force(ctx, { p }, state) {
       arrow(O, R, mint, 5.2 * s, 20 * s)
       const m = mid(O, R)
       text([m[0], m[1] + (theta > 0 && theta < pi ? -19 : 33) * s], 'R　' + fmt(mag, 3) + ' N', mint, fs, 'tag')
-    } else text(plus(O, [0, 41 * s]), 'R = 0', mint, fs, 'tag')
+    } else text(plus(O, [0, 41 * s]), 'R = 0 N', mint, fs, 'tag')
   }
   if (q > 8 && theta > 0) arc(O, q, 0, theta, paper, 1.55 * s)
   arrow(O, A, ice, 3.6 * s, 18 * s)
