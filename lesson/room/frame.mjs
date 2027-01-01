@@ -421,7 +421,6 @@ export function mount(view, spec) {
             '</div>' +
             (stays ? '' : hint(t.noAuto, 'lock'))
           : '') +
-          keeping() +
           (otherStudio
             ? hint(t.storySeparate) +
               (projects.has(otherStudio)
@@ -435,6 +434,7 @@ export function mount(view, spec) {
                 .map((k) => row('openWork.' + k, projectName(k) + t.stillWorking, 'go'))
                 .join('')
             : '') +
+          keeping() +
           receipts +
           (tools.length
             ? title(t.work) +

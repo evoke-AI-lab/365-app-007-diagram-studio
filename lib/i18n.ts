@@ -255,7 +255,7 @@ export const dd365Texts = {
     stillWorking: "Unsaved",
     checked: "This copy is confirmed.",
     noAuto: "Save before leaving. Use Open project next time.",
-    keepTitle: "Stay in this browser",
+    keepTitle: "Keep in this browser",
     keepHint: "Want to continue next time? Choose Files, then Keep on this device.",
     keepBack: "Your diagram book and practice from last time are back.",
     startHere: "Try it",
