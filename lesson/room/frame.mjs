@@ -82,7 +82,7 @@ export function mount(view, spec) {
     `<button type="button" class="row ${cl}" data-kit="${k}"><i>${glyph(sym, 21)}</i><strong>${esc(title)}${sub ? ' <small>' + esc(sub) + '</small>' : ''}</strong>${glyph('go', 16)}</button>`
   const caption = (x) => esc(x[lang])
   const img = (cls = '') => `<img src="${icon}" alt="" class="icon ${cls}">`
-  const mark = (dark = false) => `<img src="${dark ? night : light}" class="logo" alt="DD365">`
+  const mark = (dark = false) => `<img src="${dark ? night : light}" class="logo" alt="Open Starling 365">`
   const dots = (x, i) => `<span class="tag ${i ? 'alt' : ''}">${x}</span>`
   const pageURL = () =>
     review || location.protocol === 'file:'
@@ -545,7 +545,7 @@ export function mount(view, spec) {
       'printPane', 'printBack'
     )
     const preview = printPreview($(box, 'dd365-paper'), html, () => tell(t.noPrint))
-    printing = { ...preview, html, name: 'DD365-' + a.day + '-teacher-' + duration + 'min' }
+    printing = { ...preview, html, name: 'Open-Starling-365-' + a.day + '-teacher-' + duration + 'min' }
   }
   async function savePDF(b) {
     const shot = printing
@@ -643,7 +643,7 @@ export function mount(view, spec) {
     })
     if (separate) {
       const doc = other.document
-      doc.title = 'DD365 · ' + a.title[lang]
+      doc.title = 'Open Starling 365 · ' + a.title[lang]
       doc.documentElement.lang = lang
       doc.body.style.cssText = 'background:#0e2443;margin:0'
       const el = doc.createElement('dd365-board')

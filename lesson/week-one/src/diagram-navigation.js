@@ -23,5 +23,5 @@ export function replaceHash(code, moving = false) {
 }
 
 export function titleFor(code, topic) {
-  document.title = [code, topic, 'DD365 ' + publication.day].filter(Boolean).join(' · ')
+  document.title = [code, topic, 'Open Starling 365 ' + publication.day].filter(Boolean).join(' · ')
 }

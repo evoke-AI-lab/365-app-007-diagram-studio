@@ -71,7 +71,7 @@ export function dseSession(lab, getTopic, restoreCode) {
     const data=JSON.stringify({format:'DD365-007-Practice',version:1,current:examCode(q),items:JSON.parse(rows)})
     // Only issue a receipt for a file the same reader can reopen.
     try { restorePractice(data) } catch { return tell(t.practiceInvalid) }
-    dl('DD365-'+publication.day+'-'+q.id+(isEn()?'-Practice.json':'-我的練習.json'),data,'application/json')
+    dl('Open-Starling-365-'+publication.day+'-'+q.id+(isEn()?'-Practice.json':'-我的練習.json'),data,'application/json')
     if(pendingPractice)receipt.request(()=>{
       if(serialisePractice(answers)===rows){baseline=rows;practiceChanged()}
     })
@@ -300,7 +300,7 @@ export function dseSession(lab, getTopic, restoreCode) {
     const rooms = deck.markup(q, t)
     root.innerHTML = `
       <div class="exTop">
-        <div class="exBrand"><span>${brand}</span><div><small>DD365　/　${publication.day}</small><b>${t.enter}<span class="exSubject" aria-label="${t.subject}">${dseSubject.label}</span></b></div></div>
+        <div class="exBrand"><span>${brand}</span><div><small>Open Starling 365　/　${publication.day}</small><b>${t.enter}<span class="exSubject" aria-label="${t.subject}">${dseSubject.label}</span></b></div></div>
         ${navigation()}
         <div class="exTools">
           ${project?'':tool('exPractice',isEn()?'My practice':'我的練習','NotebookPen')}
@@ -1206,7 +1206,7 @@ export function dseSession(lab, getTopic, restoreCode) {
       {
         exDiagram: () =>
           dl(
-            'DD365-' + publication.day + '-' + q.id + (q.live ? '-' + q.start : '') + '-' + q.lang + '.svg',
+            'Open-Starling-365-' + publication.day + '-' + q.id + (q.live ? '-' + q.start : '') + '-' + q.lang + '.svg',
             examDrawing(q, true),
             'image/svg+xml;charset=utf-8',
           ),

@@ -121,7 +121,7 @@ function studentViews(q, t, paired) {
 function printItem(q, teacher, n, total, paired) {
   const t = words(q.lang)
   const heading =
-    '<div class="exLetterhead"><strong>DD365　/　' + publication.day + '</strong><span>DSE　' +
+    '<div class="exLetterhead"><strong>Open Starling 365　/　' + publication.day + '</strong><span>DSE　' +
     t.worksheetTitle +
     '</span><b>' +
     (teacher ? t.solution : t.sheet) +

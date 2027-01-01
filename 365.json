@@ -5,12 +5,12 @@
     "en": "Diagram Studio"
   },
   "tagline": {
-    "zh-HK": "移動直線，弦長會怎樣改變？",
-    "en": "How does the chord length change as you move the line?"
+    "zh-HK": "改一道圓與弦的題目，題圖和解答圖要重畫嗎？輸入新數值，逐步揭示垂線，再分開匯出兩幅圖。",
+    "en": "Change a radius and watch the question and solution diagrams update together. Reveal the perpendicular, then export both figures."
   },
   "description": {
-    "zh-HK": "拖動幾何和物理模型，並排比較兩種情況，分開匯出題圖及講解圖。",
-    "en": "Manipulate maths and physics diagrams, compare two cases and export separate question and solution illustrations."
+    "zh-HK": "半徑是 5 厘米，圓心到直線的距離是 3 厘米。有學生答弦長是 4 厘米。這個 4 量度的是哪一段？\n\n先讓學生選答案，再轉到正視圖，從圓心向弦作垂線。請學生指出半弦，解釋為甚麼要把 4 乘二。把半徑和垂距同時加倍，讓學生先預測新弦長。\n\n教師可以在「課堂展示」逐步揭示解法，或分開匯出題目和解答，用於工作紙和講解。保留作品檔，下次只改一個數值，看看哪一段不再按比例變化。",
+    "en": "A circle has radius 5 cm. A line passes 3 cm from its centre. A pupil says the chord is 4 cm long. Which segment have they actually found?\n\nInvite a prediction. Switch to the front view and drop a perpendicular from the centre to the chord. Ask a pupil to point to the half-chord and explain why 4 must be doubled. What happens if you double both the radius and the distance?\n\nUse Present to reveal the construction one step at a time. Export the question and solution as separate figures for the worksheet and the discussion. Keep the project and change just one value next time. Which lengths still scale together?"
   },
   "audiences": [
     "teacher",
@@ -26,9 +26,19 @@
   "usesAi": false,
   "licence": "MIT",
   "repoUrl": "https://github.com/evoke-AI-lab/365-app-007-diagram-studio",
-  "author": "DD365",
+  "author": "Open Starling 365",
   "screenshots": [
-    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/preview.webp"
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/cover.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/start.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/triangle.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/angle.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/step3.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/export.webp",
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/english.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-007-diagram-studio/main/catalogue/icon.png",
+  "languages": [
+    "zh",
+    "en"
+  ]
 }
