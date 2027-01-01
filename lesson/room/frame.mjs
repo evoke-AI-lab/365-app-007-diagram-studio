@@ -369,6 +369,19 @@ export function mount(view, spec) {
   const hint = (s, ico = 'info') => `<div class="hint">${glyph(ico, 17)}<span>${esc(s)}</span></div>`
   const title = (s) => `<h3>${esc(s)}</h3>`
   const tags = () => `<div class="tags">${dots(t['team' + a.team])}${dots(caption(a.subject), true)}</div>`
+  /** A new page beside this one, with none of its work. Its address says so once: after a reload the kept work is back. */
+  function freshURL() {
+    const url = new URL(pageURL())
+    url.searchParams.set('fresh', '1')
+    return url.href
+  }
+  function takeFresh() {
+    const url = new URL(location.href)
+    if (url.searchParams.get('fresh') !== '1') return false
+    url.searchParams.delete('fresh')
+    history.replaceState(history.state, '', url)
+    return true
+  }
   /** Whether the work is here at the next visit, and the one button that changes it. */
   function keeping() {
     const asked = keptButton()
@@ -383,7 +396,7 @@ export function mount(view, spec) {
     panel = 'keeping'
     present(
       keptWords[asked][lang],
-      main(`<p>${esc(keptWords[asked + 'Ask'][lang])}</p>`) +
+      main(`<p>${esc(keptWords[keptState() === 'elsewhere' ? 'elsewhereAsk' : asked + 'Ask'][lang])}</p>`) +
         foot(button('files', t.printBack, 'back', 'quiet') + button('keepYes.' + asked, keptWords[asked][lang], 'ok', 'primary')),
       'compact'
     )
@@ -497,7 +510,7 @@ export function mount(view, spec) {
     present(
       t.restart,
       main(
-        `<p>${t.retryBody}</p><a class="primary wide" href="${esc(pageURL())}" rel="noopener noreferrer" target="_blank">${glyph('second')}${t.fresh}</a>` +
+        `<p>${t.retryBody}</p><a class="primary wide" href="${esc(freshURL())}" rel="noopener noreferrer" target="_blank">${glyph('second')}${t.fresh}</a>` +
           (reset ? row('reset', t.retry, 'again') : '') +
           row('files', t.filesTitle, 'file')
       ),
@@ -937,8 +950,9 @@ export function mount(view, spec) {
     return true
   }
   sync()
-  void openKept(browserShelf(stage.dataset.place)).then((isBack) => {
-    knowsKeeping = isBack || keptState() !== 'off'
+  const isFresh = takeFresh()
+  void openKept(browserShelf(stage.dataset.place), isFresh).then((isBack) => {
+    knowsKeeping = isFresh || isBack || keptState() !== 'off'
     if (isBack) tell(t.keepBack)
   })
   const prepMinutes = prepTime(location.search)

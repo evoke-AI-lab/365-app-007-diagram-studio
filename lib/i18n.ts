@@ -79,7 +79,7 @@ export function t(locale: Locale, key: Key, values: Record<string, string> = {})
 }
 
 /** What the app says of work that stays in this browser (lesson/kept.mjs): each state, and each button with what it asks first. */
-export const keptWords: Record<'off' | 'saving' | 'kept' | 'failed' | 'elsewhere' | 'unreadable' | 'keep' | 'keepAsk' | 'forget' | 'forgetAsk', Record<Locale, string>> = {
+export const keptWords: Record<'off' | 'saving' | 'kept' | 'failed' | 'elsewhere' | 'elsewhereAsk' | 'unreadable' | 'keep' | 'keepAsk' | 'forget' | 'forgetAsk', Record<Locale, string>> = {
   off: {
     'zh-HK': '插圖冊和練習答案可以一併留在這個瀏覽器，下次開啟時自動出現。',
     en: 'Your diagram book and practice can stay in this browser and be here next time.',
@@ -88,8 +88,12 @@ export const keptWords: Record<'off' | 'saving' | 'kept' | 'failed' | 'elsewhere
   kept: { 'zh-HK': '已保留在這部裝置。請不時儲存作品檔作備份。', en: 'Kept on this device. Save a file now and then as a backup.' },
   failed: { 'zh-HK': '未能保留。離開前請儲存作品檔。', en: 'Your work could not be kept. Save a file before leaving.' },
   elsewhere: {
-    'zh-HK': '保留的作品已在另一個分頁改動，本頁不再自動保留。請儲存作品檔，或重新載入。',
-    en: 'The kept work was changed in another tab, so this page keeps no more. Save a file, or reload.',
+    'zh-HK': '本頁的作品沒有保留：這個瀏覽器保留的是另一份，或已在另一個分頁刪除。請儲存作品檔。重新載入便會開啟保留的那份。',
+    en: 'This page is not kept. This browser keeps other work, or another tab has deleted it. Save a file. Reloading opens what is kept.',
+  },
+  elsewhereAsk: {
+    'zh-HK': '要刪除這個瀏覽器保留的作品嗎？它可能是另一份，而且比本頁的更新。想先看看，請返回，儲存本頁的作品檔，再重新載入。本頁的作品不受影響。',
+    en: 'Delete what this browser keeps? It may be other work, newer than this page. To look at it first, go back, save a file of this page and reload. What is on this page stays.',
   },
   unreadable: {
     'zh-HK': '未能讀取之前保留的作品。如要重新保留，請先刪除它。',

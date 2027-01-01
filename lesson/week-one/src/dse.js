@@ -16,7 +16,7 @@ import {
   dl,
   confirmBox,
 } from './dom.js'
-import {examCode, exerciseFor, practiceFile, practiceKey, serialisePractice, restorePractice, practiceEvidence} from './dse-practice.js'
+import {examCode, exerciseFor, practiceFile, practiceKey, serialisePractice, restorePractice, practiceEvidence, typedValue} from './dse-practice.js'
 import { keeps, keptChanged } from '../../kept.mjs'
 import {downloadReceipt} from '../../first-five/src/download-receipt.js'
 import { replaceHash, titleFor } from './diagram-navigation.js'
@@ -61,6 +61,10 @@ export function dseSession(lab, getTopic, restoreCode) {
   function practiceChanged() {
     pendingPractice=serialisePractice(answers)!==baseline
     receipt.change(pendingPractice)
+  }
+  /** The answers are others, and not only their file is saved. */
+  function answered() {
+    practiceChanged()
     keptChanged()
   }
   window.addEventListener('beforeunload',e=>{
@@ -111,7 +115,7 @@ export function dseSession(lab, getTopic, restoreCode) {
         if(pendingPractice&&!await confirmBox(isEn()?'Open this practice file?':'開啟這份練習檔？',isEn()?'Unsaved attempts will be replaced.':'現有未儲存的練習答案會被取代。',isEn()?'Open':'開啟'))return
         putAnswers(saved)
         baseline=serialisePractice(answers)
-        practiceChanged()
+        answered()
         open(saved.current)
         showAnswer()
         tell(isEn()?'Attempts restored. Check the answers again.':'已重開練習。可重新核對答案。')
@@ -482,8 +486,10 @@ export function dseSession(lab, getTopic, restoreCode) {
       }</div></div>${contrast()}`
     body.oninput = (e) => {
       if (!e.target.matches('input[data-index]')) return
-      response.answer[Number(e.target.dataset.index)] = e.target.value
-      if(!project)practiceChanged()
+      const value = typedValue(e.target.value)
+      if(value !== e.target.value)e.target.value = value
+      response.answer[Number(e.target.dataset.index)] = value
+      if(!project)answered()
       response.reply = null
       displayCheck()
     }
@@ -1370,7 +1376,7 @@ export function dseSession(lab, getTopic, restoreCode) {
       exPlus: () => slide(fromGiven(q.given + q.tick)),
       exChoice: (i) => {
         response.selected = +i
-        if(!project)practiceChanged()
+        if(!project)answered()
         response.reply = null
         displayCheck()
       },

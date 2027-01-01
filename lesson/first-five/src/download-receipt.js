@@ -4,7 +4,7 @@ import { isKept, keptState, onKept } from '../../kept.mjs'
 // Browsers can ask for permission after a click, or silently refuse a file.
 // The caller owns its change history. Only confirm for the matching revision.
 export function downloadReceipt(channel) {
-  let generation=0, fallback, isDirty=false
+  let generation=0, fallback, isDirty=false, isAsking=false
   const unsaved=()=>isDirty&&!isKept()
   // Kept work is written a second after each change. The toolbar does not blink for that, and leaving still asks.
   const shown=()=>unsaved()&&keptState()!=='saving'
@@ -27,17 +27,24 @@ export function downloadReceipt(channel) {
     document.body.append(el)
     fallback=el
   }
-  onKept(()=>{if(isDirty)report(shown(),null)})
+  onKept(()=>{
+    // A file is waiting for its answer, and the browser has tried to keep the work and could not: the question stays.
+    if(isAsking&&unsaved())return
+    isAsking=false
+    if(isDirty)report(shown(),null)
+  })
   return {
     unsaved,
-    change(dirty){generation++;isDirty=dirty;report(shown(),null)},
+    change(dirty){generation++;isAsking=false;isDirty=dirty;report(shown(),null)},
     /** False when nobody has to confirm the file, because this browser has the work too. */
     request(commit){
       if(!shown())return false
       const current=++generation
+      isAsking=true
       report(true,()=>{
         if(generation!==current)return false
         generation++
+        isAsking=false
         commit()
         return true
       })
