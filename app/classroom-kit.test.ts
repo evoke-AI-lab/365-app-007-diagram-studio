@@ -60,7 +60,7 @@ for (const view of course.views) {
     expect(built).not.toMatch(/派題|看功課|交功課|放入我的回答|交回這份|投影派題|另開學生頁/)
     expect(built).toContain('dd365:project')
     expect(built).toContain('dd365-desk')
-    expect(built).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie/)
+    expect(built).not.toMatch(/localStorage|sessionStorage|document\.cookie/)
   })
 }
 

@@ -1,9 +1,13 @@
 import { tr } from '../../../lib/diagram-i18n.ts'
+import { isKept, keptState, onKept } from '../../kept.mjs'
 
 // Browsers can ask for permission after a click, or silently refuse a file.
 // The caller owns its change history. Only confirm for the matching revision.
 export function downloadReceipt(channel) {
-  let generation=0, fallback
+  let generation=0, fallback, isDirty=false
+  const unsaved=()=>isDirty&&!isKept()
+  // Kept work is written a second after each change. The toolbar does not blink for that, and leaving still asks.
+  const shown=()=>unsaved()&&keptState()!=='saving'
   function report(dirty,confirm){
     fallback?.remove()
     fallback=null
@@ -23,9 +27,13 @@ export function downloadReceipt(channel) {
     document.body.append(el)
     fallback=el
   }
+  onKept(()=>{if(isDirty)report(shown(),null)})
   return {
-    change(dirty){generation++;report(dirty,null)},
+    unsaved,
+    change(dirty){generation++;isDirty=dirty;report(shown(),null)},
+    /** False when nobody has to confirm the file, because this browser has the work too. */
     request(commit){
+      if(!shown())return false
       const current=++generation
       report(true,()=>{
         if(generation!==current)return false
@@ -33,6 +41,7 @@ export function downloadReceipt(channel) {
         commit()
         return true
       })
+      return true
     }
   }
 }

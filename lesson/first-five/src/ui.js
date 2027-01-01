@@ -1,6 +1,8 @@
 import { diagramLanguage, tr } from '../../../lib/diagram-i18n.ts'
 import { nameOf } from '../../week-one/src/lineup.js'
 import { downloadReceipt } from './download-receipt.js'
+import { isKept, keptChanged } from '../../kept.mjs'
+import { keptWords } from '../../../lib/i18n.ts'
 const progressReceipt=downloadReceipt('project')
 // icons: ChevronLeft ChevronRight X Check CheckCheck Undo2 Redo2 FolderOpen Download Upload FileDown FileUp Image Save Printer Menu CircleHelp CircleAlert RefreshCcw RotateCcw Trash2 Plus Minus Play Pause ArrowRight ArrowLeft ChevronDown MoreHorizontal BookOpen FilePlus2 ExternalLink Expand Shrink Copy Pencil Settings2 Eye Info
 const paths = __ICONS__
@@ -64,7 +66,7 @@ onActions({
   files: () =>
     dialog(
       tr('檔案及更多'),
-      `<div class="menu-list">${typeof documentActions === 'function' ? documentActions() : documentActions}</div><p class="fine">${tr('只在本頁處理。離開前請另存工作檔。')}</p>`,
+      `<div class="menu-list">${typeof documentActions === 'function' ? documentActions() : documentActions}</div><p class="fine">${isKept() ? keptWords.kept[diagramLanguage()] : tr('只在本頁處理。離開前請另存工作檔。')}</p>`,
       {
         cls: 'narrow',
         bind: (d) =>
@@ -152,7 +154,7 @@ export function touch(v = true) {
 export const isDirty = () => dirty
 export const mayLeave = () => !dirty || confirmAction(tr('離開目前工作？'), tr('未儲存的修改將會遺失。'), tr('繼續'), true)
 window.addEventListener('beforeunload', (e) => {
-  if (dirty) {
+  if (progressReceipt.unsaved()) {
     e.preventDefault()
     e.returnValue = ''
   }
@@ -317,12 +319,14 @@ export function ledger(initial, limit = 60) {
       future = []
       now = structuredClone(next)
       touch()
+      keptChanged()
       return true
     },
     reset(next) {
       now = structuredClone(next)
       past = []
       future = []
+      keptChanged()
     },
     step(redo = false) {
       const a = redo ? future : past,
@@ -331,6 +335,7 @@ export function ledger(initial, limit = 60) {
       b.push(now)
       now = a.pop()
       touch()
+      keptChanged()
       return true
     },
   }

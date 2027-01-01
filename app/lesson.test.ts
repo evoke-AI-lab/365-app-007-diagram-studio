@@ -11,6 +11,7 @@ import Home from '@/app/page'
 import { Notice, Shell } from '@/components/Shell'
 import { manifest } from '@/lib/config'
 import { selectView, assetUrl, course } from '@/lib/lesson'
+import { placeOf } from '@/lib/place'
 
 const fixture = { id: 'user-test', name: 'Guest', locale: 'zh-HK' as const, userType: 'personal' as const, token: 'never-send-this', schools: [] }
 const query = (view?: string | string[]) => ({searchParams: Promise.resolve({view})})
@@ -66,7 +67,7 @@ describe('the installed product', () => {
     expect(getUser).toHaveBeenCalledOnce()
     expect(tree.type).toBe(Notice)
   })
-  it('passes only activity data and locale to the classroom', async () => {
+  it('passes only activity data, locale and the place for kept work to the classroom', async () => {
     getUser.mockResolvedValue(fixture)
     const tree = await Home(query())
     expect(isValidElement(tree)).toBe(true)
@@ -76,6 +77,7 @@ describe('the installed product', () => {
     expect(props).not.toContain(fixture.name)
     expect(props).toContain('"zh-HK"')
     expect(props).toContain('"main"')
+    expect(tree.props).toMatchObject({ place: placeOf(fixture) })
   })
   it('never points a school to the starter as if it were this product', async () => {
     vi.stubEnv('PORTAL_URL','https://example.invalid')

@@ -32,7 +32,9 @@ import { diagram } from './diagrams.js'
 import { W, H, clamp, pt } from './ink.js'
 import { pngDensity } from './raster.js'
 import { publish, pxWidth, textFor, filenames } from './publishing.js'
-const history = ledger({ at: 0, figures: [initial()], width: 110, mono: false, grid: true, labels: true })
+import { keeps } from '../../kept.mjs'
+const newBook = () => ({ at: 0, figures: [initial()], width: 110, mono: false, grid: true, labels: true })
+const history = ledger(newBook())
 const book = () => history.value
 const figure = (b = book()) => b.figures[b.at]
 const family = (b = book()) => familyFor(figure(b).kind)
@@ -583,24 +585,31 @@ function output() {
 function back(forward = false) {
   if (!activeDrag && history.step(forward)) render()
 }
-function resetBook() {
-  loadedFigureBook = false
-  history.reset({ at: 0, figures: [initial()], width: 110, mono: false, grid: true, labels: true })
+function readBook(data) {
+  ensure(validBook(data))
+  return data
+}
+function putBook(data, isLoaded) {
+  loadedFigureBook = isLoaded
+  history.reset(data)
   resetView()
   render()
 }
+keeps('book', {
+  data: book,
+  read: readBook,
+  begun: () => history.back || history.forward || loadedFigureBook,
+  put(data) {
+    const isLoaded = JSON.stringify(data) !== JSON.stringify(newBook())
+    putBook(data, isLoaded)
+    touch(isLoaded) // it is in no file, which counts again when the user stops keeping it
+  },
+})
 page()
 wire()
 shortcuts({ save, undo: back })
 onActions({
-  read: () =>
-    openWork((data) => {
-      ensure(validBook(data))
-      loadedFigureBook = true
-      history.reset(data)
-      resetView()
-      render()
-    }),
+  read: () => openWork((data) => putBook(readBook(data), true)),
   save,
   undo: () => back(),
   redo: () => back(true),
@@ -629,7 +638,7 @@ onActions({
   same: () => add(figure()),
   fresh: async () => {
     if (await confirmAction(tr('另開新冊？'), tr('請先下載現有插圖冊，未儲存的修改將會遺失。'), tr('另開新冊'), true)) {
-      resetBook()
+      putBook(newBook(), false)
       touch(false)
     }
   },

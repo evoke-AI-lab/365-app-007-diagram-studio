@@ -76,6 +76,9 @@ export function serialisePractice(answers){
   }
   return JSON.stringify(rows)
 }
+/** What the practice file holds, and what this browser keeps (lesson/kept.mjs). `current`: the question on screen, if one was opened. */
+export const practiceFile=(answers,current='E01')=>
+  ({format:'DD365-007-Practice',version:1,current,items:JSON.parse(serialisePractice(answers))})
 export function restorePractice(data){
   if(typeof data!=='string'||data.length>2e6)throw Error('Size')
   const input=JSON.parse(data)

@@ -7,7 +7,9 @@ import { sheetPDF } from './sheet-pdf.mjs'
 import { boardSession } from './board.mjs'
 import { glyph } from './glyphs.mjs'
 import { graphicsURL, modeFor } from './graphics.mjs'
-import { dd365Texts, dd365Lessons } from '../../lib/i18n.ts'
+import { dd365Texts, dd365Lessons, keptWords } from '../../lib/i18n.ts'
+import { browserShelf } from '../../lib/browser-shelf.ts'
+import { isKept, keptButton, keptState, onKept, openKept, pressKept } from '../kept.mjs'
 import { skin, light, night, icon } from './skin.mjs'
 
 const stepKey = ['ask', 'doIt', 'explain']
@@ -38,6 +40,8 @@ export function mount(view, spec) {
     currentCode = ''
   const projects = new Map()
   const unsaved = () => projects.size > 0
+  /** The user has seen, or need not see any more, that work can stay in this browser. Until the page has looked there nobody knows. */
+  let knowsKeeping = true
   const incomingCase = (source) => {
     const hash = location.hash.slice(1)
     if (source.id === '004') return document.querySelector('.mIsland[open]') ? 'L01' : hash.toUpperCase()
@@ -138,6 +142,14 @@ export function mount(view, spec) {
     else projects.delete(item.channel)
     paintReceipt()
     schedule()
+    if (item.dirty && !knowsKeeping && !cast) {
+      knowsKeeping = true
+      tell(t.keepHint)
+    }
+  })
+  onKept((state) => {
+    if (panel === 'files') showFiles(root.activeElement?.dataset.kit)
+    if (!isKept() && state !== 'off' && state !== 'saving') tell(keptWords[state][lang])
   })
   const bar = $(rail, '.strip')
   for (const el of [host, overlay]) {
@@ -357,8 +369,29 @@ export function mount(view, spec) {
   const hint = (s, ico = 'info') => `<div class="hint">${glyph(ico, 17)}<span>${esc(s)}</span></div>`
   const title = (s) => `<h3>${esc(s)}</h3>`
   const tags = () => `<div class="tags">${dots(t['team' + a.team])}${dots(caption(a.subject), true)}</div>`
-  function showFiles() {
+  /** Whether the work is here at the next visit, and the one button that changes it. */
+  function keeping() {
+    const asked = keptButton()
+    return (
+      title(t.keepTitle) +
+      hint(keptWords[keptState()][lang], isKept() ? 'ok' : 'info') +
+      button('keeping', keptWords[asked][lang], asked === 'keep' ? 'save' : 'x', 'soft wide')
+    )
+  }
+  function askKeeping() {
+    const asked = keptButton()
+    panel = 'keeping'
+    present(
+      keptWords[asked][lang],
+      main(`<p>${esc(keptWords[asked + 'Ask'][lang])}</p>`) +
+        foot(button('files', t.printBack, 'back', 'quiet') + button('keepYes.' + asked, keptWords[asked][lang], 'ok', 'primary')),
+      'compact'
+    )
+  }
+  function showFiles(focus = '') {
     panel = 'files'
+    knowsKeeping = true
+    const stays = isKept() || keptState() === 'saving'
     const cfg = native.current()
     const tools = options()
     const canSave = cfg.save && native.has(cfg.save)
@@ -386,8 +419,9 @@ export function mount(view, spec) {
             button('save', t.save, 'save', projects.size ? 'primary' : 'soft') +
             button('open', t.open, 'open', 'soft') +
             '</div>' +
-            hint(t.noAuto, 'lock')
+            (stays ? '' : hint(t.noAuto, 'lock'))
           : '') +
+          keeping() +
           (otherStudio
             ? hint(t.storySeparate) +
               (projects.has(otherStudio)
@@ -410,9 +444,11 @@ export function mount(view, spec) {
                 .join('')
             : '') +
           (native.can(cfg.redo) ? row('redo', t.redo, 'redo') : '') +
-          hint(canSave ? t.fileHint : t.tip, 'lock')
+          (stays ? '' : hint(canSave ? t.fileHint : t.tip, 'lock'))
       ),
-      'compact'
+      'compact',
+      focus,
+      Boolean(focus)
     )
   }
   function alternative() {
@@ -705,6 +741,13 @@ export function mount(view, spec) {
       case 'files':
         showFiles()
         break
+      case 'keeping':
+        askKeeping()
+        break
+      case 'keepYes':
+        void pressKept(arg)
+        showFiles('keeping')
+        break
       case 'lab':
         lab()
         break
@@ -894,6 +937,10 @@ export function mount(view, spec) {
     return true
   }
   sync()
+  void openKept(browserShelf(stage.dataset.place)).then((isBack) => {
+    knowsKeeping = isBack || keptState() !== 'off'
+    if (isBack) tell(t.keepBack)
+  })
   const prepMinutes = prepTime(location.search)
   const invalid = warnInvalidCode()
   if (!invalid && prepMinutes) {
