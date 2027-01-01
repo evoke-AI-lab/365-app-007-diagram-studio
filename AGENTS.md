@@ -40,7 +40,10 @@ when living under 365".
 - **Addresses in browser code start with `process.env.NEXT_PUBLIC_BASE_PATH`.** Links to the portal or another app are a
   plain `<a>`, not `<Link>`.
 - **Browser storage keys go through `storageKey()`.** Store nothing private and nothing a user typed: other apps and the
-  next person on a shared computer can read it. Set no cookie with the path `/`.
+  next person on a shared computer can read it. Work that the user asked to keep goes through `lesson/kept.mjs` and
+  `lib/kept-work.ts`, and nowhere else: off until they ask, in this browser only, and nothing private in it. The slug, `placeOf`
+  (`lib/place.ts`) and the form of the kept text stay, or people lose their work. `lib/kept-work.ts`, `lib/browser-shelf.ts` and
+  `lib/place.ts` are the template's, unchanged. Set no cookie with the path `/`.
 - **No service worker** under the portal: it answers 403, and the page must still work.
 - **Text on screen** goes into `lib/i18n.ts`, in `zh-HK` and `en`. Chinese is written Chinese in Hong Kong wording, not
   spoken Cantonese. A change to `README.md` goes into both languages.
