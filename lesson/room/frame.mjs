@@ -1,3 +1,7 @@
+import { keptWords, keepPanel } from '../../lib/i18n.ts'
+import { browserShelf } from '../../lib/browser-shelf.ts'
+import { portalShelf } from '../../lib/portal-shelf.ts'
+import { isKept, keptButtons, keptState, onKept, openKept, pressKept, chooseKept, whenProjectReady } from '../kept.mjs'
 import { createTour } from './tour.mjs'
 import { text, mins, clockValue, prepTime, lessonAt } from './model.mjs'
 import { historyKey, nativeFor } from './native.mjs'
@@ -7,9 +11,7 @@ import { sheetPDF } from './sheet-pdf.mjs'
 import { boardSession } from './board.mjs'
 import { glyph } from './glyphs.mjs'
 import { graphicsURL, modeFor } from './graphics.mjs'
-import { dd365Texts, dd365Lessons, keptWords } from '../../lib/i18n.ts'
-import { browserShelf } from '../../lib/browser-shelf.ts'
-import { isKept, keptButton, keptState, onKept, openKept, pressKept } from '../kept.mjs'
+import { dd365Texts, dd365Lessons } from '../../lib/i18n.ts'
 import { skin, light, night, icon } from './skin.mjs'
 
 const stepKey = ['ask', 'doIt', 'explain']
@@ -146,10 +148,6 @@ export function mount(view, spec) {
       knowsKeeping = true
       tell(t.keepHint)
     }
-  })
-  onKept((state) => {
-    if (panel === 'files') showFiles(root.activeElement?.dataset.kit)
-    if (!isKept() && state !== 'off' && state !== 'saving') tell(keptWords[state][lang])
   })
   const bar = $(rail, '.strip')
   for (const el of [host, overlay]) {
@@ -369,9 +367,9 @@ export function mount(view, spec) {
   const hint = (s, ico = 'info') => `<div class="hint">${glyph(ico, 17)}<span>${esc(s)}</span></div>`
   const title = (s) => `<h3>${esc(s)}</h3>`
   const tags = () => `<div class="tags">${dots(t['team' + a.team])}${dots(caption(a.subject), true)}</div>`
-  /** A new page beside this one, with none of its work. Its address says so once: after a reload the kept work is back. */
+  // Work in Files is the editable activity, separate from teacher notes and responses.
   function freshURL() {
-    const url = new URL(pageURL())
+    const url = new URL(pageURL(), location.href)
     url.searchParams.set('fresh', '1')
     return url.href
   }
@@ -382,25 +380,43 @@ export function mount(view, spec) {
     history.replaceState(history.state, '', url)
     return true
   }
-  /** Whether the work is here at the next visit, and the one button that changes it. */
+  const keepLabel = (name) => keptWords[name][lang]
   function keeping() {
-    const asked = keptButton()
-    return (
-      title(t.keepTitle) +
-      hint(keptWords[keptState()][lang], isKept() ? 'ok' : 'info') +
-      button('keeping', keptWords[asked][lang], asked === 'keep' ? 'save' : 'x', 'soft wide')
-    )
+    if (!keptButtons().length) return ''
+    const state = keptState()
+    const choices = state === 'two' ? ['chooseHere', 'chooseAccount'] : keptButtons()
+    return title(keepPanel.title[lang]) +
+      hint(keepLabel(state), isKept() ? 'ok' : 'info') +
+      hint(keepPanel.scope[lang]) +
+      choices.map((key) =>
+        button('keep.' + key, keepLabel(key), key.startsWith('forget') ? 'x' : 'save', 'soft wide')
+      ).join('')
   }
-  function askKeeping() {
-    const asked = keptButton()
+  function askKeeping(key) {
     panel = 'keeping'
+    const choosing = key === 'chooseHere' || key === 'chooseAccount'
+    const question = choosing ? 'two' : key === 'forget' && keptState() === 'elsewhere' ? 'elsewhereAsk' : key + 'Ask'
     present(
-      keptWords[asked][lang],
-      main(`<p>${esc(keptWords[keptState() === 'elsewhere' ? 'elsewhereAsk' : asked + 'Ask'][lang])}</p>`) +
-        foot(button('files', t.printBack, 'back', 'quiet') + button('keepYes.' + asked, keptWords[asked][lang], 'ok', 'primary')),
+      keepLabel(key),
+      main(hint(keepLabel(question))) +
+        foot(button('files', keepPanel.cancel[lang], 'back', 'quiet') +
+          button('keepYes.' + key, keepLabel(key), 'ok', 'primary')),
       'compact'
     )
   }
+  async function confirmKeeping(key) {
+    if (panel !== 'keeping') return
+    panel = 'writing'
+    // Only the action the user confirmed. A reply from the account may have arrived since.
+    if (keptState() === 'two') {
+      if (key === 'chooseHere' || key === 'chooseAccount')
+        await chooseKept(key === 'chooseHere' ? 'here' : 'account')
+    } else if (keptButtons().includes(key)) {
+      await pressKept(key)
+    }
+    if (panel === 'writing' && box.open) showFiles('keep.' + keptButtons()[0])
+  }
+
   function showFiles(focus = '') {
     panel = 'files'
     knowsKeeping = true
@@ -751,15 +767,14 @@ export function mount(view, spec) {
       case 'about':
         about()
         break
-      case 'files':
-        showFiles()
-        break
-      case 'keeping':
-        askKeeping()
+      case 'keep':
+        askKeeping(arg)
         break
       case 'keepYes':
-        void pressKept(arg)
-        showFiles('keeping')
+        void confirmKeeping(arg)
+        break
+      case 'files':
+        showFiles()
         break
       case 'lab':
         lab()
@@ -950,11 +965,24 @@ export function mount(view, spec) {
     return true
   }
   sync()
-  const isFresh = takeFresh()
-  void openKept(browserShelf(stage.dataset.place), isFresh).then((isBack) => {
-    knowsKeeping = isFresh || isBack || keptState() !== 'off'
-    if (isBack) tell(t.keepBack)
-  })
+  // Plain offline previews and shared assignments carry no personal work.
+  const fresh = takeFresh()
+  const query = new URLSearchParams(location.search)
+  if (stage.dataset.place && !query.has('prepare') && !query.has('tour')) {
+    const place = stage.dataset.place
+    onKept((state) => {
+      if (panel === 'files') showFiles(root.activeElement?.dataset.kit)
+      if (!isKept() && state !== 'off' && state !== 'saving') tell(keepLabel(state))
+    })
+    function beginKeeping() {
+      void openKept(browserShelf(place), fresh, portalShelf(place)).then((back) => {
+        if (panel === 'files') showFiles(root.activeElement?.dataset.kit)
+        knowsKeeping = fresh || back || keptState() !== 'off'
+        if (back) tell(t.keepBack)
+      })
+    }
+    requestAnimationFrame(() => whenProjectReady(beginKeeping))
+  }
   const prepMinutes = prepTime(location.search)
   const invalid = warnInvalidCode()
   if (!invalid && prepMinutes) {
