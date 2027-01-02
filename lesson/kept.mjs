@@ -1,76 +1,89 @@
-// What a user has made here, for their next visit: the workbook and the practice together, in this browser only (lib/kept-work.ts).
-// Nothing is kept before the user has asked for it, and nothing is sent anywhere. Each project says itself how it is read and put back.
+// A single, versioned copy of this activity's editable work. The shared template owns storage and account consent.
 import { isSafe, keepWork } from '../lib/kept-work.ts'
 import { storageKey } from '../lib/storage.ts'
 
 const FORMAT = 'DD365-007-Kept'
 const projects = new Map()
-const watchers = new Set()
-let work = null
-/** The kept text, as this page has written or read it last. */
-let last = null
+const listeners = new Set()
+let work, last, restoring = false, changed = false
 
-/**
- * A project of this page. `data` gives what its file would have. `read` checks that as strictly as a file, gives what `put` takes, and
- * throws. `begun`: the user has made something since the page opened.
- */
-export const keeps = (name, project) => projects.set(name, project)
-
+// read() is the activity's file validator. Validate all parts before replacing anything on screen.
+let pendingStart
+export function whenProjectReady(start) {
+  if (projects.size) start()
+  else pendingStart = start
+}
+export function keeps(key, project) {
+  projects.set(key, project)
+  if (!pendingStart) return
+  const start = pendingStart
+  pendingStart = null
+  queueMicrotask(start)
+}
 function read(text) {
-  const input = JSON.parse(text)
-  if (input?.format !== FORMAT || input.version !== 1) throw Error('Kept by something else')
-  return [...projects].map(([name, project]) => [project, project.read(input.work[name])])
+  const data = JSON.parse(text)
+  if (data?.format !== FORMAT || data.version !== 1 || !data.work || Object.keys(data.work).length !== projects.size)
+    throw Error('Unknown project')
+  return [...projects].map(([key, project]) => {
+    if (!Object.hasOwn(data.work, key)) throw Error('Missing project')
+    return [project, project.read(data.work[key])]
+  })
 }
 
 function text() {
-  const data = [...projects].map(([name, project]) => [name, project.data()])
-  const kept = JSON.stringify({ format: FORMAT, version: 1, work: Object.fromEntries(data) })
-  read(kept) // what could not be opened again must not take the place of what can
-  return (last = kept)
+  const data = Object.fromEntries([...projects].map(([key, project]) => [key, project.data()]))
+  const value = JSON.stringify({ format: FORMAT, version: 1, work: data })
+  read(value) // Never replace the previous copy with one we cannot open again.
+  last = value
+  return value
 }
 
-/**
- * Another tab can replace or delete what this page has kept, and this page would go on saying that it is kept. So the tabs tell each other,
- * and look. A page finds out by trying to write: what another tab has put there stays, and the state becomes `elsewhere`.
- */
+// The database checks the version on every write. The notification has no account or project data.
 function watchOtherTabs(shelf) {
-  const tabs = new BroadcastChannel(storageKey('work'))
+  let tabs
+  try { tabs = new BroadcastChannel(storageKey('work')) } catch { return }
   tabs.onmessage = async () => {
-    if (!isKept()) return
+    if (!isKept() || keptState() === 'account') return
+    const previous = last
     const there = await shelf.read().catch(() => null)
-    if (there?.text !== last) keptChanged()
+    if (isKept() && previous === last && there?.text !== previous) keptChanged()
   }
   onKept((state) => {
-    if (state === 'kept' || state === 'off') tabs.postMessage(null)
+    if (isSafe(state) || state === 'off' || state === 'left') tabs.postMessage(null)
   })
 }
 
-/**
- * Once, when every project is there. Gives whether work of an earlier visit is on the page now. `isFresh`: the user wants a new page
- * beside the work they have, so nothing is brought back, and what is kept stays as it is.
- */
-export async function openKept(shelf, isFresh = false) {
-  let isBack = false
-  work = keepWork(shelf, text, (state) => watchers.forEach((watcher) => watcher(state)))
+export async function openKept(shelf, fresh = false, account = null) {
+  let back = false
+  work = keepWork(shelf, text, (state) => listeners.forEach((fn) => fn(state)), fresh ? null : account)
   watchOtherTabs(shelf)
-  if (isFresh) return false
-  await work.open((kept) => {
-    const found = read(kept)
-    if (found.some(([project]) => project.begun())) return false
-    for (const [project, value] of found) project.put(value)
-    last = kept
-    return (isBack = true)
+  if (fresh) return false
+  await work.open((value, instead) => {
+    const parts = read(value)
+    if (!instead && (changed || parts.some(([project]) => project.begun?.()))) return false
+    restoring = true
+    try {
+      for (const [project, data] of parts) project.put(data)
+      last = value
+      back = true
+      return true
+    } finally {
+      restoring = false
+    }
   })
-  return isBack
+  return back
 }
 
+export function keptChanged() {
+  if (restoring || !work) return
+  changed = true
+  work?.change()
+}
 export const keptState = () => work?.state() ?? 'off'
-/** The last change will be here at the next visit, so nobody has to save a file before they leave. */
 export const isKept = () => isSafe(keptState())
-/** What can be pressed: `keep` or `forget`. */
-export const keptButton = () => work?.button() ?? 'keep'
+export const keptButtons = () => work?.buttons() ?? []
 export const pressKept = (asked) => work?.press(asked)
-/** After every change of a project. */
-export const keptChanged = () => work?.change()
-/** `watcher` is called with the state whenever that, or the button, is another. */
-export const onKept = (watcher) => watchers.add(watcher)
+export const chooseKept = (which) => work?.choose(which)
+export const onKept = (fn) => listeners.add(fn)
+
+export const keptButton = () => work?.button() ?? 'keep'
