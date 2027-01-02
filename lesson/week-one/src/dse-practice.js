@@ -67,6 +67,8 @@ function fromKey(key){
 function practiceValue(s) {
   return s.includes('\t') ? s.replace(/^\s+|\s+$/gu, (edge) => edge.replaceAll('\t', '')) : s
 }
+/** A number copied from a document can bring marks for the direction of writing. Nobody sees them, and restorePractice refuses them. */
+export const typedValue=s=>s.replace(/[\u202a-\u202e\u2066-\u2069]/g,'')
 export function serialisePractice(answers){
   const rows=[]
   for(const [key,a] of answers){
@@ -76,6 +78,9 @@ export function serialisePractice(answers){
   }
   return JSON.stringify(rows)
 }
+/** What the practice file holds, and what this browser keeps (lesson/kept.mjs). `current`: the question on screen, if one was opened. */
+export const practiceFile=(answers,current='E01')=>
+  ({format:'DD365-007-Practice',version:1,current,items:JSON.parse(serialisePractice(answers))})
 export function restorePractice(data){
   if(typeof data!=='string'||data.length>2e6)throw Error('Size')
   const input=JSON.parse(data)

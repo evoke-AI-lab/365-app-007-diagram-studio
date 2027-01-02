@@ -12,7 +12,7 @@ Manipulate maths and physics diagrams, compare two cases and export separate que
 
 ## 使用方法
 
-使用 Node.js 24 及 pnpm 10.33.0。獨立模式毋須登入，課堂操作在瀏覽器內完成。離開前請另存所需作品。請先以合成資料試用。
+使用 Node.js 24 及 pnpm 10.33.0。獨立模式毋須登入，課堂操作在瀏覽器內完成。離開前請另存所需作品，或在「檔案」選「在這部裝置保留」。請先以合成資料試用。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -65,6 +65,7 @@ Choose Tutorial on the toolbar for a walkthrough of the current activity. Locate
 1. 把直線移到與圓相切的位置。從作品名稱的「作品資料」開啟「教案與示範」，選擇時間及提問，投影一條問題。結束投影後檢查剛才的操作是否保留。
 2. 每人用自己的裝置選擇活動和嘗試。教學視窗和投影都在同一部電腦運作，各部裝置的進度互相獨立。
 3. 在「檔案」儲存作品，確認取得最新檔案後才離開。若取消下載，請重新儲存。
+4. 在自己的裝置上，可以在「檔案」選「在這部裝置保留」。插圖冊和練習答案會留在這個瀏覽器，下次由同一用戶開啟時自動出現。重新整理、關閉瀏覽器或登出都不會刪除。清除瀏覽器的網站資料、使用無痕視窗，或改用其他瀏覽器和裝置，便不會看到。課堂共用的電腦請只用作品檔。
 
 「量出圓弧的圓規」是本作圖示。`lesson/mark.svg` 用於分頁，`catalogue/icon.png` 供目錄裁切。合併並公開後才可測試 `365.json` 的圖片網址。已登記作品須在入口另行核對圖示設定。修改提問請編輯 `lib/i18n.ts`，學科按鈕對應見 `lesson/room/routes.mjs`。
 
@@ -73,5 +74,6 @@ Choose Tutorial on the toolbar for a walkthrough of the current activity. Locate
 1. Move a line away from the centre. Keep three positions, hide the answers and rank the chords. Open the activity title, choose Lesson plan and demonstration, pick a duration and project a prompt. Return to the activity and check that the last change is still there.
 2. Everyone chooses and explores on their own device. The lesson plan and projection windows run on the presenter's computer. Each device keeps its own progress.
 3. Save the project under Files and find the latest file before leaving. If you cancel the download, save again.
+4. On your own device, choose Files, then Keep on this device. The diagram book and the practice stay in this browser and are there when the same user opens the app again. Reloading, closing the browser or signing out does not delete them. They are not there after the browser's site data is cleared, in a private window, or in another browser or device. On a computer that a class shares, use files only.
 
 The compact tab icon is `lesson/mark.svg`. The directory crops `catalogue/icon.png`. Check the image URLs in `365.json` after the reviewed branch is merged and public. For existing listings, verify the portal's own image fields too. Edit prompts in `lib/i18n.ts` and subject bindings in `lesson/room/routes.mjs`. The language control applies to the shared tools and supported lesson screens.

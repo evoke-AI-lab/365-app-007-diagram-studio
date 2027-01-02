@@ -1,0 +1,30 @@
+{
+  "cover.webp": {
+    "zh-HK": "橙色平面切過藍色圓球，交點 A、B 之間以亮線標示弦。",
+    "en": "An orange section cuts a blue sphere. A bright chord joins A and B."
+  },
+  "start.webp": {
+    "zh-HK": "轉動模型，根據半徑與垂距預測弦長。",
+    "en": "Rotate the model and predict a chord length from the radius and distance."
+  },
+  "triangle.webp": {
+    "zh-HK": "正視圖畫出圓心到弦的垂線和半徑。",
+    "en": "The front view shows a radius and a perpendicular from the centre."
+  },
+  "angle.webp": {
+    "zh-HK": "把半徑改為 10 厘米、垂距改為 6 厘米，題圖與解答圖同步更新。",
+    "en": "The question and solution update for a 10 cm radius and a 6 cm offset."
+  },
+  "step3.webp": {
+    "zh-HK": "課堂展示揭示垂線平分弦，得到弦長 16 厘米。",
+    "en": "The presentation reveals two equal halves and a chord length of 16 cm."
+  },
+  "export.webp": {
+    "zh-HK": "匯出視窗分列題目和解答供選擇。",
+    "en": "The export window previews separate question and solution files."
+  },
+  "english.webp": {
+    "zh-HK": "英文題目旁邊是標出垂足 H 的解答圖。",
+    "en": "An English question is paired with the solution showing the foot H."
+  }
+}

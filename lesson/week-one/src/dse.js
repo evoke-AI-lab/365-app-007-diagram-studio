@@ -16,7 +16,8 @@ import {
   dl,
   confirmBox,
 } from './dom.js'
-import {examCode, exerciseFor, practiceKey, serialisePractice, restorePractice, practiceEvidence} from './dse-practice.js'
+import {examCode, exerciseFor, practiceFile, practiceKey, serialisePractice, restorePractice, practiceEvidence, typedValue} from './dse-practice.js'
+import { keeps, keptChanged } from '../../kept.mjs'
 import {downloadReceipt} from '../../first-five/src/download-receipt.js'
 import { replaceHash, titleFor } from './diagram-navigation.js'
 import { dseTexts } from './dse-words.js'
@@ -61,22 +62,46 @@ export function dseSession(lab, getTopic, restoreCode) {
     pendingPractice=serialisePractice(answers)!==baseline
     receipt.change(pendingPractice)
   }
+  /** The answers are others, and not only their file is saved. */
+  function answered() {
+    practiceChanged()
+    keptChanged()
+  }
   window.addEventListener('beforeunload',e=>{
-    if(!pendingPractice)return
+    if(!receipt.unsaved())return
     e.preventDefault()
     e.returnValue=''
   })
   function savePractice(){
     const rows=serialisePractice(answers)
-    const data=JSON.stringify({format:'DD365-007-Practice',version:1,current:examCode(q),items:JSON.parse(rows)})
+    const data=JSON.stringify(practiceFile(answers,examCode(q)))
     // Only issue a receipt for a file the same reader can reopen.
     try { restorePractice(data) } catch { return tell(t.practiceInvalid) }
-    dl('DD365-'+publication.day+'-'+q.id+(isEn()?'-Practice.json':'-我的練習.json'),data,'application/json')
-    if(pendingPractice)receipt.request(()=>{
+    dl('Open-Starling-365-'+publication.day+'-'+q.id+(isEn()?'-Practice.json':'-我的練習.json'),data,'application/json')
+    const asks=receipt.request(()=>{
       if(serialisePractice(answers)===rows){baseline=rows;practiceChanged()}
     })
-    else tell(isEn()?'Check your Downloads.':'請在「下載項目」查看練習檔。')
+    if(!asks)tell(isEn()?'Check your Downloads.':'請在「下載項目」查看練習檔。')
   }
+  /** In the place of every answer there is. */
+  function putAnswers(saved){
+    answers.clear()
+    for(const [key,value] of saved.answers)answers.set(key,value)
+  }
+  /** Where the current question has an answer, the page shows it. */
+  const showAnswer=()=>{if(response.selected!==null||response.answer.some(Boolean))fullQuestion(true)}
+  keeps('practice',{
+    data:()=>practiceFile(answers,q&&examCode(q)),
+    read:input=>restorePractice(JSON.stringify(input)),
+    begun:()=>serialisePractice(answers)!=='[]',
+    put(saved){
+      putAnswers(saved)
+      practiceChanged()
+      if(!active||project)return
+      open(examCode(q),false,false)
+      showAnswer()
+    },
+  })
   function readPractice(){
     const chooser=document.createElement('input')
     chooser.type='file'
@@ -88,12 +113,11 @@ export function dseSession(lab, getTopic, restoreCode) {
         const saved=restorePractice(await file.text())
         if(!active||project)return
         if(pendingPractice&&!await confirmBox(isEn()?'Open this practice file?':'開啟這份練習檔？',isEn()?'Unsaved attempts will be replaced.':'現有未儲存的練習答案會被取代。',isEn()?'Open':'開啟'))return
-        answers.clear()
-        for(const [key,value] of saved.answers)answers.set(key,value)
+        putAnswers(saved)
         baseline=serialisePractice(answers)
-        practiceChanged()
+        answered()
         open(saved.current)
-        if(response.selected!==null||response.answer.some(Boolean))fullQuestion(true)
+        showAnswer()
         tell(isEn()?'Attempts restored. Check the answers again.':'已重開練習。可重新核對答案。')
       }catch{tell(isEn()?'Choose a practice file from this activity.':'請選擇「我的練習」儲存的檔案。')}
     }
@@ -300,7 +324,7 @@ export function dseSession(lab, getTopic, restoreCode) {
     const rooms = deck.markup(q, t)
     root.innerHTML = `
       <div class="exTop">
-        <div class="exBrand"><span>${brand}</span><div><small>DD365　/　${publication.day}</small><b>${t.enter}<span class="exSubject" aria-label="${t.subject}">${dseSubject.label}</span></b></div></div>
+        <div class="exBrand"><span>${brand}</span><div><small>Open Starling 365　/　${publication.day}</small><b>${t.enter}<span class="exSubject" aria-label="${t.subject}">${dseSubject.label}</span></b></div></div>
         ${navigation()}
         <div class="exTools">
           ${project?'':tool('exPractice',isEn()?'My practice':'我的練習','NotebookPen')}
@@ -462,8 +486,10 @@ export function dseSession(lab, getTopic, restoreCode) {
       }</div></div>${contrast()}`
     body.oninput = (e) => {
       if (!e.target.matches('input[data-index]')) return
-      response.answer[Number(e.target.dataset.index)] = e.target.value
-      if(!project)practiceChanged()
+      const value = typedValue(e.target.value)
+      if(value !== e.target.value)e.target.value = value
+      response.answer[Number(e.target.dataset.index)] = value
+      if(!project)answered()
       response.reply = null
       displayCheck()
     }
@@ -1206,7 +1232,7 @@ export function dseSession(lab, getTopic, restoreCode) {
       {
         exDiagram: () =>
           dl(
-            'DD365-' + publication.day + '-' + q.id + (q.live ? '-' + q.start : '') + '-' + q.lang + '.svg',
+            'Open-Starling-365-' + publication.day + '-' + q.id + (q.live ? '-' + q.start : '') + '-' + q.lang + '.svg',
             examDrawing(q, true),
             'image/svg+xml;charset=utf-8',
           ),
@@ -1350,7 +1376,7 @@ export function dseSession(lab, getTopic, restoreCode) {
       exPlus: () => slide(fromGiven(q.given + q.tick)),
       exChoice: (i) => {
         response.selected = +i
-        if(!project)practiceChanged()
+        if(!project)answered()
         response.reply = null
         displayCheck()
       },

@@ -78,6 +78,39 @@ export function t(locale: Locale, key: Key, values: Record<string, string> = {})
   return messages[locale][key].replace(/\{(\w+)\}/g, (m, name: string) => values[name] ?? m)
 }
 
+/** What the app says of work that stays in this browser (lesson/kept.mjs): each state, and each button with what it asks first. */
+export const keptWords: Record<'off' | 'saving' | 'kept' | 'failed' | 'elsewhere' | 'elsewhereAsk' | 'unreadable' | 'keep' | 'keepAsk' | 'forget' | 'forgetAsk', Record<Locale, string>> = {
+  off: {
+    'zh-HK': '插圖冊和練習答案可以一併留在這個瀏覽器，下次開啟時自動出現。',
+    en: 'Your diagram book and practice can stay in this browser and be here next time.',
+  },
+  saving: { 'zh-HK': '正在保留…', en: 'Keeping…' },
+  kept: { 'zh-HK': '已保留在這部裝置。請不時儲存作品檔作備份。', en: 'Kept on this device. Save a file now and then as a backup.' },
+  failed: { 'zh-HK': '未能保留。離開前請儲存作品檔。', en: 'Your work could not be kept. Save a file before leaving.' },
+  elsewhere: {
+    'zh-HK': '本頁的作品沒有保留：這個瀏覽器保留的是另一份，或已在另一個分頁刪除。請儲存作品檔。重新載入便會開啟保留的那份。',
+    en: 'This page is not kept. This browser keeps other work, or another tab has deleted it. Save a file. Reloading opens what is kept.',
+  },
+  elsewhereAsk: {
+    'zh-HK': '要刪除這個瀏覽器保留的作品嗎？它可能是另一份，而且比本頁的更新。想先看看，請返回，儲存本頁的作品檔，再重新載入。本頁的作品不受影響。',
+    en: 'Delete what this browser keeps? It may be other work, newer than this page. To look at it first, go back, save a file of this page and reload. What is on this page stays.',
+  },
+  unreadable: {
+    'zh-HK': '未能讀取之前保留的作品。如要重新保留，請先刪除它。',
+    en: 'The work that was kept cannot be read. To start again, delete it first.',
+  },
+  keep: { 'zh-HK': '在這部裝置保留', en: 'Keep on this device' },
+  keepAsk: {
+    'zh-HK': '請只在自己的裝置上保留。下次在這個瀏覽器開啟時，作品會自動出現。使用同一帳戶的人會看到它，這個網站的其他 App 亦可讀取，所以不要寫下私人資料。瀏覽器可能會清除作品，請另存作品檔作備份。',
+    en: 'Only on your own device. Your work will be here the next time you open this page in this browser. Anyone who uses the same account will see it, and other apps on this website can read it, so write nothing private. The browser may clear it: save a file as a backup.',
+  },
+  forget: { 'zh-HK': '不再保留', en: 'Stop keeping' },
+  forgetAsk: {
+    'zh-HK': '要刪除這部裝置上保留的作品嗎？本頁的作品不受影響，離開前請儲存作品檔。',
+    en: 'Delete the work kept on this device? What is on this page stays. Save a file before leaving.',
+  },
+}
+
 // The two languages of the shared desk and the authored task prompts.
 export const dd365Texts = {
   'zh-HK': {
@@ -108,6 +141,9 @@ export const dd365Texts = {
     stillWorking: "尚未儲存",
     checked: "已確認保留這個版本。",
     noAuto: "離開前請儲存進度。下次按「開啟舊作」選取作品檔。",
+    keepTitle: "留在這個瀏覽器",
+    keepHint: "想下次繼續？請在「檔案」選「在這部裝置保留」。",
+    keepBack: "已取回上次保留的插圖冊和練習答案。",
     startHere: "開始試驗",
     typeGame: "遊戲",
     typeStudio: "創作實驗",
@@ -223,6 +259,9 @@ export const dd365Texts = {
     stillWorking: "Unsaved",
     checked: "This copy is confirmed.",
     noAuto: "Save before leaving. Use Open project next time.",
+    keepTitle: "Keep in this browser",
+    keepHint: "Want to continue next time? Choose Files, then Keep on this device.",
+    keepBack: "Your diagram book and practice from last time are back.",
     startHere: "Try it",
     typeGame: "Game",
     typeStudio: "Creative studio",
@@ -3685,7 +3724,7 @@ export const dd365Tutorial = {
       ],
       "save": [
         "保留練習",
-        "在「檔案」選「儲存進度」，離開前確認已取得練習檔。練習和插圖冊分開儲存。"
+        "在「檔案」選「儲存進度」，並確認已取得練習檔。在自己的裝置上，也可以選「在這部裝置保留」，下次自動繼續。"
       ],
       "topics": [
         "選擇一個主題",
@@ -3854,7 +3893,7 @@ export const dd365Tutorial = {
       ],
       "save": [
         "Keep your practice",
-        "Choose Save progress in Files and check that the file arrived. Practice and diagram books are saved separately."
+        "Choose Save progress in Files and check that the file arrived. On your own device you can also choose Keep on this device."
       ],
       "topics": [
         "Choose a topic",

@@ -1,6 +1,8 @@
 import { diagramLanguage, tr } from '../../../lib/diagram-i18n.ts'
 import { nameOf } from '../../week-one/src/lineup.js'
 import { downloadReceipt } from './download-receipt.js'
+import { isKept, keptChanged } from '../../kept.mjs'
+import { keptWords } from '../../../lib/i18n.ts'
 const progressReceipt=downloadReceipt('project')
 // icons: ChevronLeft ChevronRight X Check CheckCheck Undo2 Redo2 FolderOpen Download Upload FileDown FileUp Image Save Printer Menu CircleHelp CircleAlert RefreshCcw RotateCcw Trash2 Plus Minus Play Pause ArrowRight ArrowLeft ChevronDown MoreHorizontal BookOpen FilePlus2 ExternalLink Expand Shrink Copy Pencil Settings2 Eye Info
 const paths = __ICONS__
@@ -24,7 +26,7 @@ export function btn(id, label, icon = '', cls = '', attrs = '') {
   return `<button type="button" data-do="${id}" class="${cls}" aria-label="${esc(label)}" ${cls.includes('sq') ? 'title="' + esc(label) + '"' : ''} ${attrs}>${icon ? ic(icon) : ''}${cls.includes('sq') ? '' : '<span>' + esc(label) + '</span>'}</button>`
 }
 export function mark() {
-  return `<span class="wordmark">${brand} DD365</span>`
+  return `<span class="wordmark">${brand} Open Starling 365</span>`
 }
 let undoKey,
   saveKey,
@@ -37,7 +39,7 @@ export function frame({ body, tools = '', more = '', instructions, extra = '', n
   const returnable = false
   $('#app').innerHTML = `<header class="mast"><div class="mastrow">
    ${nav && returnable ? '<a class="logo" href="./index.html" aria-label="' + tr('返回應用目錄') + '" title="' + tr('返回應用目錄') + '">' + brand + '</a>' : '<span class="logo">' + brand + '</span>'}
-   <div class="mastname"><h1>${tr(meta.name)}</h1><span>DD365 &nbsp; / &nbsp; ${meta.no}</span></div>
+   <div class="mastname"><h1>${tr(meta.name)}</h1><span>Open Starling 365 &nbsp; / &nbsp; 006</span></div>
    <div class="tools" id="tools">${tools}</div>
    ${instructions ? btn('help', tr('使用方法'), 'CircleHelp', 'sq flat') : ''}
    ${more ? btn('files', tr('檔案及更多'), 'Menu', 'sq flat') : ''}
@@ -64,7 +66,7 @@ onActions({
   files: () =>
     dialog(
       tr('檔案及更多'),
-      `<div class="menu-list">${typeof documentActions === 'function' ? documentActions() : documentActions}</div><p class="fine">${tr('只在本頁處理。離開前請另存工作檔。')}</p>`,
+      `<div class="menu-list">${typeof documentActions === 'function' ? documentActions() : documentActions}</div><p class="fine">${isKept() ? keptWords.kept[diagramLanguage()] : tr('只在本頁處理。離開前請另存工作檔。')}</p>`,
       {
         cls: 'narrow',
         bind: (d) =>
@@ -152,7 +154,7 @@ export function touch(v = true) {
 export const isDirty = () => dirty
 export const mayLeave = () => !dirty || confirmAction(tr('離開目前工作？'), tr('未儲存的修改將會遺失。'), tr('繼續'), true)
 window.addEventListener('beforeunload', (e) => {
-  if (dirty) {
+  if (progressReceipt.unsaved()) {
     e.preventDefault()
     e.returnValue = ''
   }
@@ -317,12 +319,14 @@ export function ledger(initial, limit = 60) {
       future = []
       now = structuredClone(next)
       touch()
+      keptChanged()
       return true
     },
     reset(next) {
       now = structuredClone(next)
       past = []
       future = []
+      keptChanged()
     },
     step(redo = false) {
       const a = redo ? future : past,
@@ -331,12 +335,13 @@ export function ledger(initial, limit = 60) {
       b.push(now)
       now = a.pop()
       touch()
+      keptChanged()
       return true
     },
   }
 }
 // Shared, ink-light heading for the apps' own classroom printouts.
 export function worksheetHead(label, teacher = false) {
-  return `<div class="lessonHeader"><strong>${brand} DD365 <span> /　${esc(tr(meta.name))}</span></strong><span>${teacher ? tr('教師參考') : esc(label)}</span></div>`
+  return `<div class="lessonHeader"><strong>${brand} Open Starling 365 <span> /　${esc(tr(meta.name))}</span></strong><span>${teacher ? tr('教師參考') : esc(label)}</span></div>`
 }
 export const worksheetName = () => '<span class="nameLine">' + tr('姓名 ____________________　　 班別 ________') + '</span>'

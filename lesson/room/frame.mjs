@@ -7,7 +7,9 @@ import { sheetPDF } from './sheet-pdf.mjs'
 import { boardSession } from './board.mjs'
 import { glyph } from './glyphs.mjs'
 import { graphicsURL, modeFor } from './graphics.mjs'
-import { dd365Texts, dd365Lessons } from '../../lib/i18n.ts'
+import { dd365Texts, dd365Lessons, keptWords } from '../../lib/i18n.ts'
+import { browserShelf } from '../../lib/browser-shelf.ts'
+import { isKept, keptButton, keptState, onKept, openKept, pressKept } from '../kept.mjs'
 import { skin, light, night, icon } from './skin.mjs'
 
 const stepKey = ['ask', 'doIt', 'explain']
@@ -38,6 +40,8 @@ export function mount(view, spec) {
     currentCode = ''
   const projects = new Map()
   const unsaved = () => projects.size > 0
+  /** The user has seen, or need not see any more, that work can stay in this browser. Until the page has looked there nobody knows. */
+  let knowsKeeping = true
   const incomingCase = (source) => {
     const hash = location.hash.slice(1)
     if (source.id === '004') return document.querySelector('.mIsland[open]') ? 'L01' : hash.toUpperCase()
@@ -82,7 +86,7 @@ export function mount(view, spec) {
     `<button type="button" class="row ${cl}" data-kit="${k}"><i>${glyph(sym, 21)}</i><strong>${esc(title)}${sub ? ' <small>' + esc(sub) + '</small>' : ''}</strong>${glyph('go', 16)}</button>`
   const caption = (x) => esc(x[lang])
   const img = (cls = '') => `<img src="${icon}" alt="" class="icon ${cls}">`
-  const mark = (dark = false) => `<img src="${dark ? night : light}" class="logo" alt="DD365">`
+  const mark = (dark = false) => `<img src="${dark ? night : light}" class="logo" alt="Open Starling 365">`
   const dots = (x, i) => `<span class="tag ${i ? 'alt' : ''}">${x}</span>`
   const pageURL = () =>
     review || location.protocol === 'file:'
@@ -138,6 +142,14 @@ export function mount(view, spec) {
     else projects.delete(item.channel)
     paintReceipt()
     schedule()
+    if (item.dirty && !knowsKeeping && !cast) {
+      knowsKeeping = true
+      tell(t.keepHint)
+    }
+  })
+  onKept((state) => {
+    if (panel === 'files') showFiles(root.activeElement?.dataset.kit)
+    if (!isKept() && state !== 'off' && state !== 'saving') tell(keptWords[state][lang])
   })
   const bar = $(rail, '.strip')
   for (const el of [host, overlay]) {
@@ -357,8 +369,42 @@ export function mount(view, spec) {
   const hint = (s, ico = 'info') => `<div class="hint">${glyph(ico, 17)}<span>${esc(s)}</span></div>`
   const title = (s) => `<h3>${esc(s)}</h3>`
   const tags = () => `<div class="tags">${dots(t['team' + a.team])}${dots(caption(a.subject), true)}</div>`
-  function showFiles() {
+  /** A new page beside this one, with none of its work. Its address says so once: after a reload the kept work is back. */
+  function freshURL() {
+    const url = new URL(pageURL())
+    url.searchParams.set('fresh', '1')
+    return url.href
+  }
+  function takeFresh() {
+    const url = new URL(location.href)
+    if (url.searchParams.get('fresh') !== '1') return false
+    url.searchParams.delete('fresh')
+    history.replaceState(history.state, '', url)
+    return true
+  }
+  /** Whether the work is here at the next visit, and the one button that changes it. */
+  function keeping() {
+    const asked = keptButton()
+    return (
+      title(t.keepTitle) +
+      hint(keptWords[keptState()][lang], isKept() ? 'ok' : 'info') +
+      button('keeping', keptWords[asked][lang], asked === 'keep' ? 'save' : 'x', 'soft wide')
+    )
+  }
+  function askKeeping() {
+    const asked = keptButton()
+    panel = 'keeping'
+    present(
+      keptWords[asked][lang],
+      main(`<p>${esc(keptWords[keptState() === 'elsewhere' ? 'elsewhereAsk' : asked + 'Ask'][lang])}</p>`) +
+        foot(button('files', t.printBack, 'back', 'quiet') + button('keepYes.' + asked, keptWords[asked][lang], 'ok', 'primary')),
+      'compact'
+    )
+  }
+  function showFiles(focus = '') {
     panel = 'files'
+    knowsKeeping = true
+    const stays = isKept() || keptState() === 'saving'
     const cfg = native.current()
     const tools = options()
     const canSave = cfg.save && native.has(cfg.save)
@@ -386,7 +432,7 @@ export function mount(view, spec) {
             button('save', t.save, 'save', projects.size ? 'primary' : 'soft') +
             button('open', t.open, 'open', 'soft') +
             '</div>' +
-            hint(t.noAuto, 'lock')
+            (stays ? '' : hint(t.noAuto, 'lock'))
           : '') +
           (otherStudio
             ? hint(t.storySeparate) +
@@ -401,6 +447,7 @@ export function mount(view, spec) {
                 .map((k) => row('openWork.' + k, projectName(k) + t.stillWorking, 'go'))
                 .join('')
             : '') +
+          keeping() +
           receipts +
           (tools.length
             ? title(t.work) +
@@ -410,9 +457,11 @@ export function mount(view, spec) {
                 .join('')
             : '') +
           (native.can(cfg.redo) ? row('redo', t.redo, 'redo') : '') +
-          hint(canSave ? t.fileHint : t.tip, 'lock')
+          (stays ? '' : hint(canSave ? t.fileHint : t.tip, 'lock'))
       ),
-      'compact'
+      'compact',
+      focus,
+      Boolean(focus)
     )
   }
   function alternative() {
@@ -461,7 +510,7 @@ export function mount(view, spec) {
     present(
       t.restart,
       main(
-        `<p>${t.retryBody}</p><a class="primary wide" href="${esc(pageURL())}" rel="noopener noreferrer" target="_blank">${glyph('second')}${t.fresh}</a>` +
+        `<p>${t.retryBody}</p><a class="primary wide" href="${esc(freshURL())}" rel="noopener noreferrer" target="_blank">${glyph('second')}${t.fresh}</a>` +
           (reset ? row('reset', t.retry, 'again') : '') +
           row('files', t.filesTitle, 'file')
       ),
@@ -545,7 +594,7 @@ export function mount(view, spec) {
       'printPane', 'printBack'
     )
     const preview = printPreview($(box, 'dd365-paper'), html, () => tell(t.noPrint))
-    printing = { ...preview, html, name: 'DD365-' + a.day + '-teacher-' + duration + 'min' }
+    printing = { ...preview, html, name: 'Open-Starling-365-' + a.day + '-teacher-' + duration + 'min' }
   }
   async function savePDF(b) {
     const shot = printing
@@ -643,7 +692,7 @@ export function mount(view, spec) {
     })
     if (separate) {
       const doc = other.document
-      doc.title = 'DD365 · ' + a.title[lang]
+      doc.title = 'Open Starling 365 · ' + a.title[lang]
       doc.documentElement.lang = lang
       doc.body.style.cssText = 'background:#0e2443;margin:0'
       const el = doc.createElement('dd365-board')
@@ -704,6 +753,13 @@ export function mount(view, spec) {
         break
       case 'files':
         showFiles()
+        break
+      case 'keeping':
+        askKeeping()
+        break
+      case 'keepYes':
+        void pressKept(arg)
+        showFiles('keeping')
         break
       case 'lab':
         lab()
@@ -894,6 +950,11 @@ export function mount(view, spec) {
     return true
   }
   sync()
+  const isFresh = takeFresh()
+  void openKept(browserShelf(stage.dataset.place), isFresh).then((isBack) => {
+    knowsKeeping = isFresh || isBack || keptState() !== 'off'
+    if (isBack) tell(t.keepBack)
+  })
   const prepMinutes = prepTime(location.search)
   const invalid = warnInvalidCode()
   if (!invalid && prepMinutes) {

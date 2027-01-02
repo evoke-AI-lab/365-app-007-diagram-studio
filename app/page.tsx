@@ -3,6 +3,7 @@ import { Classroom } from '@/app/Classroom'
 import { getUser } from '@/lib/user'
 import { selectView, assetUrl } from '@/lib/lesson'
 import { manifest } from '@/lib/config'
+import { placeOf } from '@/lib/place'
 
 type Query = Promise<{ view?: string | string[] }>
 
@@ -13,7 +14,7 @@ export default async function Home({ searchParams }: { searchParams: Query }) {
   return (
     <Classroom
       lesson={key} bodyClass={className} markup={markup} title={manifest.name[user.locale]}
-      locale={user.locale} css={assetUrl(key, 'css')} script={assetUrl(key, 'js')}
+      locale={user.locale} css={assetUrl(key, 'css')} script={assetUrl(key, 'js')} place={placeOf(user)}
     />
   )
 }

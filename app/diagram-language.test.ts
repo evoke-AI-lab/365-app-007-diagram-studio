@@ -114,7 +114,7 @@ describe('Address and tab title of a live diagram', () => {
     vi.stubGlobal('document', { title: '' })
     replaceHash('E02')
     titleFor('E02', 'DSE')
-    expect(document.title).toMatch(/^E02 · DSE · DD365 006$/)
+    expect(document.title).toMatch(/^E02 · DSE · Open Starling 365 006$/)
     expect(replaceState.mock.calls[0][2].hash).toBe('#E02')
     replaceState.mockClear()
     address.href = 'https://school.invalid/diagram-studio?week=1#F01'
